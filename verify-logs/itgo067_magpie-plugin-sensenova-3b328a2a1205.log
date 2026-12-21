@@ -1,0 +1,34 @@
+spec: itgo067/magpie-plugin-sensenova#3b328a2a120590429075fbcab9cd8a302b253fb6
+apiNames: itgo067/magpie-plugin-sensenova, magpie-plugin-sensenova
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-lIiNiO/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43521
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:12:59.848Z level=INFO run=aaf5d30f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"itgo067/magpie-plugin-sensenova#3b328a2a120590429075fbcab9cd8a302b253fb6\"]" role=cli
+timestamp=2026-12-21T23:13:00.584Z level=INFO run=a795c5b3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43521\"]" role=cli
+timestamp=2026-12-21T23:13:01.191Z level=INFO run=a795c5b3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:13:01.748Z level=INFO run=a795c5b3 message="database schema bootstrap completed" migrations=79 durationMs=557 role=server
+timestamp=2026-12-21T23:13:01.931Z level=INFO run=a795c5b3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-21T23:13:01.931Z level=INFO run=a795c5b3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-21T23:13:01.931Z level=INFO run=a795c5b3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-21T23:13:01.932Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO type=entries backend=node ignores=0 http.span=114 role=server
+timestamp=2026-12-21T23:13:01.932Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u type=entries backend=node ignores=0 http.span=114 role=server
+timestamp=2026-12-21T23:13:01.946Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/.config/opencode type=directory backend=inotify ignores=6 http.span=128 role=server
+timestamp=2026-12-21T23:13:01.955Z level=INFO run=a795c5b3 message="location services booted" directory=/tmp/verify-lIiNiO/u workspaceID=undefined durationMs=60 http.span=137 role=server
+timestamp=2026-12-21T23:13:01.972Z level=INFO run=a795c5b3 msg="loading plugin" id=itgo067/magpie-plugin-sensenova#3b328a2a120590429075fbcab9cd8a302b253fb6 entrypoint=file:///tmp/verify-lIiNiO/u/cache/opencode/npm/git-magpie-plugin-sensenova-7b95397e1c90/1797894780324/node_modules/opencode-sensenova-auth/index.mjs http.span=154 role=server
+timestamp=2026-12-21T23:13:01.974Z level=WARN run=a795c5b3 message="failed to load plugin" target=itgo067/magpie-plugin-sensenova#3b328a2a120590429075fbcab9cd8a302b253fb6 ref=err_f72227a7 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=156 role=server
+timestamp=2026-12-21T23:13:02.691Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:02.692Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:02.693Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:02.731Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:02.733Z level=INFO run=a795c5b3 message="watcher started" path=/tmp/verify-lIiNiO/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:02.767Z level=INFO run=a795c5b3 message=event event.id=evt_29ae13f2f0013L9APYE5bj6SmW event.created=1797894782767 event.type=provider.updated event.location.directory=/tmp/verify-lIiNiO/u event.location.workspaceID=undefined event.data={} http.span=949 role=server
+timestamp=2026-12-21T23:13:02.798Z level=INFO run=a795c5b3 message=event event.id=evt_29ae13f4e001PoMvRxV6xehV2y event.created=1797894782798 event.type=model.updated event.location.directory=/tmp/verify-lIiNiO/u event.location.workspaceID=undefined event.data={} http.span=980 role=server
+timestamp=2026-12-21T23:13:02.810Z level=INFO run=a795c5b3 message=event event.id=evt_29ae13f5a001EAK77KlJjLIyXw event.created=1797894782810 event.type=agent.updated event.location.directory=/tmp/verify-lIiNiO/u event.location.workspaceID=undefined event.data={} http.span=992 role=server
+timestamp=2026-12-21T23:13:02.811Z level=INFO run=a795c5b3 message=event event.id=evt_29ae13f5a002wg6JYQgnP0qyFN event.created=1797894782811 event.type=command.updated event.location.directory=/tmp/verify-lIiNiO/u event.location.workspaceID=undefined event.data={} http.span=993 role=server

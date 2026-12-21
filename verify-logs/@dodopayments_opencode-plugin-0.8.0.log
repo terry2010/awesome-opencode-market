@@ -1,0 +1,35 @@
+spec: @dodopayments/opencode-plugin@0.8.0
+apiNames: @dodopayments/opencode-plugin, opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-zGuB6j/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41301
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:13:10.490Z level=INFO run=5b9028c5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@dodopayments/opencode-plugin@0.8.0\"]" role=cli
+timestamp=2026-12-21T23:13:11.724Z level=INFO run=696d2113 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41301\"]" role=cli
+timestamp=2026-12-21T23:13:11.962Z level=INFO run=696d2113 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:13:11.985Z level=INFO run=696d2113 message="database schema bootstrap completed" migrations=79 durationMs=23 role=server
+timestamp=2026-12-21T23:13:11.993Z level=INFO run=696d2113 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:13:12.301Z level=INFO run=696d2113 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-12-21T23:13:12.302Z level=INFO run=696d2113 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:13:12.302Z level=INFO run=696d2113 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:13:12.302Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:13:12.302Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:13:12.319Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/.config/opencode type=directory backend=inotify ignores=6 http.span=65 role=server
+timestamp=2026-12-21T23:13:12.324Z level=INFO run=696d2113 message="location services booted" directory=/tmp/verify-zGuB6j/u workspaceID=undefined durationMs=45 http.span=70 role=server
+timestamp=2026-12-21T23:13:12.331Z level=INFO run=696d2113 msg="loading plugin" id=@dodopayments/opencode-plugin@0.8.0 entrypoint=file:///tmp/verify-zGuB6j/u/cache/opencode/npm/@dodopayments/opencode-plugin@0.8.0/1797894791539/node_modules/@dodopayments/opencode-plugin/opencode-plugin/index.js http.span=77 role=server
+timestamp=2026-12-21T23:13:12.333Z level=WARN run=696d2113 message="failed to load plugin" target=@dodopayments/opencode-plugin@0.8.0 ref=err_7185dfc9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=79 role=server
+timestamp=2026-12-21T23:13:12.688Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:12.690Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:12.690Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:12.703Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:12.704Z level=INFO run=696d2113 message="watcher started" path=/tmp/verify-zGuB6j/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:13:12.720Z level=INFO run=696d2113 message=event event.id=evt_29ae16610001ifshVUk97KYC3v event.created=1797894792720 event.type=provider.updated event.location.directory=/tmp/verify-zGuB6j/u event.location.workspaceID=undefined event.data={} http.span=466 role=server
+timestamp=2026-12-21T23:13:12.738Z level=INFO run=696d2113 message=event event.id=evt_29ae16622001eu6lHUZzltzVCq event.created=1797894792738 event.type=model.updated event.location.directory=/tmp/verify-zGuB6j/u event.location.workspaceID=undefined event.data={} http.span=484 role=server
+timestamp=2026-12-21T23:13:12.744Z level=INFO run=696d2113 message=event event.id=evt_29ae16628001LRE5A43KHJJ9iY event.created=1797894792744 event.type=agent.updated event.location.directory=/tmp/verify-zGuB6j/u event.location.workspaceID=undefined event.data={} http.span=490 role=server
+timestamp=2026-12-21T23:13:12.745Z level=INFO run=696d2113 message=event event.id=evt_29ae16629001Keyu5pdmO2dW2a event.created=1797894792745 event.type=command.updated event.location.directory=/tmp/verify-zGuB6j/u event.location.workspaceID=undefined event.data={} http.span=491 role=server
