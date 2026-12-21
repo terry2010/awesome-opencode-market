@@ -1,0 +1,47 @@
+spec: opencode-nvim-editor-context@0.2.0
+apiNames: opencode-nvim-editor-context
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-XA3SuL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46799
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:41.050Z level=INFO run=e978f094 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-nvim-editor-context@0.2.0\"]" role=cli
+timestamp=2026-12-21T23:09:45.004Z level=INFO run=df7b2b2e message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46799\"]" role=cli
+timestamp=2026-12-21T23:09:45.166Z level=INFO run=df7b2b2e message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:45.186Z level=INFO run=df7b2b2e message="database schema bootstrap completed" migrations=79 durationMs=20 role=server
+timestamp=2026-12-21T23:09:45.419Z level=INFO run=df7b2b2e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-12-21T23:09:45.420Z level=INFO run=df7b2b2e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:09:45.420Z level=INFO run=df7b2b2e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:09:45.420Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:09:45.420Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:09:45.431Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=59 role=server
+timestamp=2026-12-21T23:09:45.437Z level=INFO run=df7b2b2e message="location services booted" directory=/tmp/verify-XA3SuL/u workspaceID=undefined durationMs=38 http.span=65 role=server
+timestamp=2026-12-21T23:09:45.440Z level=INFO run=df7b2b2e msg="loading plugin" id=opencode-nvim-editor-context@0.2.0 entrypoint=file:///tmp/verify-XA3SuL/u/cache/opencode/npm/opencode-nvim-editor-context@0.2.0/1797894584659/node_modules/opencode-nvim-editor-context/opencode-plugin/index.ts http.span=68 role=server
+timestamp=2026-12-21T23:09:45.466Z level=WARN run=df7b2b2e message="failed to load plugin" target=opencode-nvim-editor-context@0.2.0 ref=err_532876af cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=94 role=server
+timestamp=2026-12-21T23:09:45.953Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:45.954Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:45.954Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:45.969Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:45.970Z level=INFO run=df7b2b2e message="watcher started" path=/tmp/verify-XA3SuL/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:45.988Z level=INFO run=df7b2b2e message=event event.id=evt_29ade3e84001WTWhCNxo6OeAao event.created=1797894585988 event.type=provider.updated event.location.directory=/tmp/verify-XA3SuL/u event.location.workspaceID=undefined event.data={} http.span=616 role=server
+timestamp=2026-12-21T23:09:46.004Z level=INFO run=df7b2b2e message=event event.id=evt_29ade3e94001nGVe58ODKEtlTO event.created=1797894586004 event.type=model.updated event.location.directory=/tmp/verify-XA3SuL/u event.location.workspaceID=undefined event.data={} http.span=632 role=server
+timestamp=2026-12-21T23:09:46.011Z level=INFO run=df7b2b2e message=event event.id=evt_29ade3e9b001yB4oqZ4yXXJXWQ event.created=1797894586011 event.type=agent.updated event.location.directory=/tmp/verify-XA3SuL/u event.location.workspaceID=undefined event.data={} http.span=639 role=server
+timestamp=2026-12-21T23:09:46.011Z level=INFO run=df7b2b2e message=event event.id=evt_29ade3e9b002SL5WH0PRED0Tiy event.created=1797894586011 event.type=command.updated event.location.directory=/tmp/verify-XA3SuL/u event.location.workspaceID=undefined event.data={} http.span=639 role=server
+timestamp=2026-12-21T23:09:46.237Z level=ERROR run=df7b2b2e message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=865 role=server
+timestamp=2026-12-21T23:09:46.330Z level=INFO run=df7b2b2e message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:09:46.330Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:09:46.330Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:09:46.332Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:09:46.332Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:46.332Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:46.345Z level=INFO run=df7b2b2e message="watcher stopped" path=/etc type=entries http.span=973 role=server
+timestamp=2026-12-21T23:09:46.345Z level=INFO run=df7b2b2e message="watcher stopped" path=/ type=entries http.span=973 role=server
+timestamp=2026-12-21T23:09:46.345Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp type=entries http.span=973 role=server
+timestamp=2026-12-21T23:09:46.345Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL type=entries http.span=973 role=server
+timestamp=2026-12-21T23:09:46.345Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u type=entries http.span=973 role=server
+timestamp=2026-12-21T23:09:46.347Z level=INFO run=df7b2b2e message="watcher stopped" path=/tmp/verify-XA3SuL/u/.config/opencode type=directory http.span=975 role=server

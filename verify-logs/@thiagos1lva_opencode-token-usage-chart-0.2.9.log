@@ -1,0 +1,25 @@
+spec: @thiagos1lva/opencode-token-usage-chart@0.2.9
+apiNames: @thiagos1lva/opencode-token-usage-chart, opencode-token-usage-chart
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-RIihDC/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46255
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:53.060Z level=INFO run=f7792baf message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@thiagos1lva/opencode-token-usage-chart@0.2.9\"]" role=cli
+timestamp=2026-12-21T23:10:02.395Z level=INFO run=6513b4ce message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46255\"]" role=cli
+timestamp=2026-12-21T23:10:02.623Z level=INFO run=6513b4ce message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:10:02.697Z level=INFO run=6513b4ce message="database schema bootstrap completed" migrations=79 durationMs=74 role=server
+timestamp=2026-12-21T23:10:02.952Z level=INFO run=6513b4ce message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=133 role=server
+timestamp=2026-12-21T23:10:02.953Z level=INFO run=6513b4ce message="watcher started" path=/ type=entries backend=node ignores=0 http.span=134 role=server
+timestamp=2026-12-21T23:10:02.953Z level=INFO run=6513b4ce message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=134 role=server
+timestamp=2026-12-21T23:10:02.953Z level=INFO run=6513b4ce message="watcher started" path=/tmp/verify-RIihDC type=entries backend=node ignores=0 http.span=134 role=server
+timestamp=2026-12-21T23:10:02.954Z level=INFO run=6513b4ce message="watcher started" path=/tmp/verify-RIihDC/u type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-21T23:10:02.989Z level=INFO run=6513b4ce message="watcher started" path=/tmp/verify-RIihDC/u/.config/opencode type=directory backend=inotify ignores=6 http.span=170 role=server
+timestamp=2026-12-21T23:10:02.996Z level=INFO run=6513b4ce message="location services booted" directory=/tmp/verify-RIihDC/u workspaceID=undefined durationMs=92 http.span=177 role=server
+timestamp=2026-12-21T23:10:03.010Z level=INFO run=6513b4ce msg="loading plugin" id=@thiagos1lva/opencode-token-usage-chart@0.2.9 entrypoint=file:///tmp/verify-RIihDC/u/cache/opencode/npm/@thiagos1lva/opencode-token-usage-chart@0.2.9/1797894602075/node_modules/@thiagos1lva/opencode-token-usage-chart/dist/index.js http.span=191 role=server
+timestamp=2026-12-21T23:10:03.078Z level=WARN run=6513b4ce message="failed to load plugin" target=@thiagos1lva/opencode-token-usage-chart@0.2.9 ref=err_c46dcdc1 cause="Cause([Die(Error: Environment variable \"OTUI_TREE_SITTER_WORKER_PATH\" is already registered with different configuration. Existing: {\"name\":\"OTUI_TREE_SITTER_WORKER_PATH\",\"description\":\"Path to the TreeSitter worker entry script\",\"type\":\"string\",\"default\":\"\"}, New: {\"name\":\"OTUI_TREE_SITTER_WORKER_PATH\",\"description\":\"Path to the TreeSitter worker\",\"type\":\"string\",\"default\":\"\"})])" http.span=259 role=server

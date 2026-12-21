@@ -1,0 +1,35 @@
+spec: stalemap@0.4.1
+apiNames: stalemap
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ZzO13R/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36741
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:54.832Z level=INFO run=e5f82443 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"stalemap@0.4.1\"]" role=cli
+timestamp=2026-12-21T23:10:01.320Z level=INFO run=e6b3ebab message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36741\"]" role=cli
+timestamp=2026-12-21T23:10:01.673Z level=INFO run=e6b3ebab message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:10:01.710Z level=INFO run=e6b3ebab message="database schema bootstrap completed" migrations=79 durationMs=37 role=server
+timestamp=2026-12-21T23:10:01.846Z level=INFO run=e6b3ebab message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-21T23:10:01.847Z level=INFO run=e6b3ebab message="watcher started" path=/ type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-21T23:10:01.848Z level=INFO run=e6b3ebab message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-21T23:10:01.849Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-21T23:10:01.849Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-21T23:10:01.869Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/.config/opencode type=directory backend=inotify ignores=6 http.span=97 role=server
+timestamp=2026-12-21T23:10:01.878Z level=INFO run=e6b3ebab message="location services booted" directory=/tmp/verify-ZzO13R/u workspaceID=undefined durationMs=62 http.span=106 role=server
+timestamp=2026-12-21T23:10:01.891Z level=INFO run=e6b3ebab msg="loading plugin" id=stalemap@0.4.1 entrypoint=file:///tmp/verify-ZzO13R/u/cache/opencode/npm/stalemap@0.4.1/1797894601004/node_modules/stalemap/dist/index.js http.span=119 role=server
+timestamp=2026-12-21T23:10:02.785Z level=WARN run=e6b3ebab message="failed to load plugin" target=stalemap@0.4.1 ref=err_b2121f71 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=1013 role=server
+timestamp=2026-12-21T23:10:03.274Z level=ERROR run=e6b3ebab message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1502 role=server
+timestamp=2026-12-21T23:10:03.636Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:03.637Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:03.637Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:03.666Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:03.668Z level=INFO run=e6b3ebab message="watcher started" path=/tmp/verify-ZzO13R/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:03.702Z level=INFO run=e6b3ebab message=event event.id=evt_29ade83b5001r4Zih1fGeIzbw2 event.created=1797894603701 event.type=provider.updated event.location.directory=/tmp/verify-ZzO13R/u event.location.workspaceID=undefined event.data={} http.span=1930 role=server
+timestamp=2026-12-21T23:10:03.750Z level=INFO run=e6b3ebab message=event event.id=evt_29ade83e5001otVM9wujc9W6DF event.created=1797894603750 event.type=model.updated event.location.directory=/tmp/verify-ZzO13R/u event.location.workspaceID=undefined event.data={} http.span=1978 role=server
+timestamp=2026-12-21T23:10:03.774Z level=INFO run=e6b3ebab message=event event.id=evt_29ade83fe001z3VuWJFcSTVibK event.created=1797894603774 event.type=agent.updated event.location.directory=/tmp/verify-ZzO13R/u event.location.workspaceID=undefined event.data={} http.span=2002 role=server
+timestamp=2026-12-21T23:10:03.776Z level=INFO run=e6b3ebab message=event event.id=evt_29ade84000019L4ySpzdCO7XtG event.created=1797894603776 event.type=command.updated event.location.directory=/tmp/verify-ZzO13R/u event.location.workspaceID=undefined event.data={} http.span=2004 role=server

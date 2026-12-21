@@ -1,0 +1,26 @@
+spec: code-anything@1.0.0
+apiNames: code-anything
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Adijjs/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40249
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:43.242Z level=INFO run=d666931e message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"code-anything@1.0.0\"]" role=cli
+timestamp=2026-12-21T23:09:44.027Z level=INFO run=381bd1e1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40249\"]" role=cli
+timestamp=2026-12-21T23:09:44.383Z level=INFO run=381bd1e1 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:44.400Z level=INFO run=381bd1e1 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:09:44.425Z level=INFO run=381bd1e1 message="database schema bootstrap completed" migrations=79 durationMs=42 role=server
+timestamp=2026-12-21T23:09:44.788Z level=INFO run=381bd1e1 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-21T23:09:44.789Z level=INFO run=381bd1e1 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-21T23:09:44.790Z level=INFO run=381bd1e1 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-21T23:09:44.790Z level=INFO run=381bd1e1 message="watcher started" path=/tmp/verify-Adijjs type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-21T23:09:44.791Z level=INFO run=381bd1e1 message="watcher started" path=/tmp/verify-Adijjs/u type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-21T23:09:44.815Z level=INFO run=381bd1e1 message="watcher started" path=/tmp/verify-Adijjs/u/.config/opencode type=directory backend=inotify ignores=6 http.span=130 role=server
+timestamp=2026-12-21T23:09:44.825Z level=INFO run=381bd1e1 message="location services booted" directory=/tmp/verify-Adijjs/u workspaceID=undefined durationMs=65 http.span=140 role=server
+timestamp=2026-12-21T23:09:44.849Z level=INFO run=381bd1e1 msg="loading plugin" id=code-anything@1.0.0 entrypoint=file:///tmp/verify-Adijjs/u/cache/opencode/npm/code-anything@1.0.0/1797894583706/node_modules/code-anything/src/index.js http.span=164 role=server
+timestamp=2026-12-21T23:09:44.871Z level=WARN run=381bd1e1 message="failed to load plugin" target=code-anything@1.0.0 ref=err_a804a447 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=186 role=server

@@ -1,0 +1,47 @@
+spec: opencode-starcraft@1.0.3
+apiNames: opencode-starcraft
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-sSEFcb/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38773
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:46.831Z level=INFO run=3c100cc6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-starcraft@1.0.3\"]" role=cli
+timestamp=2026-12-21T23:09:47.958Z level=INFO run=d7010db4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38773\"]" role=cli
+timestamp=2026-12-21T23:09:48.228Z level=INFO run=d7010db4 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:48.249Z level=INFO run=d7010db4 message="database schema bootstrap completed" migrations=79 durationMs=21 role=server
+timestamp=2026-12-21T23:09:48.501Z level=INFO run=d7010db4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=157 role=server
+timestamp=2026-12-21T23:09:48.502Z level=INFO run=d7010db4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=158 role=server
+timestamp=2026-12-21T23:09:48.502Z level=INFO run=d7010db4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=158 role=server
+timestamp=2026-12-21T23:09:48.503Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb type=entries backend=node ignores=0 http.span=159 role=server
+timestamp=2026-12-21T23:09:48.503Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u type=entries backend=node ignores=0 http.span=159 role=server
+timestamp=2026-12-21T23:09:48.527Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/.config/opencode type=directory backend=inotify ignores=6 http.span=183 role=server
+timestamp=2026-12-21T23:09:48.537Z level=INFO run=d7010db4 message="location services booted" directory=/tmp/verify-sSEFcb/u workspaceID=undefined durationMs=72 http.span=193 role=server
+timestamp=2026-12-21T23:09:48.547Z level=INFO run=d7010db4 msg="loading plugin" id=opencode-starcraft@1.0.3 entrypoint=file:///tmp/verify-sSEFcb/u/cache/opencode/npm/opencode-starcraft@1.0.3/1797894587626/node_modules/opencode-starcraft/index.js http.span=203 role=server
+timestamp=2026-12-21T23:09:48.556Z level=WARN run=d7010db4 message="failed to load plugin" target=opencode-starcraft@1.0.3 ref=err_2eb824fc cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-sSEFcb/u/cache/opencode/npm/opencode-starcraft@1.0.3/1797894587626/node_modules/opencode-starcraft/index.js)])" http.span=212 role=server
+timestamp=2026-12-21T23:09:49.247Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:49.248Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:49.249Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:49.266Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:49.267Z level=INFO run=d7010db4 message="watcher started" path=/tmp/verify-sSEFcb/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:49.303Z level=INFO run=d7010db4 message=event event.id=evt_29ade4b77001aatGIy33cveVG4 event.created=1797894589303 event.type=provider.updated event.location.directory=/tmp/verify-sSEFcb/u event.location.workspaceID=undefined event.data={} http.span=959 role=server
+timestamp=2026-12-21T23:09:49.328Z level=INFO run=d7010db4 message=event event.id=evt_29ade4b90001KsKIqmoRUjEB9t event.created=1797894589328 event.type=model.updated event.location.directory=/tmp/verify-sSEFcb/u event.location.workspaceID=undefined event.data={} http.span=984 role=server
+timestamp=2026-12-21T23:09:49.343Z level=INFO run=d7010db4 message=event event.id=evt_29ade4b9e001H1qFviw2dHAwdc event.created=1797894589343 event.type=agent.updated event.location.directory=/tmp/verify-sSEFcb/u event.location.workspaceID=undefined event.data={} http.span=999 role=server
+timestamp=2026-12-21T23:09:49.343Z level=INFO run=d7010db4 message=event event.id=evt_29ade4b9f001F1S3FnbHfJpPq2 event.created=1797894589343 event.type=command.updated event.location.directory=/tmp/verify-sSEFcb/u event.location.workspaceID=undefined event.data={} http.span=999 role=server
+timestamp=2026-12-21T23:09:49.510Z level=ERROR run=d7010db4 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1166 role=server
+timestamp=2026-12-21T23:09:49.725Z level=INFO run=d7010db4 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:09:49.725Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:09:49.731Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:09:49.741Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:09:49.741Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:49.741Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:49.812Z level=INFO run=d7010db4 message="watcher stopped" path=/etc type=entries http.span=1468 role=server
+timestamp=2026-12-21T23:09:49.812Z level=INFO run=d7010db4 message="watcher stopped" path=/ type=entries http.span=1468 role=server
+timestamp=2026-12-21T23:09:49.813Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp type=entries http.span=1469 role=server
+timestamp=2026-12-21T23:09:49.813Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb type=entries http.span=1469 role=server
+timestamp=2026-12-21T23:09:49.813Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u type=entries http.span=1469 role=server
+timestamp=2026-12-21T23:09:49.816Z level=INFO run=d7010db4 message="watcher stopped" path=/tmp/verify-sSEFcb/u/.config/opencode type=directory http.span=1472 role=server

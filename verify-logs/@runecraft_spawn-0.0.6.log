@@ -1,0 +1,25 @@
+spec: @runecraft/spawn@0.0.6
+apiNames: @runecraft/spawn, spawn
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-uNNDxq/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41557
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:42.289Z level=INFO run=4bcb538f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@runecraft/spawn@0.0.6\"]" role=cli
+timestamp=2026-12-21T23:09:43.438Z level=INFO run=bf90e07c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41557\"]" role=cli
+timestamp=2026-12-21T23:09:43.726Z level=INFO run=bf90e07c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:43.749Z level=INFO run=bf90e07c message="database schema bootstrap completed" migrations=79 durationMs=23 role=server
+timestamp=2026-12-21T23:09:44.019Z level=INFO run=bf90e07c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=137 role=server
+timestamp=2026-12-21T23:09:44.021Z level=INFO run=bf90e07c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-21T23:09:44.021Z level=INFO run=bf90e07c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-21T23:09:44.022Z level=INFO run=bf90e07c message="watcher started" path=/tmp/verify-uNNDxq type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-21T23:09:44.023Z level=INFO run=bf90e07c message="watcher started" path=/tmp/verify-uNNDxq/u type=entries backend=node ignores=0 http.span=141 role=server
+timestamp=2026-12-21T23:09:44.064Z level=INFO run=bf90e07c message="watcher started" path=/tmp/verify-uNNDxq/u/.config/opencode type=directory backend=inotify ignores=6 http.span=182 role=server
+timestamp=2026-12-21T23:09:44.107Z level=INFO run=bf90e07c message="location services booted" directory=/tmp/verify-uNNDxq/u workspaceID=undefined durationMs=131 http.span=225 role=server
+timestamp=2026-12-21T23:09:44.149Z level=INFO run=bf90e07c msg="loading plugin" id=@runecraft/spawn@0.0.6 entrypoint=file:///tmp/verify-uNNDxq/u/cache/opencode/npm/@runecraft/spawn@0.0.6/1797894583065/node_modules/@runecraft/spawn/dist/index.js http.span=267 role=server
+timestamp=2026-12-21T23:09:44.188Z level=WARN run=bf90e07c message="failed to load plugin" target=@runecraft/spawn@0.0.6 ref=err_1762dde4 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=306 role=server

@@ -1,0 +1,30 @@
+spec: @suiramdev/opencode-meat@0.6.1
+apiNames: @suiramdev/opencode-meat, opencode-meat
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-037AQf/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42001
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:43.799Z level=INFO run=254255c3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@suiramdev/opencode-meat@0.6.1\"]" role=cli
+timestamp=2026-12-21T23:09:55.403Z level=INFO run=f436d420 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"42001\"]" role=cli
+timestamp=2026-12-21T23:09:55.752Z level=INFO run=f436d420 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:55.785Z level=INFO run=f436d420 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:09:55.798Z level=INFO run=f436d420 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-21T23:09:56.275Z level=INFO run=f436d420 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=211 role=server
+timestamp=2026-12-21T23:09:56.279Z level=INFO run=f436d420 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-21T23:09:56.281Z level=INFO run=f436d420 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=217 role=server
+timestamp=2026-12-21T23:09:56.282Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf type=entries backend=node ignores=0 http.span=218 role=server
+timestamp=2026-12-21T23:09:56.282Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf/u type=entries backend=node ignores=0 http.span=218 role=server
+timestamp=2026-12-21T23:09:56.349Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf/u/.config/opencode type=directory backend=inotify ignores=6 http.span=285 role=server
+timestamp=2026-12-21T23:09:56.381Z level=INFO run=f436d420 message="location services booted" directory=/tmp/verify-037AQf/u workspaceID=undefined durationMs=259 http.span=317 role=server
+timestamp=2026-12-21T23:09:56.397Z level=INFO run=f436d420 msg="loading plugin" id=@suiramdev/opencode-meat@0.6.1 entrypoint=file:///tmp/verify-037AQf/u/cache/opencode/npm/@suiramdev/opencode-meat@0.6.1/1797894595011/node_modules/@suiramdev/opencode-meat/src/index.ts http.span=333 role=server
+timestamp=2026-12-21T23:09:56.439Z level=WARN run=f436d420 message="failed to load plugin" target=@suiramdev/opencode-meat@0.6.1 ref=err_70e79b68 cause="Cause([Die(TypeError: Schema.isStartsWith is not a function. (In 'Schema.isStartsWith(\"wrk\")', 'Schema.isStartsWith' is undefined))])" http.span=375 role=server
+timestamp=2026-12-21T23:09:57.218Z level=ERROR run=f436d420 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1154 role=server
+timestamp=2026-12-21T23:09:57.507Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:57.508Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:57.509Z level=INFO run=f436d420 message="watcher started" path=/tmp/verify-037AQf/u/CLAUDE.md type=file backend=node ignores=0 role=server

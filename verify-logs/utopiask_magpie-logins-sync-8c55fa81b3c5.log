@@ -1,0 +1,48 @@
+spec: utopiask/magpie-logins-sync#8c55fa81b3c5353008b8e65a02fda98bec043fce
+apiNames: utopiask/magpie-logins-sync, magpie-logins-sync
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Tj7LGv/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44279
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:45.567Z level=INFO run=cf4b46dd message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"utopiask/magpie-logins-sync#8c55fa81b3c5353008b8e65a02fda98bec043fce\"]" role=cli
+timestamp=2026-12-21T23:09:46.779Z level=INFO run=80579d3b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44279\"]" role=cli
+timestamp=2026-12-21T23:09:47.140Z level=INFO run=80579d3b message="Sent HTTP response" http.span=8 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:09:47.257Z level=INFO run=80579d3b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:47.341Z level=INFO run=80579d3b message="database schema bootstrap completed" migrations=79 durationMs=84 role=server
+timestamp=2026-12-21T23:09:47.512Z level=INFO run=80579d3b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-21T23:09:47.514Z level=INFO run=80579d3b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=87 role=server
+timestamp=2026-12-21T23:09:47.514Z level=INFO run=80579d3b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=87 role=server
+timestamp=2026-12-21T23:09:47.515Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv type=entries backend=node ignores=0 http.span=88 role=server
+timestamp=2026-12-21T23:09:47.516Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-21T23:09:47.548Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/.config/opencode type=directory backend=inotify ignores=6 http.span=121 role=server
+timestamp=2026-12-21T23:09:47.594Z level=INFO run=80579d3b message="location services booted" directory=/tmp/verify-Tj7LGv/u workspaceID=undefined durationMs=121 http.span=167 role=server
+timestamp=2026-12-21T23:09:47.610Z level=INFO run=80579d3b msg="loading plugin" id=utopiask/magpie-logins-sync#8c55fa81b3c5353008b8e65a02fda98bec043fce entrypoint=file:///tmp/verify-Tj7LGv/u/cache/opencode/npm/git-magpie-logins-sync-965d7190bf07/1797894586328/node_modules/magpie-logins-sync/index.mjs http.span=183 role=server
+timestamp=2026-12-21T23:09:47.623Z level=WARN run=80579d3b message="failed to load plugin" target=utopiask/magpie-logins-sync#8c55fa81b3c5353008b8e65a02fda98bec043fce ref=err_ab5cdc01 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=196 role=server
+timestamp=2026-12-21T23:09:48.259Z level=ERROR run=80579d3b message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=832 role=server
+timestamp=2026-12-21T23:09:48.505Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:48.506Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:48.506Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:48.537Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:48.538Z level=INFO run=80579d3b message="watcher started" path=/tmp/verify-Tj7LGv/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:48.616Z level=INFO run=80579d3b message=event event.id=evt_29ade48c8001v6qAeqPzMLYspv event.created=1797894588616 event.type=provider.updated event.location.directory=/tmp/verify-Tj7LGv/u event.location.workspaceID=undefined event.data={} http.span=1189 role=server
+timestamp=2026-12-21T23:09:48.688Z level=INFO run=80579d3b message=event event.id=evt_29ade4910001Y1abqz6NoFDA7v event.created=1797894588688 event.type=model.updated event.location.directory=/tmp/verify-Tj7LGv/u event.location.workspaceID=undefined event.data={} http.span=1261 role=server
+timestamp=2026-12-21T23:09:48.699Z level=INFO run=80579d3b message=event event.id=evt_29ade491b001PjY3fFLI4NPEPS event.created=1797894588699 event.type=agent.updated event.location.directory=/tmp/verify-Tj7LGv/u event.location.workspaceID=undefined event.data={} http.span=1272 role=server
+timestamp=2026-12-21T23:09:48.699Z level=INFO run=80579d3b message=event event.id=evt_29ade491b002wIxdYbvBVb6SVj event.created=1797894588699 event.type=command.updated event.location.directory=/tmp/verify-Tj7LGv/u event.location.workspaceID=undefined event.data={} http.span=1272 role=server
+timestamp=2026-12-21T23:09:48.840Z level=INFO run=80579d3b message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:09:48.840Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:09:48.841Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:09:48.847Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:09:48.847Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:48.850Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:48.894Z level=INFO run=80579d3b message="watcher stopped" path=/etc type=entries http.span=1467 role=server
+timestamp=2026-12-21T23:09:48.894Z level=INFO run=80579d3b message="watcher stopped" path=/ type=entries http.span=1467 role=server
+timestamp=2026-12-21T23:09:48.894Z level=INFO run=80579d3b message="watcher stopped" path=/tmp type=entries http.span=1467 role=server
+timestamp=2026-12-21T23:09:48.894Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv type=entries http.span=1467 role=server
+timestamp=2026-12-21T23:09:48.894Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u type=entries http.span=1467 role=server
+timestamp=2026-12-21T23:09:48.895Z level=INFO run=80579d3b message="watcher stopped" path=/tmp/verify-Tj7LGv/u/.config/opencode type=directory http.span=1468 role=server

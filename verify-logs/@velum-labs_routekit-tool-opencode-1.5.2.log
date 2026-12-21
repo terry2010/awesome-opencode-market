@@ -1,0 +1,47 @@
+spec: @velum-labs/routekit-tool-opencode@1.5.2
+apiNames: @velum-labs/routekit-tool-opencode, routekit-tool-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LyUSin/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39385
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:58.464Z level=INFO run=817dc659 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@velum-labs/routekit-tool-opencode@1.5.2\"]" role=cli
+timestamp=2026-12-21T23:10:09.947Z level=INFO run=943db286 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39385\"]" role=cli
+timestamp=2026-12-21T23:10:10.373Z level=INFO run=943db286 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:10:10.429Z level=INFO run=943db286 message="database schema bootstrap completed" migrations=79 durationMs=56 role=server
+timestamp=2026-12-21T23:10:10.835Z level=INFO run=943db286 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=210 role=server
+timestamp=2026-12-21T23:10:10.836Z level=INFO run=943db286 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=211 role=server
+timestamp=2026-12-21T23:10:10.836Z level=INFO run=943db286 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=211 role=server
+timestamp=2026-12-21T23:10:10.837Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin type=entries backend=node ignores=0 http.span=212 role=server
+timestamp=2026-12-21T23:10:10.837Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u type=entries backend=node ignores=0 http.span=212 role=server
+timestamp=2026-12-21T23:10:10.866Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/.config/opencode type=directory backend=inotify ignores=6 http.span=241 role=server
+timestamp=2026-12-21T23:10:10.875Z level=INFO run=943db286 message="location services booted" directory=/tmp/verify-LyUSin/u workspaceID=undefined durationMs=87 http.span=250 role=server
+timestamp=2026-12-21T23:10:10.896Z level=INFO run=943db286 msg="loading plugin" id=@velum-labs/routekit-tool-opencode@1.5.2 entrypoint=file:///tmp/verify-LyUSin/u/cache/opencode/npm/@velum-labs/routekit-tool-opencode@1.5.2/1797894609378/node_modules/@velum-labs/routekit-tool-opencode/dist/index.js http.span=271 role=server
+timestamp=2026-12-21T23:10:11.078Z level=WARN run=943db286 message="failed to load plugin" target=@velum-labs/routekit-tool-opencode@1.5.2 ref=err_4053ab67 cause="Cause([Die(Error: Cannot load \"effect/dist/unstable/process/index.js\" from plugin node_modules: \"effect/dist/unstable/process/index.js\" is not provided by OpenCode; plugins must use the host's \"effect\" and \"@opencode/plugin\" modules.)])" http.span=453 role=server
+timestamp=2026-12-21T23:10:11.765Z level=ERROR run=943db286 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1140 role=server
+timestamp=2026-12-21T23:10:12.284Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:12.285Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:12.285Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:12.371Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:12.373Z level=INFO run=943db286 message="watcher started" path=/tmp/verify-LyUSin/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:12.438Z level=INFO run=943db286 message=event event.id=evt_29adea5d5001C78gexl5C6pZ0E event.created=1797894612438 event.type=provider.updated event.location.directory=/tmp/verify-LyUSin/u event.location.workspaceID=undefined event.data={} http.span=1813 role=server
+timestamp=2026-12-21T23:10:12.495Z level=INFO run=943db286 message=event event.id=evt_29adea60f001SpL1whHjc9hKGq event.created=1797894612495 event.type=model.updated event.location.directory=/tmp/verify-LyUSin/u event.location.workspaceID=undefined event.data={} http.span=1870 role=server
+timestamp=2026-12-21T23:10:12.516Z level=INFO run=943db286 message=event event.id=evt_29adea624001Hr4tjXT9NKBDLQ event.created=1797894612516 event.type=agent.updated event.location.directory=/tmp/verify-LyUSin/u event.location.workspaceID=undefined event.data={} http.span=1891 role=server
+timestamp=2026-12-21T23:10:12.516Z level=INFO run=943db286 message=event event.id=evt_29adea6240028Ccl4pKekk5Pd8 event.created=1797894612516 event.type=command.updated event.location.directory=/tmp/verify-LyUSin/u event.location.workspaceID=undefined event.data={} http.span=1891 role=server
+timestamp=2026-12-21T23:10:12.673Z level=INFO run=943db286 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:10:12.673Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:10:12.673Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:10:12.677Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:10:12.677Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:10:12.678Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:10:12.705Z level=INFO run=943db286 message="watcher stopped" path=/etc type=entries http.span=2080 role=server
+timestamp=2026-12-21T23:10:12.706Z level=INFO run=943db286 message="watcher stopped" path=/ type=entries http.span=2081 role=server
+timestamp=2026-12-21T23:10:12.706Z level=INFO run=943db286 message="watcher stopped" path=/tmp type=entries http.span=2081 role=server
+timestamp=2026-12-21T23:10:12.706Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin type=entries http.span=2081 role=server
+timestamp=2026-12-21T23:10:12.706Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u type=entries http.span=2081 role=server
+timestamp=2026-12-21T23:10:12.709Z level=INFO run=943db286 message="watcher stopped" path=/tmp/verify-LyUSin/u/.config/opencode type=directory http.span=2084 role=server

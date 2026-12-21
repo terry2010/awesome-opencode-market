@@ -1,0 +1,48 @@
+spec: waldoibarra/opencode-agents-cascade#c43b458b1de98392223f12e5835204b02d6c7b3b
+apiNames: waldoibarra/opencode-agents-cascade, opencode-agents-cascade
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-WEQQOs/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42541
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:58.309Z level=INFO run=ac28031d message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"waldoibarra/opencode-agents-cascade#c43b458b1de98392223f12e5835204b02d6c7b3b\"]" role=cli
+timestamp=2026-12-21T23:09:59.372Z level=INFO run=26474f9d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"42541\"]" role=cli
+timestamp=2026-12-21T23:09:59.725Z level=INFO run=26474f9d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:59.749Z level=INFO run=26474f9d message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:09:59.770Z level=INFO run=26474f9d message="database schema bootstrap completed" migrations=79 durationMs=45 role=server
+timestamp=2026-12-21T23:10:00.135Z level=INFO run=26474f9d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-21T23:10:00.136Z level=INFO run=26474f9d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-21T23:10:00.137Z level=INFO run=26474f9d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-21T23:10:00.137Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-21T23:10:00.138Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u type=entries backend=node ignores=0 http.span=122 role=server
+timestamp=2026-12-21T23:10:00.189Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/.config/opencode type=directory backend=inotify ignores=6 http.span=173 role=server
+timestamp=2026-12-21T23:10:00.200Z level=INFO run=26474f9d message="location services booted" directory=/tmp/verify-WEQQOs/u workspaceID=undefined durationMs=114 http.span=184 role=server
+timestamp=2026-12-21T23:10:00.239Z level=INFO run=26474f9d msg="loading plugin" id=waldoibarra/opencode-agents-cascade#c43b458b1de98392223f12e5835204b02d6c7b3b entrypoint=file:///tmp/verify-WEQQOs/u/cache/opencode/npm/git-opencode-agents-cascade-221f27f6af49/1797894598997/node_modules/opencode-agents-cascade/src/index.ts http.span=223 role=server
+timestamp=2026-12-21T23:10:00.244Z level=WARN run=26474f9d message="failed to load plugin" target=waldoibarra/opencode-agents-cascade#c43b458b1de98392223f12e5835204b02d6c7b3b ref=err_c3c59333 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=228 role=server
+timestamp=2026-12-21T23:10:00.990Z level=ERROR run=26474f9d message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=974 role=server
+timestamp=2026-12-21T23:10:01.439Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:01.441Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:01.441Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:01.500Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:01.502Z level=INFO run=26474f9d message="watcher started" path=/tmp/verify-WEQQOs/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:10:01.556Z level=INFO run=26474f9d message=event event.id=evt_29ade7b54001oIrjDrAMxHtyvR event.created=1797894601556 event.type=provider.updated event.location.directory=/tmp/verify-WEQQOs/u event.location.workspaceID=undefined event.data={} http.span=1540 role=server
+timestamp=2026-12-21T23:10:01.596Z level=INFO run=26474f9d message=event event.id=evt_29ade7b7b001SzX37KIaQMYRz1 event.created=1797894601595 event.type=model.updated event.location.directory=/tmp/verify-WEQQOs/u event.location.workspaceID=undefined event.data={} http.span=1580 role=server
+timestamp=2026-12-21T23:10:01.610Z level=INFO run=26474f9d message=event event.id=evt_29ade7b8a001mz0vhHaTzGSRtx event.created=1797894601610 event.type=agent.updated event.location.directory=/tmp/verify-WEQQOs/u event.location.workspaceID=undefined event.data={} http.span=1594 role=server
+timestamp=2026-12-21T23:10:01.610Z level=INFO run=26474f9d message=event event.id=evt_29ade7b8a0027pWktOCcnuS7to event.created=1797894601610 event.type=command.updated event.location.directory=/tmp/verify-WEQQOs/u event.location.workspaceID=undefined event.data={} http.span=1594 role=server
+timestamp=2026-12-21T23:10:01.839Z level=INFO run=26474f9d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:10:01.841Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:10:01.841Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:10:01.851Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:10:01.854Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:10:01.855Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:10:01.908Z level=INFO run=26474f9d message="watcher stopped" path=/etc type=entries http.span=1892 role=server
+timestamp=2026-12-21T23:10:01.908Z level=INFO run=26474f9d message="watcher stopped" path=/ type=entries http.span=1892 role=server
+timestamp=2026-12-21T23:10:01.908Z level=INFO run=26474f9d message="watcher stopped" path=/tmp type=entries http.span=1892 role=server
+timestamp=2026-12-21T23:10:01.908Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs type=entries http.span=1892 role=server
+timestamp=2026-12-21T23:10:01.908Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u type=entries http.span=1892 role=server
+timestamp=2026-12-21T23:10:01.924Z level=INFO run=26474f9d message="watcher stopped" path=/tmp/verify-WEQQOs/u/.config/opencode type=directory http.span=1908 role=server

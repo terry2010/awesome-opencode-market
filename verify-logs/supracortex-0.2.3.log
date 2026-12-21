@@ -1,0 +1,47 @@
+spec: supracortex@0.2.3
+apiNames: supracortex
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-iJTvby/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45453
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:09:38.815Z level=INFO run=f28588e2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"supracortex@0.2.3\"]" role=cli
+timestamp=2026-12-21T23:09:49.862Z level=INFO run=56bc3b06 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45453\"]" role=cli
+timestamp=2026-12-21T23:09:50.017Z level=INFO run=56bc3b06 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:09:50.048Z level=INFO run=56bc3b06 message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
+timestamp=2026-12-21T23:09:50.121Z level=INFO run=56bc3b06 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=37 role=server
+timestamp=2026-12-21T23:09:50.122Z level=INFO run=56bc3b06 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=38 role=server
+timestamp=2026-12-21T23:09:50.122Z level=INFO run=56bc3b06 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=38 role=server
+timestamp=2026-12-21T23:09:50.122Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby type=entries backend=node ignores=0 http.span=38 role=server
+timestamp=2026-12-21T23:09:50.122Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u type=entries backend=node ignores=0 http.span=38 role=server
+timestamp=2026-12-21T23:09:50.134Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/.config/opencode type=directory backend=inotify ignores=6 http.span=50 role=server
+timestamp=2026-12-21T23:09:50.138Z level=INFO run=56bc3b06 message="location services booted" directory=/tmp/verify-iJTvby/u workspaceID=undefined durationMs=32 http.span=54 role=server
+timestamp=2026-12-21T23:09:50.144Z level=INFO run=56bc3b06 msg="loading plugin" id=supracortex@0.2.3 entrypoint=file:///tmp/verify-iJTvby/u/cache/opencode/npm/supracortex@0.2.3/1797894589690/node_modules/supracortex/dist/api.js http.span=60 role=server
+timestamp=2026-12-21T23:09:50.163Z level=WARN run=56bc3b06 message="failed to load plugin" target=supracortex@0.2.3 ref=err_13bb3e51 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=79 role=server
+timestamp=2026-12-21T23:09:50.449Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:50.450Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:50.450Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:50.459Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:50.460Z level=INFO run=56bc3b06 message="watcher started" path=/tmp/verify-iJTvby/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:09:50.476Z level=INFO run=56bc3b06 message=event event.id=evt_29ade500c001KJvEUmT47gGsu8 event.created=1797894590476 event.type=provider.updated event.location.directory=/tmp/verify-iJTvby/u event.location.workspaceID=undefined event.data={} http.span=392 role=server
+timestamp=2026-12-21T23:09:50.490Z level=INFO run=56bc3b06 message=event event.id=evt_29ade501a001J5XCZ9znhVhW5B event.created=1797894590490 event.type=model.updated event.location.directory=/tmp/verify-iJTvby/u event.location.workspaceID=undefined event.data={} http.span=406 role=server
+timestamp=2026-12-21T23:09:50.497Z level=INFO run=56bc3b06 message=event event.id=evt_29ade5021001rhR1JAgKy0FZwO event.created=1797894590497 event.type=agent.updated event.location.directory=/tmp/verify-iJTvby/u event.location.workspaceID=undefined event.data={} http.span=413 role=server
+timestamp=2026-12-21T23:09:50.497Z level=INFO run=56bc3b06 message=event event.id=evt_29ade5021002IOic8vYbD72yCW event.created=1797894590497 event.type=command.updated event.location.directory=/tmp/verify-iJTvby/u event.location.workspaceID=undefined event.data={} http.span=413 role=server
+timestamp=2026-12-21T23:09:50.834Z level=ERROR run=56bc3b06 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=750 role=server
+timestamp=2026-12-21T23:09:50.938Z level=INFO run=56bc3b06 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:09:50.938Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:09:50.938Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:09:50.941Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:09:50.942Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:50.942Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:09:50.954Z level=INFO run=56bc3b06 message="watcher stopped" path=/etc type=entries http.span=870 role=server
+timestamp=2026-12-21T23:09:50.954Z level=INFO run=56bc3b06 message="watcher stopped" path=/ type=entries http.span=870 role=server
+timestamp=2026-12-21T23:09:50.954Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp type=entries http.span=870 role=server
+timestamp=2026-12-21T23:09:50.954Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby type=entries http.span=870 role=server
+timestamp=2026-12-21T23:09:50.954Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u type=entries http.span=870 role=server
+timestamp=2026-12-21T23:09:50.955Z level=INFO run=56bc3b06 message="watcher stopped" path=/tmp/verify-iJTvby/u/.config/opencode type=directory http.span=871 role=server
