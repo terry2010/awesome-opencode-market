@@ -1,0 +1,31 @@
+spec: magpie-freebuff-provider@0.3.0-beta.1
+apiNames: magpie-freebuff-provider
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Xaudj7/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44463
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.1s  layer @opencode/Worktree releasing
+  0.1s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer @opencode/LocationLifecycle releasing
+  0.0s  layer @opencode/Permission releasing
+  0.0s  layer @opencode/Config releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T22:47:00.218Z level=INFO run=a581774a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"magpie-freebuff-provider@0.3.0-beta.1\"]" role=cli
+timestamp=2026-12-21T22:47:00.826Z level=INFO run=7f0d53d9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44463\"]" role=cli
+timestamp=2026-12-21T22:47:01.277Z level=INFO run=7f0d53d9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T22:47:01.320Z level=INFO run=7f0d53d9 message="database schema bootstrap completed" migrations=79 durationMs=43 role=server
+timestamp=2026-12-21T22:47:01.574Z level=INFO run=7f0d53d9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-21T22:47:01.575Z level=INFO run=7f0d53d9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-21T22:47:01.575Z level=INFO run=7f0d53d9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-21T22:47:01.576Z level=INFO run=7f0d53d9 message="watcher started" path=/tmp/verify-Xaudj7 type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-21T22:47:01.577Z level=INFO run=7f0d53d9 message="watcher started" path=/tmp/verify-Xaudj7/u type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-21T22:47:01.619Z level=INFO run=7f0d53d9 message="watcher started" path=/tmp/verify-Xaudj7/u/.config/opencode type=directory backend=inotify ignores=6 http.span=155 role=server
+timestamp=2026-12-21T22:47:01.665Z level=INFO run=7f0d53d9 message="location services booted" directory=/tmp/verify-Xaudj7/u workspaceID=undefined durationMs=134 http.span=201 role=server
+timestamp=2026-12-21T22:47:01.676Z level=INFO run=7f0d53d9 msg="loading plugin" id=magpie-freebuff-provider@0.3.0-beta.1 entrypoint=file:///tmp/verify-Xaudj7/u/cache/opencode/npm/magpie-freebuff-provider@0.3.0-beta.1/1797893220404/node_modules/magpie-freebuff-provider/index.mjs http.span=212 role=server
+timestamp=2026-12-21T22:47:01.693Z level=WARN run=7f0d53d9 message="failed to load plugin" target=magpie-freebuff-provider@0.3.0-beta.1 ref=err_d12ca144 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=229 role=server
