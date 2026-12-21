@@ -1,0 +1,48 @@
+spec: @esteban-ll-aguilar/harness-cli@1.3.3
+apiNames: @esteban-ll-aguilar/harness-cli, harness-cli
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-VUX2tK/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39795
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:02:39.927Z level=INFO run=8e2af5f0 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@esteban-ll-aguilar/harness-cli@1.3.3\"]" role=cli
+timestamp=2026-12-21T23:02:48.233Z level=INFO run=33003758 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39795\"]" role=cli
+timestamp=2026-12-21T23:02:48.480Z level=INFO run=33003758 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:02:48.507Z level=INFO run=33003758 message="database schema bootstrap completed" migrations=79 durationMs=27 role=server
+timestamp=2026-12-21T23:02:48.517Z level=INFO run=33003758 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:02:48.848Z level=INFO run=33003758 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-21T23:02:48.849Z level=INFO run=33003758 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-21T23:02:48.849Z level=INFO run=33003758 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-21T23:02:48.850Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-21T23:02:48.850Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-21T23:02:48.872Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/.config/opencode type=directory backend=inotify ignores=6 http.span=95 role=server
+timestamp=2026-12-21T23:02:48.880Z level=INFO run=33003758 message="location services booted" directory=/tmp/verify-VUX2tK/u workspaceID=undefined durationMs=66 http.span=103 role=server
+timestamp=2026-12-21T23:02:48.895Z level=INFO run=33003758 msg="loading plugin" id=@esteban-ll-aguilar/harness-cli@1.3.3 entrypoint=file:///tmp/verify-VUX2tK/u/cache/opencode/npm/@esteban-ll-aguilar/harness-cli@1.3.3/1797894168034/node_modules/@esteban-ll-aguilar/harness-cli/src/cli.js http.span=118 role=server
+timestamp=2026-12-21T23:02:48.926Z level=WARN run=33003758 message="failed to load plugin" target=@esteban-ll-aguilar/harness-cli@1.3.3 ref=err_d92562f9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=149 role=server
+timestamp=2026-12-21T23:02:49.499Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:49.501Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:49.501Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:49.522Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:49.523Z level=INFO run=33003758 message="watcher started" path=/tmp/verify-VUX2tK/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:49.551Z level=INFO run=33003758 message=event event.id=evt_29ad7e3cf001Mc14yWiBoqZ1IP event.created=1797894169551 event.type=provider.updated event.location.directory=/tmp/verify-VUX2tK/u event.location.workspaceID=undefined event.data={} http.span=774 role=server
+timestamp=2026-12-21T23:02:49.578Z level=INFO run=33003758 message=event event.id=evt_29ad7e3ea001fD0iMjGSTIi2d9 event.created=1797894169578 event.type=model.updated event.location.directory=/tmp/verify-VUX2tK/u event.location.workspaceID=undefined event.data={} http.span=801 role=server
+timestamp=2026-12-21T23:02:49.591Z level=INFO run=33003758 message=event event.id=evt_29ad7e3f600184KZacxogd3mwl event.created=1797894169591 event.type=agent.updated event.location.directory=/tmp/verify-VUX2tK/u event.location.workspaceID=undefined event.data={} http.span=814 role=server
+timestamp=2026-12-21T23:02:49.591Z level=INFO run=33003758 message=event event.id=evt_29ad7e3f7001CemAB5z3RpC6ac event.created=1797894169591 event.type=command.updated event.location.directory=/tmp/verify-VUX2tK/u event.location.workspaceID=undefined event.data={} http.span=814 role=server
+timestamp=2026-12-21T23:02:49.684Z level=ERROR run=33003758 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=907 role=server
+timestamp=2026-12-21T23:02:49.698Z level=INFO run=33003758 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:02:49.698Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:02:49.698Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:02:49.703Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:02:49.704Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:02:49.704Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:02:49.729Z level=INFO run=33003758 message="watcher stopped" path=/etc type=entries http.span=952 role=server
+timestamp=2026-12-21T23:02:49.729Z level=INFO run=33003758 message="watcher stopped" path=/ type=entries http.span=952 role=server
+timestamp=2026-12-21T23:02:49.729Z level=INFO run=33003758 message="watcher stopped" path=/tmp type=entries http.span=952 role=server
+timestamp=2026-12-21T23:02:49.729Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK type=entries http.span=952 role=server
+timestamp=2026-12-21T23:02:49.730Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u type=entries http.span=953 role=server
+timestamp=2026-12-21T23:02:49.731Z level=INFO run=33003758 message="watcher stopped" path=/tmp/verify-VUX2tK/u/.config/opencode type=directory http.span=954 role=server

@@ -1,0 +1,11 @@
+spec: dyegolara/lnurl-auth-agents#dfb0556da4c3b91a2356b2b6837f0155ccf348a8
+apiNames: dyegolara/lnurl-auth-agents, lnurl-auth-agents
+verdict: plugin load terminates the opencode host process (exit code 2) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42769
+Unknown option: --port
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:02:34.572Z level=INFO run=66c928d8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"dyegolara/lnurl-auth-agents#dfb0556da4c3b91a2356b2b6837f0155ccf348a8\"]" role=cli

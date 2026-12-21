@@ -1,0 +1,47 @@
+spec: cuddlesgiggles/teleagent-auth#3e7062a473fccedde9f6211e30d730425db8c429
+apiNames: cuddlesgiggles/teleagent-auth, teleagent-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-FHudht/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45875
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:02:28.079Z level=INFO run=e9d088e9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"cuddlesgiggles/teleagent-auth#3e7062a473fccedde9f6211e30d730425db8c429\"]" role=cli
+timestamp=2026-12-21T23:02:28.746Z level=INFO run=6d92e7fe message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45875\"]" role=cli
+timestamp=2026-12-21T23:02:29.053Z level=INFO run=6d92e7fe message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:02:29.097Z level=INFO run=6d92e7fe message="database schema bootstrap completed" migrations=79 durationMs=44 role=server
+timestamp=2026-12-21T23:02:29.298Z level=INFO run=6d92e7fe message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-21T23:02:29.299Z level=INFO run=6d92e7fe message="watcher started" path=/ type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-21T23:02:29.299Z level=INFO run=6d92e7fe message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-21T23:02:29.300Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht type=entries backend=node ignores=0 http.span=108 role=server
+timestamp=2026-12-21T23:02:29.300Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u type=entries backend=node ignores=0 http.span=108 role=server
+timestamp=2026-12-21T23:02:29.332Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/.config/opencode type=directory backend=inotify ignores=6 http.span=140 role=server
+timestamp=2026-12-21T23:02:29.344Z level=INFO run=6d92e7fe message="location services booted" directory=/tmp/verify-FHudht/u workspaceID=undefined durationMs=87 http.span=152 role=server
+timestamp=2026-12-21T23:02:29.385Z level=INFO run=6d92e7fe msg="loading plugin" id=cuddlesgiggles/teleagent-auth#3e7062a473fccedde9f6211e30d730425db8c429 entrypoint=file:///tmp/verify-FHudht/u/cache/opencode/npm/git-teleagent-auth-44484aa50ed6/1797894148415/node_modules/opencode-teleagent-auth/index.mjs http.span=193 role=server
+timestamp=2026-12-21T23:02:29.394Z level=WARN run=6d92e7fe message="failed to load plugin" target=cuddlesgiggles/teleagent-auth#3e7062a473fccedde9f6211e30d730425db8c429 ref=err_637c1854 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=202 role=server
+timestamp=2026-12-21T23:02:30.190Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:30.194Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:30.194Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:30.198Z level=ERROR run=6d92e7fe message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1006 role=server
+timestamp=2026-12-21T23:02:30.262Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:30.264Z level=INFO run=6d92e7fe message="watcher started" path=/tmp/verify-FHudht/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:02:30.329Z level=INFO run=6d92e7fe message=event event.id=evt_29ad798b9001QuwZH4yVkN7PVJ event.created=1797894150329 event.type=provider.updated event.location.directory=/tmp/verify-FHudht/u event.location.workspaceID=undefined event.data={} http.span=1137 role=server
+timestamp=2026-12-21T23:02:30.357Z level=INFO run=6d92e7fe message=event event.id=evt_29ad798d5001irwFu5956GjzyM event.created=1797894150357 event.type=model.updated event.location.directory=/tmp/verify-FHudht/u event.location.workspaceID=undefined event.data={} http.span=1165 role=server
+timestamp=2026-12-21T23:02:30.370Z level=INFO run=6d92e7fe message=event event.id=evt_29ad798e2001YMS0aVuvBdnJul event.created=1797894150370 event.type=agent.updated event.location.directory=/tmp/verify-FHudht/u event.location.workspaceID=undefined event.data={} http.span=1178 role=server
+timestamp=2026-12-21T23:02:30.370Z level=INFO run=6d92e7fe message=event event.id=evt_29ad798e2002mFFaJMAoUhnZ6k event.created=1797894150370 event.type=command.updated event.location.directory=/tmp/verify-FHudht/u event.location.workspaceID=undefined event.data={} http.span=1178 role=server
+timestamp=2026-12-21T23:02:30.681Z level=INFO run=6d92e7fe message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:02:30.681Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:02:30.681Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:02:30.686Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:02:30.687Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:02:30.687Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:02:30.812Z level=INFO run=6d92e7fe message="watcher stopped" path=/etc type=entries http.span=1620 role=server
+timestamp=2026-12-21T23:02:30.814Z level=INFO run=6d92e7fe message="watcher stopped" path=/ type=entries http.span=1622 role=server
+timestamp=2026-12-21T23:02:30.815Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp type=entries http.span=1623 role=server
+timestamp=2026-12-21T23:02:30.815Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht type=entries http.span=1623 role=server
+timestamp=2026-12-21T23:02:30.815Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u type=entries http.span=1623 role=server
+timestamp=2026-12-21T23:02:30.833Z level=INFO run=6d92e7fe message="watcher stopped" path=/tmp/verify-FHudht/u/.config/opencode type=directory http.span=1641 role=server
