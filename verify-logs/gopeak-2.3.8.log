@@ -1,0 +1,38 @@
+spec: gopeak@2.3.8
+apiNames: gopeak
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-b5qeD5/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33923
+[SERVER] Could not find Godot in common locations for linux
+[SERVER] Set GODOT_PATH=/path/to/godot environment variable or pass { godotPath: '/path/to/godot' } in the config to specify the correct path.
+[SERVER] Using default path: /usr/bin/godot, but this may not work.
+[SERVER] This fallback behavior will be removed in a future version. Set strictPathValidation: true to opt-in to the new behavior.
+[SERVER] Warning: Using potentially invalid Godot path: /usr/bin/godot
+[SERVER] This may cause issues when executing Godot commands
+[SERVER] This fallback behavior will be removed in a future version. Set strictPathValidation: true to opt-in to the new behavior.
+[SERVER] Using Godot at: /usr/bin/godot
+Godot MCP server running on stdio
+[2026-12-21T23:06:22.711Z] [GodotBridge:INFO] Unified HTTP+WS bridge listening on 127.0.0.1:6505
+[SERVER] Godot Editor Bridge started on 127.0.0.1:6505
+[2026-12-21T23:06:24.247Z] [GodotBridge:INFO] WebSocket bridge stopped
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:16.960Z level=INFO run=eb4b03fb message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"gopeak@2.3.8\"]" role=cli
+timestamp=2026-12-21T23:06:21.720Z level=INFO run=3c9b8403 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33923\"]" role=cli
+timestamp=2026-12-21T23:06:22.052Z level=INFO run=3c9b8403 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:22.087Z level=INFO run=3c9b8403 message="database schema bootstrap completed" migrations=79 durationMs=35 role=server
+timestamp=2026-12-21T23:06:22.365Z level=INFO run=3c9b8403 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=159 role=server
+timestamp=2026-12-21T23:06:22.366Z level=INFO run=3c9b8403 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-21T23:06:22.366Z level=INFO run=3c9b8403 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-21T23:06:22.367Z level=INFO run=3c9b8403 message="watcher started" path=/tmp/verify-b5qeD5 type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-21T23:06:22.367Z level=INFO run=3c9b8403 message="watcher started" path=/tmp/verify-b5qeD5/u type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-21T23:06:22.397Z level=INFO run=3c9b8403 message="watcher started" path=/tmp/verify-b5qeD5/u/.config/opencode type=directory backend=inotify ignores=6 http.span=191 role=server
+timestamp=2026-12-21T23:06:22.412Z level=INFO run=3c9b8403 message="location services booted" directory=/tmp/verify-b5qeD5/u workspaceID=undefined durationMs=96 http.span=206 role=server
+timestamp=2026-12-21T23:06:22.427Z level=INFO run=3c9b8403 msg="loading plugin" id=gopeak@2.3.8 entrypoint=file:///tmp/verify-b5qeD5/u/cache/opencode/npm/gopeak@2.3.8/1797894381230/node_modules/gopeak/build/index.js http.span=221 role=server
+timestamp=2026-12-21T23:06:22.688Z level=WARN run=3c9b8403 message="failed to load plugin" target=gopeak@2.3.8 ref=err_4d97f9a2 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=482 role=server
+timestamp=2026-12-21T23:06:23.465Z level=ERROR run=3c9b8403 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1259 role=server

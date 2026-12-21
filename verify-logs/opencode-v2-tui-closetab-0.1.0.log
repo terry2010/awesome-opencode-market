@@ -1,0 +1,49 @@
+spec: opencode-v2-tui-closetab@0.1.0
+apiNames: opencode-v2-tui-closetab
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-mPWK8K/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33325
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:44.523Z level=INFO run=876d41c6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-v2-tui-closetab@0.1.0\"]" role=cli
+timestamp=2026-12-21T23:06:59.826Z level=INFO run=cb780447 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33325\"]" role=cli
+timestamp=2026-12-21T23:07:00.136Z level=INFO run=cb780447 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:07:00.163Z level=INFO run=cb780447 message="database schema bootstrap completed" migrations=79 durationMs=27 role=server
+timestamp=2026-12-21T23:07:00.169Z level=INFO run=cb780447 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:07:00.475Z level=INFO run=cb780447 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=46 role=server
+timestamp=2026-12-21T23:07:00.476Z level=INFO run=cb780447 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-12-21T23:07:00.476Z level=INFO run=cb780447 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=47 role=server
+timestamp=2026-12-21T23:07:00.477Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:07:00.477Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-21T23:07:00.493Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/.config/opencode type=directory backend=inotify ignores=6 http.span=64 role=server
+timestamp=2026-12-21T23:07:00.498Z level=INFO run=cb780447 message="location services booted" directory=/tmp/verify-mPWK8K/u workspaceID=undefined durationMs=43 http.span=69 role=server
+timestamp=2026-12-21T23:07:00.507Z level=INFO run=cb780447 msg="loading plugin" id=opencode-v2-tui-closetab@0.1.0 entrypoint=file:///tmp/verify-mPWK8K/u/cache/opencode/npm/opencode-v2-tui-closetab@0.1.0/1797894419646/node_modules/opencode-v2-tui-closetab/src/index.ts http.span=78 role=server
+timestamp=2026-12-21T23:07:00.519Z level=WARN run=cb780447 message="failed to load plugin" target=opencode-v2-tui-closetab@0.1.0 ref=err_25d45e33 cause="Cause([Die(TypeError: Schema.isStartsWith is not a function. (In 'Schema.isStartsWith(\"wrk\")', 'Schema.isStartsWith' is undefined))])" http.span=90 role=server
+timestamp=2026-12-21T23:07:00.900Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:00.901Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:00.901Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:00.918Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:00.919Z level=INFO run=cb780447 message="watcher started" path=/tmp/verify-mPWK8K/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:00.934Z level=INFO run=cb780447 message=event event.id=evt_29adbb9c6001sRJ6toZtF9X47m event.created=1797894420934 event.type=provider.updated event.location.directory=/tmp/verify-mPWK8K/u event.location.workspaceID=undefined event.data={} http.span=505 role=server
+timestamp=2026-12-21T23:07:00.951Z level=INFO run=cb780447 message=event event.id=evt_29adbb9d7001s1j8PuyV2NyrmV event.created=1797894420951 event.type=model.updated event.location.directory=/tmp/verify-mPWK8K/u event.location.workspaceID=undefined event.data={} http.span=522 role=server
+timestamp=2026-12-21T23:07:00.958Z level=INFO run=cb780447 message=event event.id=evt_29adbb9de001GuDdmBPJdogQjc event.created=1797894420958 event.type=agent.updated event.location.directory=/tmp/verify-mPWK8K/u event.location.workspaceID=undefined event.data={} http.span=529 role=server
+timestamp=2026-12-21T23:07:00.958Z level=INFO run=cb780447 message=event event.id=evt_29adbb9de002Pk7EKSaMoIXkjw event.created=1797894420958 event.type=command.updated event.location.directory=/tmp/verify-mPWK8K/u event.location.workspaceID=undefined event.data={} http.span=529 role=server
+timestamp=2026-12-21T23:07:01.162Z level=INFO run=cb780447 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:07:01.162Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:07:01.162Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:07:01.165Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:07:01.165Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:07:01.165Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:07:01.180Z level=INFO run=cb780447 message="watcher stopped" path=/etc type=entries http.span=751 role=server
+timestamp=2026-12-21T23:07:01.180Z level=INFO run=cb780447 message="watcher stopped" path=/ type=entries http.span=751 role=server
+timestamp=2026-12-21T23:07:01.180Z level=INFO run=cb780447 message="watcher stopped" path=/tmp type=entries http.span=751 role=server
+timestamp=2026-12-21T23:07:01.180Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K type=entries http.span=751 role=server
+timestamp=2026-12-21T23:07:01.180Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u type=entries http.span=751 role=server
+timestamp=2026-12-21T23:07:01.187Z level=INFO run=cb780447 message="watcher stopped" path=/tmp/verify-mPWK8K/u/.config/opencode type=directory http.span=758 role=server

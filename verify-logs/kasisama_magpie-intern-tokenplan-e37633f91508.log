@@ -1,0 +1,50 @@
+spec: kasisama/magpie-intern-tokenplan#e37633f91508ea7b6b41fa8e82ad25290bec33dd
+apiNames: kasisama/magpie-intern-tokenplan, magpie-intern-tokenplan
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-fHPSp2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33617
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:14.375Z level=INFO run=00102472 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"kasisama/magpie-intern-tokenplan#e37633f91508ea7b6b41fa8e82ad25290bec33dd\"]" role=cli
+timestamp=2026-12-21T23:06:15.086Z level=INFO run=9a4b231e message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33617\"]" role=cli
+timestamp=2026-12-21T23:06:15.253Z level=INFO run=9a4b231e message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:15.298Z level=INFO run=9a4b231e message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:06:15.313Z level=INFO run=9a4b231e message="database schema bootstrap completed" migrations=79 durationMs=61 role=server
+timestamp=2026-12-21T23:06:15.685Z level=INFO run=9a4b231e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-21T23:06:15.686Z level=INFO run=9a4b231e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-21T23:06:15.686Z level=INFO run=9a4b231e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-21T23:06:15.687Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2 type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-21T23:06:15.689Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-21T23:06:15.730Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=147 role=server
+timestamp=2026-12-21T23:06:15.778Z level=INFO run=9a4b231e message="location services booted" directory=/tmp/verify-fHPSp2/u workspaceID=undefined durationMs=133 http.span=195 role=server
+timestamp=2026-12-21T23:06:15.832Z level=INFO run=9a4b231e msg="loading plugin" id=kasisama/magpie-intern-tokenplan#e37633f91508ea7b6b41fa8e82ad25290bec33dd entrypoint=file:///tmp/verify-fHPSp2/u/cache/opencode/npm/git-magpie-intern-tokenplan-60d07c6aa4c3/1797894374856/node_modules/opencode-tokenplan-auth/index.mjs http.span=249 role=server
+timestamp=2026-12-21T23:06:15.841Z level=WARN run=9a4b231e message="failed to load plugin" target=kasisama/magpie-intern-tokenplan#e37633f91508ea7b6b41fa8e82ad25290bec33dd ref=err_42019743 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=258 role=server
+timestamp=2026-12-21T23:06:16.420Z level=ERROR run=9a4b231e message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=837 role=server
+timestamp=2026-12-21T23:06:16.751Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:16.752Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:16.752Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:16.802Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:16.806Z level=INFO run=9a4b231e message="watcher started" path=/tmp/verify-fHPSp2/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:16.861Z level=INFO run=9a4b231e message=event event.id=evt_29adb0d9d001WEHDo0oBwzrDml event.created=1797894376861 event.type=provider.updated event.location.directory=/tmp/verify-fHPSp2/u event.location.workspaceID=undefined event.data={} http.span=1278 role=server
+timestamp=2026-12-21T23:06:16.888Z level=INFO run=9a4b231e message=event event.id=evt_29adb0db8001PDMgTI0Lr3T6gH event.created=1797894376888 event.type=model.updated event.location.directory=/tmp/verify-fHPSp2/u event.location.workspaceID=undefined event.data={} http.span=1305 role=server
+timestamp=2026-12-21T23:06:16.897Z level=INFO run=9a4b231e message=event event.id=evt_29adb0dc100109HY46ZOh6xGBM event.created=1797894376897 event.type=agent.updated event.location.directory=/tmp/verify-fHPSp2/u event.location.workspaceID=undefined event.data={} http.span=1314 role=server
+timestamp=2026-12-21T23:06:16.898Z level=INFO run=9a4b231e message=event event.id=evt_29adb0dc2001l23O2HRIwinw2Z event.created=1797894376898 event.type=command.updated event.location.directory=/tmp/verify-fHPSp2/u event.location.workspaceID=undefined event.data={} http.span=1315 role=server
+timestamp=2026-12-21T23:06:17.309Z level=INFO run=9a4b231e message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:17.309Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:17.310Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:17.313Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:17.314Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:17.314Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:17.327Z level=INFO run=9a4b231e message="watcher stopped" path=/etc type=entries http.span=1744 role=server
+timestamp=2026-12-21T23:06:17.328Z level=INFO run=9a4b231e message="watcher stopped" path=/ type=entries http.span=1745 role=server
+timestamp=2026-12-21T23:06:17.328Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp type=entries http.span=1745 role=server
+timestamp=2026-12-21T23:06:17.328Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2 type=entries http.span=1745 role=server
+timestamp=2026-12-21T23:06:17.328Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u type=entries http.span=1745 role=server
+timestamp=2026-12-21T23:06:17.334Z level=INFO run=9a4b231e message="watcher stopped" path=/tmp/verify-fHPSp2/u/.config/opencode type=directory http.span=1751 role=server

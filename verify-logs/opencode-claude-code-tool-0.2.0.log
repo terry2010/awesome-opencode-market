@@ -1,0 +1,36 @@
+spec: opencode-claude-code-tool@0.2.0
+apiNames: opencode-claude-code-tool
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-sYZvAv/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45825
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:47.987Z level=INFO run=5015624d message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-claude-code-tool@0.2.0\"]" role=cli
+timestamp=2026-12-21T23:06:50.201Z level=INFO run=82966bca message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45825\"]" role=cli
+timestamp=2026-12-21T23:06:50.535Z level=INFO run=82966bca message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:06:50.554Z level=INFO run=82966bca message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:50.630Z level=INFO run=82966bca message="database schema bootstrap completed" migrations=79 durationMs=76 role=server
+timestamp=2026-12-21T23:06:50.914Z level=INFO run=82966bca message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-21T23:06:50.915Z level=INFO run=82966bca message="watcher started" path=/ type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-21T23:06:50.917Z level=INFO run=82966bca message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-21T23:06:50.918Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv type=entries backend=node ignores=0 http.span=108 role=server
+timestamp=2026-12-21T23:06:50.918Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u type=entries backend=node ignores=0 http.span=108 role=server
+timestamp=2026-12-21T23:06:50.960Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/.config/opencode type=directory backend=inotify ignores=6 http.span=150 role=server
+timestamp=2026-12-21T23:06:50.979Z level=INFO run=82966bca message="location services booted" directory=/tmp/verify-sYZvAv/u workspaceID=undefined durationMs=113 http.span=169 role=server
+timestamp=2026-12-21T23:06:51.053Z level=INFO run=82966bca msg="loading plugin" id=opencode-claude-code-tool@0.2.0 entrypoint=file:///tmp/verify-sYZvAv/u/cache/opencode/npm/opencode-claude-code-tool@0.2.0/1797894409744/node_modules/opencode-claude-code-tool/plugin.ts http.span=243 role=server
+timestamp=2026-12-21T23:06:51.055Z level=WARN run=82966bca message="failed to load plugin" target=opencode-claude-code-tool@0.2.0 ref=err_26f39a7a cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-sYZvAv/u/cache/opencode/npm/opencode-claude-code-tool@0.2.0/1797894409744/node_modules/opencode-claude-code-tool/plugin.ts)])" http.span=245 role=server
+timestamp=2026-12-21T23:06:51.699Z level=ERROR run=82966bca message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=889 role=server
+timestamp=2026-12-21T23:06:51.957Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:51.958Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:51.958Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.048Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.052Z level=INFO run=82966bca message="watcher started" path=/tmp/verify-sYZvAv/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.084Z level=INFO run=82966bca message=event event.id=evt_29adb9734001YW1YblfiUN39mY event.created=1797894412084 event.type=provider.updated event.location.directory=/tmp/verify-sYZvAv/u event.location.workspaceID=undefined event.data={} http.span=1274 role=server
+timestamp=2026-12-21T23:06:52.117Z level=INFO run=82966bca message=event event.id=evt_29adb9754001JHJeKXkhCnXrD4 event.created=1797894412116 event.type=model.updated event.location.directory=/tmp/verify-sYZvAv/u event.location.workspaceID=undefined event.data={} http.span=1307 role=server
+timestamp=2026-12-21T23:06:52.128Z level=INFO run=82966bca message=event event.id=evt_29adb9760001vZE6s2U33C2UDr event.created=1797894412128 event.type=agent.updated event.location.directory=/tmp/verify-sYZvAv/u event.location.workspaceID=undefined event.data={} http.span=1318 role=server
+timestamp=2026-12-21T23:06:52.128Z level=INFO run=82966bca message=event event.id=evt_29adb9760002mveSmhEbjvipPp event.created=1797894412128 event.type=command.updated event.location.directory=/tmp/verify-sYZvAv/u event.location.workspaceID=undefined event.data={} http.span=1318 role=server

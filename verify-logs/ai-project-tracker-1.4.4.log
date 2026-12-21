@@ -1,0 +1,47 @@
+spec: ai-project-tracker@1.4.4
+apiNames: ai-project-tracker
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-deNBBK/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33607
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:14.720Z level=INFO run=4233175a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"ai-project-tracker@1.4.4\"]" role=cli
+timestamp=2026-12-21T23:06:25.644Z level=INFO run=70a8419c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33607\"]" role=cli
+timestamp=2026-12-21T23:06:26.014Z level=INFO run=70a8419c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:26.082Z level=INFO run=70a8419c message="database schema bootstrap completed" migrations=79 durationMs=68 role=server
+timestamp=2026-12-21T23:06:26.488Z level=INFO run=70a8419c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=189 role=server
+timestamp=2026-12-21T23:06:26.491Z level=INFO run=70a8419c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=192 role=server
+timestamp=2026-12-21T23:06:26.493Z level=INFO run=70a8419c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=194 role=server
+timestamp=2026-12-21T23:06:26.494Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK type=entries backend=node ignores=0 http.span=195 role=server
+timestamp=2026-12-21T23:06:26.495Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u type=entries backend=node ignores=0 http.span=196 role=server
+timestamp=2026-12-21T23:06:26.553Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/.config/opencode type=directory backend=inotify ignores=6 http.span=254 role=server
+timestamp=2026-12-21T23:06:26.571Z level=INFO run=70a8419c message="location services booted" directory=/tmp/verify-deNBBK/u workspaceID=undefined durationMs=136 http.span=272 role=server
+timestamp=2026-12-21T23:06:26.586Z level=INFO run=70a8419c msg="loading plugin" id=ai-project-tracker@1.4.4 entrypoint=file:///tmp/verify-deNBBK/u/cache/opencode/npm/ai-project-tracker@1.4.4/1797894385074/node_modules/ai-project-tracker/project-tracker.ts http.span=287 role=server
+timestamp=2026-12-21T23:06:26.625Z level=WARN run=70a8419c message="failed to load plugin" target=ai-project-tracker@1.4.4 ref=err_c7111ffe cause="Cause([Die(SyntaxError: Export named 'tool' not found in module '/tmp/verify-deNBBK/u/cache/opencode/npm/ai-project-tracker@1.4.4/1797894385074/node_modules/@opencode-ai/plugin/dist/promise/index.js'.)])" http.span=326 role=server
+timestamp=2026-12-21T23:06:27.388Z level=ERROR run=70a8419c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1089 role=server
+timestamp=2026-12-21T23:06:27.898Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:27.899Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:27.901Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:27.974Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:27.977Z level=INFO run=70a8419c message="watcher started" path=/tmp/verify-deNBBK/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:28.065Z level=INFO run=70a8419c message=event event.id=evt_29adb3960001kIl7Cl0PVOsSSF event.created=1797894388065 event.type=provider.updated event.location.directory=/tmp/verify-deNBBK/u event.location.workspaceID=undefined event.data={} http.span=1766 role=server
+timestamp=2026-12-21T23:06:28.125Z level=INFO run=70a8419c message=event event.id=evt_29adb399d0010iz1SwyuHTUqdR event.created=1797894388125 event.type=model.updated event.location.directory=/tmp/verify-deNBBK/u event.location.workspaceID=undefined event.data={} http.span=1826 role=server
+timestamp=2026-12-21T23:06:28.146Z level=INFO run=70a8419c message=event event.id=evt_29adb39b2001ICSMq71PXIyJPN event.created=1797894388146 event.type=agent.updated event.location.directory=/tmp/verify-deNBBK/u event.location.workspaceID=undefined event.data={} http.span=1847 role=server
+timestamp=2026-12-21T23:06:28.147Z level=INFO run=70a8419c message=event event.id=evt_29adb39b3001B0Gozxjo3NCFp3 event.created=1797894388147 event.type=command.updated event.location.directory=/tmp/verify-deNBBK/u event.location.workspaceID=undefined event.data={} http.span=1848 role=server
+timestamp=2026-12-21T23:06:28.392Z level=INFO run=70a8419c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:28.392Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:28.393Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:28.404Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:28.408Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:28.409Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:28.479Z level=INFO run=70a8419c message="watcher stopped" path=/etc type=entries http.span=2180 role=server
+timestamp=2026-12-21T23:06:28.480Z level=INFO run=70a8419c message="watcher stopped" path=/ type=entries http.span=2181 role=server
+timestamp=2026-12-21T23:06:28.480Z level=INFO run=70a8419c message="watcher stopped" path=/tmp type=entries http.span=2181 role=server
+timestamp=2026-12-21T23:06:28.480Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK type=entries http.span=2181 role=server
+timestamp=2026-12-21T23:06:28.480Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u type=entries http.span=2181 role=server
+timestamp=2026-12-21T23:06:28.495Z level=INFO run=70a8419c message="watcher stopped" path=/tmp/verify-deNBBK/u/.config/opencode type=directory http.span=2196 role=server

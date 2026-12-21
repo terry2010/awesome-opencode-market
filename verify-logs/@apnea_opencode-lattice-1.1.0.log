@@ -1,0 +1,46 @@
+spec: @apnea/opencode-lattice@1.1.0
+apiNames: @apnea/opencode-lattice, opencode-lattice
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-agSGvT/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36131
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:43.034Z level=INFO run=7dc220fb message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@apnea/opencode-lattice@1.1.0\"]" role=cli
+timestamp=2026-12-21T23:06:43.539Z level=INFO run=9269602b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36131\"]" role=cli
+timestamp=2026-12-21T23:06:43.753Z level=INFO run=9269602b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:43.782Z level=INFO run=9269602b message="database schema bootstrap completed" migrations=79 durationMs=29 role=server
+timestamp=2026-12-21T23:06:43.956Z level=INFO run=9269602b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-21T23:06:43.957Z level=INFO run=9269602b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-21T23:06:43.957Z level=INFO run=9269602b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-21T23:06:43.958Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-21T23:06:43.958Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-21T23:06:43.978Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/.config/opencode type=directory backend=inotify ignores=6 http.span=92 role=server
+timestamp=2026-12-21T23:06:43.983Z level=INFO run=9269602b message="location services booted" directory=/tmp/verify-agSGvT/u workspaceID=undefined durationMs=54 http.span=97 role=server
+timestamp=2026-12-21T23:06:43.994Z level=INFO run=9269602b msg="loading plugin" id=@apnea/opencode-lattice@1.1.0 entrypoint=file:///tmp/verify-agSGvT/u/cache/opencode/npm/@apnea/opencode-lattice@1.1.0/1797894403200/node_modules/@apnea/opencode-lattice/dist/index.js http.span=108 role=server
+timestamp=2026-12-21T23:06:43.996Z level=WARN run=9269602b message="failed to load plugin" target=@apnea/opencode-lattice@1.1.0 ref=err_0dc17bb9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=110 role=server
+timestamp=2026-12-21T23:06:44.633Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:44.633Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:44.633Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:44.655Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:44.656Z level=INFO run=9269602b message="watcher started" path=/tmp/verify-agSGvT/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:44.671Z level=INFO run=9269602b message=event event.id=evt_29adb7a3f0015PqWdLkEBw056F event.created=1797894404671 event.type=provider.updated event.location.directory=/tmp/verify-agSGvT/u event.location.workspaceID=undefined event.data={} http.span=785 role=server
+timestamp=2026-12-21T23:06:44.687Z level=INFO run=9269602b message=event event.id=evt_29adb7a4f001shFyySp1ikcLY8 event.created=1797894404687 event.type=model.updated event.location.directory=/tmp/verify-agSGvT/u event.location.workspaceID=undefined event.data={} http.span=801 role=server
+timestamp=2026-12-21T23:06:44.697Z level=INFO run=9269602b message=event event.id=evt_29adb7a59001BnXy74LcAi2k3u event.created=1797894404697 event.type=agent.updated event.location.directory=/tmp/verify-agSGvT/u event.location.workspaceID=undefined event.data={} http.span=811 role=server
+timestamp=2026-12-21T23:06:44.698Z level=INFO run=9269602b message=event event.id=evt_29adb7a5a001jRICBKjVujt1rU event.created=1797894404698 event.type=command.updated event.location.directory=/tmp/verify-agSGvT/u event.location.workspaceID=undefined event.data={} http.span=812 role=server
+timestamp=2026-12-21T23:06:44.788Z level=INFO run=9269602b message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:44.788Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:44.788Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:44.794Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:44.794Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:44.794Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:44.834Z level=INFO run=9269602b message="watcher stopped" path=/etc type=entries http.span=948 role=server
+timestamp=2026-12-21T23:06:44.834Z level=INFO run=9269602b message="watcher stopped" path=/ type=entries http.span=948 role=server
+timestamp=2026-12-21T23:06:44.834Z level=INFO run=9269602b message="watcher stopped" path=/tmp type=entries http.span=948 role=server
+timestamp=2026-12-21T23:06:44.834Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT type=entries http.span=948 role=server
+timestamp=2026-12-21T23:06:44.834Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u type=entries http.span=948 role=server
+timestamp=2026-12-21T23:06:44.835Z level=INFO run=9269602b message="watcher stopped" path=/tmp/verify-agSGvT/u/.config/opencode type=directory http.span=949 role=server

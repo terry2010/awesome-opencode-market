@@ -1,0 +1,47 @@
+spec: opencode-statin@0.2.1
+apiNames: opencode-statin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-KKPUeC/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39779
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:26.654Z level=INFO run=75813202 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-statin@0.2.1\"]" role=cli
+timestamp=2026-12-21T23:06:32.419Z level=INFO run=2daae075 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39779\"]" role=cli
+timestamp=2026-12-21T23:06:32.655Z level=INFO run=2daae075 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:32.699Z level=INFO run=2daae075 message="database schema bootstrap completed" migrations=79 durationMs=44 role=server
+timestamp=2026-12-21T23:06:32.969Z level=INFO run=2daae075 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-21T23:06:32.970Z level=INFO run=2daae075 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-21T23:06:32.971Z level=INFO run=2daae075 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-21T23:06:32.971Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-21T23:06:32.972Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u type=entries backend=node ignores=0 http.span=122 role=server
+timestamp=2026-12-21T23:06:32.998Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/.config/opencode type=directory backend=inotify ignores=6 http.span=148 role=server
+timestamp=2026-12-21T23:06:33.006Z level=INFO run=2daae075 message="location services booted" directory=/tmp/verify-KKPUeC/u workspaceID=undefined durationMs=78 http.span=156 role=server
+timestamp=2026-12-21T23:06:33.021Z level=INFO run=2daae075 msg="loading plugin" id=opencode-statin@0.2.1 entrypoint=file:///tmp/verify-KKPUeC/u/cache/opencode/npm/opencode-statin@0.2.1/1797894392175/node_modules/opencode-statin/plugin/statin.ts http.span=171 role=server
+timestamp=2026-12-21T23:06:33.026Z level=WARN run=2daae075 message="failed to load plugin" target=opencode-statin@0.2.1 ref=err_b31281b0 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=176 role=server
+timestamp=2026-12-21T23:06:33.861Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:33.862Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:33.863Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:33.883Z level=ERROR run=2daae075 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1033 role=server
+timestamp=2026-12-21T23:06:33.916Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:33.920Z level=INFO run=2daae075 message="watcher started" path=/tmp/verify-KKPUeC/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:33.999Z level=INFO run=2daae075 message=event event.id=evt_29adb508f001vdrqDCoM5yTEyT event.created=1797894393999 event.type=provider.updated event.location.directory=/tmp/verify-KKPUeC/u event.location.workspaceID=undefined event.data={} http.span=1149 role=server
+timestamp=2026-12-21T23:06:34.043Z level=INFO run=2daae075 message=event event.id=evt_29adb50bb0010KyorOC1T7S39K event.created=1797894394043 event.type=model.updated event.location.directory=/tmp/verify-KKPUeC/u event.location.workspaceID=undefined event.data={} http.span=1193 role=server
+timestamp=2026-12-21T23:06:34.070Z level=INFO run=2daae075 message=event event.id=evt_29adb50d60018UkYe2ZGUJvJH1 event.created=1797894394070 event.type=agent.updated event.location.directory=/tmp/verify-KKPUeC/u event.location.workspaceID=undefined event.data={} http.span=1220 role=server
+timestamp=2026-12-21T23:06:34.073Z level=INFO run=2daae075 message=event event.id=evt_29adb50d9001g9jBZcQLFMvqTA event.created=1797894394073 event.type=command.updated event.location.directory=/tmp/verify-KKPUeC/u event.location.workspaceID=undefined event.data={} http.span=1223 role=server
+timestamp=2026-12-21T23:06:34.323Z level=INFO run=2daae075 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:34.323Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:34.324Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:34.331Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:34.331Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:34.331Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:34.386Z level=INFO run=2daae075 message="watcher stopped" path=/etc type=entries http.span=1536 role=server
+timestamp=2026-12-21T23:06:34.389Z level=INFO run=2daae075 message="watcher stopped" path=/ type=entries http.span=1539 role=server
+timestamp=2026-12-21T23:06:34.392Z level=INFO run=2daae075 message="watcher stopped" path=/tmp type=entries http.span=1542 role=server
+timestamp=2026-12-21T23:06:34.392Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC type=entries http.span=1542 role=server
+timestamp=2026-12-21T23:06:34.393Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u type=entries http.span=1543 role=server
+timestamp=2026-12-21T23:06:34.397Z level=INFO run=2daae075 message="watcher stopped" path=/tmp/verify-KKPUeC/u/.config/opencode type=directory http.span=1547 role=server

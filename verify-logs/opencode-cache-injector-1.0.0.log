@@ -1,0 +1,47 @@
+spec: opencode-cache-injector@1.0.0
+apiNames: opencode-cache-injector
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ZiSBIx/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43051
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:45.127Z level=INFO run=cb1afdad message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-cache-injector@1.0.0\"]" role=cli
+timestamp=2026-12-21T23:06:51.112Z level=INFO run=18e9917f message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43051\"]" role=cli
+timestamp=2026-12-21T23:06:51.420Z level=INFO run=18e9917f message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:51.452Z level=INFO run=18e9917f message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
+timestamp=2026-12-21T23:06:51.724Z level=INFO run=18e9917f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=174 role=server
+timestamp=2026-12-21T23:06:51.726Z level=INFO run=18e9917f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-21T23:06:51.726Z level=INFO run=18e9917f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-21T23:06:51.727Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-21T23:06:51.727Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-21T23:06:51.759Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/.config/opencode type=directory backend=inotify ignores=6 http.span=209 role=server
+timestamp=2026-12-21T23:06:51.779Z level=INFO run=18e9917f message="location services booted" directory=/tmp/verify-ZiSBIx/u workspaceID=undefined durationMs=152 http.span=229 role=server
+timestamp=2026-12-21T23:06:51.788Z level=INFO run=18e9917f msg="loading plugin" id=opencode-cache-injector@1.0.0 entrypoint=file:///tmp/verify-ZiSBIx/u/cache/opencode/npm/opencode-cache-injector@1.0.0/1797894410622/node_modules/opencode-cache-injector/dist/index.js http.span=238 role=server
+timestamp=2026-12-21T23:06:51.793Z level=WARN run=18e9917f message="failed to load plugin" target=opencode-cache-injector@1.0.0 ref=err_7fb6ecde cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=243 role=server
+timestamp=2026-12-21T23:06:52.638Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.640Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.640Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.659Z level=ERROR run=18e9917f message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1109 role=server
+timestamp=2026-12-21T23:06:52.667Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.669Z level=INFO run=18e9917f message="watcher started" path=/tmp/verify-ZiSBIx/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:52.708Z level=INFO run=18e9917f message=event event.id=evt_29adb99a400192Eywi2HKwOaDB event.created=1797894412708 event.type=provider.updated event.location.directory=/tmp/verify-ZiSBIx/u event.location.workspaceID=undefined event.data={} http.span=1158 role=server
+timestamp=2026-12-21T23:06:52.741Z level=INFO run=18e9917f message=event event.id=evt_29adb99c5001NZuPbtF7vN36Fh event.created=1797894412741 event.type=model.updated event.location.directory=/tmp/verify-ZiSBIx/u event.location.workspaceID=undefined event.data={} http.span=1191 role=server
+timestamp=2026-12-21T23:06:52.755Z level=INFO run=18e9917f message=event event.id=evt_29adb99d3001IMjYYLCFgQLCkb event.created=1797894412755 event.type=agent.updated event.location.directory=/tmp/verify-ZiSBIx/u event.location.workspaceID=undefined event.data={} http.span=1205 role=server
+timestamp=2026-12-21T23:06:52.755Z level=INFO run=18e9917f message=event event.id=evt_29adb99d3002KnVKdeCNoXzao0 event.created=1797894412755 event.type=command.updated event.location.directory=/tmp/verify-ZiSBIx/u event.location.workspaceID=undefined event.data={} http.span=1205 role=server
+timestamp=2026-12-21T23:06:52.988Z level=INFO run=18e9917f message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:52.988Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:52.989Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:53.002Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:53.004Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:53.004Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:53.045Z level=INFO run=18e9917f message="watcher stopped" path=/etc type=entries http.span=1495 role=server
+timestamp=2026-12-21T23:06:53.045Z level=INFO run=18e9917f message="watcher stopped" path=/ type=entries http.span=1495 role=server
+timestamp=2026-12-21T23:06:53.046Z level=INFO run=18e9917f message="watcher stopped" path=/tmp type=entries http.span=1496 role=server
+timestamp=2026-12-21T23:06:53.046Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx type=entries http.span=1496 role=server
+timestamp=2026-12-21T23:06:53.047Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u type=entries http.span=1497 role=server
+timestamp=2026-12-21T23:06:53.049Z level=INFO run=18e9917f message="watcher stopped" path=/tmp/verify-ZiSBIx/u/.config/opencode type=directory http.span=1499 role=server

@@ -1,0 +1,48 @@
+spec: hydradb-opencode-plugin@0.1.2
+apiNames: hydradb-opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-KyVjFl/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45397
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:07.185Z level=INFO run=ad497a0e message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"hydradb-opencode-plugin@0.1.2\"]" role=cli
+timestamp=2026-12-21T23:06:11.668Z level=INFO run=0c8e72cc message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45397\"]" role=cli
+timestamp=2026-12-21T23:06:11.999Z level=INFO run=0c8e72cc message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:12.018Z level=INFO run=0c8e72cc message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-21T23:06:12.037Z level=INFO run=0c8e72cc message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:06:12.408Z level=INFO run=0c8e72cc message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=108 role=server
+timestamp=2026-12-21T23:06:12.409Z level=INFO run=0c8e72cc message="watcher started" path=/ type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-21T23:06:12.409Z level=INFO run=0c8e72cc message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-21T23:06:12.410Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-21T23:06:12.411Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-21T23:06:12.445Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/.config/opencode type=directory backend=inotify ignores=6 http.span=145 role=server
+timestamp=2026-12-21T23:06:12.452Z level=INFO run=0c8e72cc message="location services booted" directory=/tmp/verify-KyVjFl/u workspaceID=undefined durationMs=86 http.span=152 role=server
+timestamp=2026-12-21T23:06:12.466Z level=INFO run=0c8e72cc msg="loading plugin" id=hydradb-opencode-plugin@0.1.2 entrypoint=file:///tmp/verify-KyVjFl/u/cache/opencode/npm/hydradb-opencode-plugin@0.1.2/1797894371309/node_modules/hydradb-opencode-plugin/.opencode/plugins/hydradb.js http.span=166 role=server
+timestamp=2026-12-21T23:06:12.499Z level=WARN run=0c8e72cc message="failed to load plugin" target=hydradb-opencode-plugin@0.1.2 ref=err_d3554d95 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=199 role=server
+timestamp=2026-12-21T23:06:13.109Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:13.110Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:13.110Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:13.164Z level=ERROR run=0c8e72cc message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=864 role=server
+timestamp=2026-12-21T23:06:13.171Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:13.175Z level=INFO run=0c8e72cc message="watcher started" path=/tmp/verify-KyVjFl/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:13.196Z level=INFO run=0c8e72cc message=event event.id=evt_29adaff4c001k6m4nvNoWuk6WW event.created=1797894373196 event.type=provider.updated event.location.directory=/tmp/verify-KyVjFl/u event.location.workspaceID=undefined event.data={} http.span=896 role=server
+timestamp=2026-12-21T23:06:13.228Z level=INFO run=0c8e72cc message=event event.id=evt_29adaff67001nYQs5FmnJuoPI6 event.created=1797894373228 event.type=model.updated event.location.directory=/tmp/verify-KyVjFl/u event.location.workspaceID=undefined event.data={} http.span=928 role=server
+timestamp=2026-12-21T23:06:13.242Z level=INFO run=0c8e72cc message=event event.id=evt_29adaff7a001FnmZmGIHqZeNRK event.created=1797894373242 event.type=agent.updated event.location.directory=/tmp/verify-KyVjFl/u event.location.workspaceID=undefined event.data={} http.span=942 role=server
+timestamp=2026-12-21T23:06:13.243Z level=INFO run=0c8e72cc message=event event.id=evt_29adaff7b001ehcDHh553YhYSx event.created=1797894373243 event.type=command.updated event.location.directory=/tmp/verify-KyVjFl/u event.location.workspaceID=undefined event.data={} http.span=943 role=server
+timestamp=2026-12-21T23:06:13.706Z level=INFO run=0c8e72cc message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:13.706Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:13.706Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:13.709Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:13.709Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:13.710Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:13.738Z level=INFO run=0c8e72cc message="watcher stopped" path=/etc type=entries http.span=1438 role=server
+timestamp=2026-12-21T23:06:13.738Z level=INFO run=0c8e72cc message="watcher stopped" path=/ type=entries http.span=1438 role=server
+timestamp=2026-12-21T23:06:13.738Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp type=entries http.span=1438 role=server
+timestamp=2026-12-21T23:06:13.738Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl type=entries http.span=1438 role=server
+timestamp=2026-12-21T23:06:13.738Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u type=entries http.span=1438 role=server
+timestamp=2026-12-21T23:06:13.743Z level=INFO run=0c8e72cc message="watcher stopped" path=/tmp/verify-KyVjFl/u/.config/opencode type=directory http.span=1443 role=server

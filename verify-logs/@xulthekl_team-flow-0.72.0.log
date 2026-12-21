@@ -1,0 +1,47 @@
+spec: @xulthekl/team-flow@0.72.0
+apiNames: @xulthekl/team-flow, team-flow
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-drasMc/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33763
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:33.227Z level=INFO run=33ad1554 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@xulthekl/team-flow@0.72.0\"]" role=cli
+timestamp=2026-12-21T23:06:45.367Z level=INFO run=f54b7f05 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33763\"]" role=cli
+timestamp=2026-12-21T23:06:45.772Z level=INFO run=f54b7f05 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:45.841Z level=INFO run=f54b7f05 message="database schema bootstrap completed" migrations=79 durationMs=69 role=server
+timestamp=2026-12-21T23:06:46.260Z level=INFO run=f54b7f05 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=227 role=server
+timestamp=2026-12-21T23:06:46.262Z level=INFO run=f54b7f05 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=229 role=server
+timestamp=2026-12-21T23:06:46.263Z level=INFO run=f54b7f05 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=230 role=server
+timestamp=2026-12-21T23:06:46.263Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc type=entries backend=node ignores=0 http.span=230 role=server
+timestamp=2026-12-21T23:06:46.264Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u type=entries backend=node ignores=0 http.span=231 role=server
+timestamp=2026-12-21T23:06:46.326Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/.config/opencode type=directory backend=inotify ignores=6 http.span=293 role=server
+timestamp=2026-12-21T23:06:46.348Z level=INFO run=f54b7f05 message="location services booted" directory=/tmp/verify-drasMc/u workspaceID=undefined durationMs=211 http.span=315 role=server
+timestamp=2026-12-21T23:06:46.388Z level=INFO run=f54b7f05 msg="loading plugin" id=@xulthekl/team-flow@0.72.0 entrypoint=file:///tmp/verify-drasMc/u/cache/opencode/npm/@xulthekl/team-flow@0.72.0/1797894404875/node_modules/@xulthekl/team-flow/dist/index.js http.span=355 role=server
+timestamp=2026-12-21T23:06:46.407Z level=WARN run=f54b7f05 message="failed to load plugin" target=@xulthekl/team-flow@0.72.0 ref=err_4c245eb0 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=374 role=server
+timestamp=2026-12-21T23:06:47.262Z level=ERROR run=f54b7f05 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1229 role=server
+timestamp=2026-12-21T23:06:47.718Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:47.719Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:47.719Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:47.777Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:47.779Z level=INFO run=f54b7f05 message="watcher started" path=/tmp/verify-drasMc/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:47.810Z level=INFO run=f54b7f05 message=event event.id=evt_29adb86820016HXEhVHLL94tFk event.created=1797894407810 event.type=provider.updated event.location.directory=/tmp/verify-drasMc/u event.location.workspaceID=undefined event.data={} http.span=1777 role=server
+timestamp=2026-12-21T23:06:47.836Z level=INFO run=f54b7f05 message=event event.id=evt_29adb869b001pAKy4pOtHDbM9K event.created=1797894407835 event.type=model.updated event.location.directory=/tmp/verify-drasMc/u event.location.workspaceID=undefined event.data={} http.span=1803 role=server
+timestamp=2026-12-21T23:06:47.850Z level=INFO run=f54b7f05 message=event event.id=evt_29adb86a9001imgA9w5ejyonMQ event.created=1797894407850 event.type=agent.updated event.location.directory=/tmp/verify-drasMc/u event.location.workspaceID=undefined event.data={} http.span=1817 role=server
+timestamp=2026-12-21T23:06:47.850Z level=INFO run=f54b7f05 message=event event.id=evt_29adb86aa00155oqScEr4uHUm7 event.created=1797894407850 event.type=command.updated event.location.directory=/tmp/verify-drasMc/u event.location.workspaceID=undefined event.data={} http.span=1817 role=server
+timestamp=2026-12-21T23:06:48.141Z level=INFO run=f54b7f05 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:48.141Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:48.141Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:48.149Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:48.150Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:48.150Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:48.215Z level=INFO run=f54b7f05 message="watcher stopped" path=/etc type=entries http.span=2182 role=server
+timestamp=2026-12-21T23:06:48.216Z level=INFO run=f54b7f05 message="watcher stopped" path=/ type=entries http.span=2183 role=server
+timestamp=2026-12-21T23:06:48.216Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp type=entries http.span=2183 role=server
+timestamp=2026-12-21T23:06:48.216Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc type=entries http.span=2183 role=server
+timestamp=2026-12-21T23:06:48.216Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u type=entries http.span=2183 role=server
+timestamp=2026-12-21T23:06:48.218Z level=INFO run=f54b7f05 message="watcher stopped" path=/tmp/verify-drasMc/u/.config/opencode type=directory http.span=2185 role=server

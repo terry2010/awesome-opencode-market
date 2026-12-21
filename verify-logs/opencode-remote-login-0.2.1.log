@@ -1,0 +1,47 @@
+spec: opencode-remote-login@0.2.1
+apiNames: opencode-remote-login
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-VawBIF/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33003
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:43.531Z level=INFO run=2077238c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-remote-login@0.2.1\"]" role=cli
+timestamp=2026-12-21T23:06:48.794Z level=INFO run=3e05388c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33003\"]" role=cli
+timestamp=2026-12-21T23:06:49.122Z level=INFO run=3e05388c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:49.166Z level=INFO run=3e05388c message="database schema bootstrap completed" migrations=79 durationMs=44 role=server
+timestamp=2026-12-21T23:06:49.285Z level=INFO run=3e05388c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=65 role=server
+timestamp=2026-12-21T23:06:49.286Z level=INFO run=3e05388c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-21T23:06:49.286Z level=INFO run=3e05388c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-21T23:06:49.286Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-21T23:06:49.287Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-21T23:06:49.301Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/.config/opencode type=directory backend=inotify ignores=6 http.span=81 role=server
+timestamp=2026-12-21T23:06:49.308Z level=INFO run=3e05388c message="location services booted" directory=/tmp/verify-VawBIF/u workspaceID=undefined durationMs=46 http.span=88 role=server
+timestamp=2026-12-21T23:06:49.317Z level=INFO run=3e05388c msg="loading plugin" id=opencode-remote-login@0.2.1 entrypoint=file:///tmp/verify-VawBIF/u/cache/opencode/npm/opencode-remote-login@0.2.1/1797894408415/node_modules/opencode-remote-login/src/index.ts http.span=97 role=server
+timestamp=2026-12-21T23:06:49.320Z level=WARN run=3e05388c message="failed to load plugin" target=opencode-remote-login@0.2.1 ref=err_6ce7265a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=100 role=server
+timestamp=2026-12-21T23:06:49.706Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:49.707Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:49.707Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:49.721Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:49.721Z level=INFO run=3e05388c message="watcher started" path=/tmp/verify-VawBIF/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:49.739Z level=INFO run=3e05388c message=event event.id=evt_29adb8e0b001hkZlgkuIFP8tbP event.created=1797894409739 event.type=provider.updated event.location.directory=/tmp/verify-VawBIF/u event.location.workspaceID=undefined event.data={} http.span=519 role=server
+timestamp=2026-12-21T23:06:49.755Z level=INFO run=3e05388c message=event event.id=evt_29adb8e1a001imrWsyhlqq9L0Q event.created=1797894409754 event.type=model.updated event.location.directory=/tmp/verify-VawBIF/u event.location.workspaceID=undefined event.data={} http.span=535 role=server
+timestamp=2026-12-21T23:06:49.761Z level=INFO run=3e05388c message=event event.id=evt_29adb8e21001BQOkgVkO1NRb5U event.created=1797894409761 event.type=agent.updated event.location.directory=/tmp/verify-VawBIF/u event.location.workspaceID=undefined event.data={} http.span=541 role=server
+timestamp=2026-12-21T23:06:49.762Z level=INFO run=3e05388c message=event event.id=evt_29adb8e21002gsYe8Jndh09AsA event.created=1797894409762 event.type=command.updated event.location.directory=/tmp/verify-VawBIF/u event.location.workspaceID=undefined event.data={} http.span=542 role=server
+timestamp=2026-12-21T23:06:50.045Z level=ERROR run=3e05388c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=825 role=server
+timestamp=2026-12-21T23:06:50.157Z level=INFO run=3e05388c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:50.158Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:50.158Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:50.161Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:50.161Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:50.161Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:50.175Z level=INFO run=3e05388c message="watcher stopped" path=/etc type=entries http.span=955 role=server
+timestamp=2026-12-21T23:06:50.175Z level=INFO run=3e05388c message="watcher stopped" path=/ type=entries http.span=955 role=server
+timestamp=2026-12-21T23:06:50.175Z level=INFO run=3e05388c message="watcher stopped" path=/tmp type=entries http.span=955 role=server
+timestamp=2026-12-21T23:06:50.175Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF type=entries http.span=955 role=server
+timestamp=2026-12-21T23:06:50.175Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u type=entries http.span=955 role=server
+timestamp=2026-12-21T23:06:50.177Z level=INFO run=3e05388c message="watcher stopped" path=/tmp/verify-VawBIF/u/.config/opencode type=directory http.span=957 role=server

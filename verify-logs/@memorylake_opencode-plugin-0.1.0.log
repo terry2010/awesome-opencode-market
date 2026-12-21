@@ -1,0 +1,25 @@
+spec: @memorylake/opencode-plugin@0.1.0
+apiNames: @memorylake/opencode-plugin, opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Ptpmt9/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33769
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:35.811Z level=INFO run=359af3ec message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@memorylake/opencode-plugin@0.1.0\"]" role=cli
+timestamp=2026-12-21T23:06:40.174Z level=INFO run=dae19f2b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33769\"]" role=cli
+timestamp=2026-12-21T23:06:40.419Z level=INFO run=dae19f2b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:40.444Z level=INFO run=dae19f2b message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-21T23:06:40.742Z level=INFO run=dae19f2b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-21T23:06:40.742Z level=INFO run=dae19f2b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-21T23:06:40.743Z level=INFO run=dae19f2b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-21T23:06:40.743Z level=INFO run=dae19f2b message="watcher started" path=/tmp/verify-Ptpmt9 type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-21T23:06:40.747Z level=INFO run=dae19f2b message="watcher started" path=/tmp/verify-Ptpmt9/u type=entries backend=node ignores=0 http.span=165 role=server
+timestamp=2026-12-21T23:06:40.786Z level=INFO run=dae19f2b message="watcher started" path=/tmp/verify-Ptpmt9/u/.config/opencode type=directory backend=inotify ignores=6 http.span=204 role=server
+timestamp=2026-12-21T23:06:40.808Z level=INFO run=dae19f2b msg="loading plugin" id=@memorylake/opencode-plugin@0.1.0 entrypoint=file:///tmp/verify-Ptpmt9/u/cache/opencode/npm/@memorylake/opencode-plugin@0.1.0/1797894399857/node_modules/@memorylake/opencode-plugin/dist/index.js http.span=226 role=server
+timestamp=2026-12-21T23:06:40.867Z level=WARN run=dae19f2b message="failed to load plugin" target=@memorylake/opencode-plugin@0.1.0 ref=err_9038cc97 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=285 role=server
+timestamp=2026-12-21T23:06:40.931Z level=INFO run=dae19f2b message="location services booted" directory=/tmp/verify-Ptpmt9/u workspaceID=undefined durationMs=249 http.span=349 role=server

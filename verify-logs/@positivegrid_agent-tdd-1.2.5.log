@@ -1,0 +1,47 @@
+spec: @positivegrid/agent-tdd@1.2.5
+apiNames: @positivegrid/agent-tdd, agent-tdd
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-XA4SKf/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46121
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:07:00.257Z level=INFO run=45cfc502 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@positivegrid/agent-tdd@1.2.5\"]" role=cli
+timestamp=2026-12-21T23:07:00.770Z level=INFO run=1fd450c1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46121\"]" role=cli
+timestamp=2026-12-21T23:07:01.002Z level=INFO run=1fd450c1 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:07:01.054Z level=INFO run=1fd450c1 message="database schema bootstrap completed" migrations=79 durationMs=52 role=server
+timestamp=2026-12-21T23:07:01.283Z level=INFO run=1fd450c1 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-21T23:07:01.283Z level=INFO run=1fd450c1 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-21T23:07:01.284Z level=INFO run=1fd450c1 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-21T23:07:01.284Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-21T23:07:01.285Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-21T23:07:01.317Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/.config/opencode type=directory backend=inotify ignores=6 http.span=153 role=server
+timestamp=2026-12-21T23:07:01.325Z level=INFO run=1fd450c1 message="location services booted" directory=/tmp/verify-XA4SKf/u workspaceID=undefined durationMs=78 http.span=161 role=server
+timestamp=2026-12-21T23:07:01.341Z level=INFO run=1fd450c1 msg="loading plugin" id=@positivegrid/agent-tdd@1.2.5 entrypoint=file:///tmp/verify-XA4SKf/u/cache/opencode/npm/@positivegrid/agent-tdd@1.2.5/1797894420448/node_modules/@positivegrid/agent-tdd/index.js http.span=177 role=server
+timestamp=2026-12-21T23:07:01.344Z level=WARN run=1fd450c1 message="failed to load plugin" target=@positivegrid/agent-tdd@1.2.5 ref=err_72844f27 cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-XA4SKf/u/cache/opencode/npm/@positivegrid/agent-tdd@1.2.5/1797894420448/node_modules/@positivegrid/agent-tdd/index.js)])" http.span=180 role=server
+timestamp=2026-12-21T23:07:02.151Z level=ERROR run=1fd450c1 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=987 role=server
+timestamp=2026-12-21T23:07:02.264Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:02.266Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:02.266Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:02.289Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:02.290Z level=INFO run=1fd450c1 message="watcher started" path=/tmp/verify-XA4SKf/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:07:02.317Z level=INFO run=1fd450c1 message=event event.id=evt_29adbbf2d001juPuNPVzpicRiT event.created=1797894422317 event.type=provider.updated event.location.directory=/tmp/verify-XA4SKf/u event.location.workspaceID=undefined event.data={} http.span=1153 role=server
+timestamp=2026-12-21T23:07:02.334Z level=INFO run=1fd450c1 message=event event.id=evt_29adbbf3d001Kz0SlAXvW0tBVI event.created=1797894422334 event.type=model.updated event.location.directory=/tmp/verify-XA4SKf/u event.location.workspaceID=undefined event.data={} http.span=1170 role=server
+timestamp=2026-12-21T23:07:02.341Z level=INFO run=1fd450c1 message=event event.id=evt_29adbbf45001alMWuRrS2DgoYL event.created=1797894422341 event.type=agent.updated event.location.directory=/tmp/verify-XA4SKf/u event.location.workspaceID=undefined event.data={} http.span=1177 role=server
+timestamp=2026-12-21T23:07:02.342Z level=INFO run=1fd450c1 message=event event.id=evt_29adbbf460013xOiZruYOm5LJ7 event.created=1797894422342 event.type=command.updated event.location.directory=/tmp/verify-XA4SKf/u event.location.workspaceID=undefined event.data={} http.span=1178 role=server
+timestamp=2026-12-21T23:07:02.562Z level=INFO run=1fd450c1 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:07:02.562Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:07:02.562Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:07:02.567Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:07:02.567Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:07:02.567Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:07:02.595Z level=INFO run=1fd450c1 message="watcher stopped" path=/etc type=entries http.span=1431 role=server
+timestamp=2026-12-21T23:07:02.595Z level=INFO run=1fd450c1 message="watcher stopped" path=/ type=entries http.span=1431 role=server
+timestamp=2026-12-21T23:07:02.595Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp type=entries http.span=1431 role=server
+timestamp=2026-12-21T23:07:02.595Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf type=entries http.span=1431 role=server
+timestamp=2026-12-21T23:07:02.595Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u type=entries http.span=1431 role=server
+timestamp=2026-12-21T23:07:02.598Z level=INFO run=1fd450c1 message="watcher stopped" path=/tmp/verify-XA4SKf/u/.config/opencode type=directory http.span=1434 role=server

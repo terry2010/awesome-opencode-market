@@ -1,0 +1,48 @@
+spec: ultraopen@0.1.0
+apiNames: ultraopen
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ZeVBHx/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46493
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:53.614Z level=INFO run=3b0a4efa message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"ultraopen@0.1.0\"]" role=cli
+timestamp=2026-12-21T23:06:54.205Z level=INFO run=91e926ff message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46493\"]" role=cli
+timestamp=2026-12-21T23:06:54.486Z level=INFO run=91e926ff message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:54.543Z level=INFO run=91e926ff message="database schema bootstrap completed" migrations=79 durationMs=57 role=server
+timestamp=2026-12-21T23:06:54.550Z level=INFO run=91e926ff message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-21T23:06:54.870Z level=INFO run=91e926ff message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-21T23:06:54.870Z level=INFO run=91e926ff message="watcher started" path=/ type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-21T23:06:54.871Z level=INFO run=91e926ff message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-21T23:06:54.871Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-21T23:06:54.871Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-21T23:06:54.889Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/.config/opencode type=directory backend=inotify ignores=6 http.span=77 role=server
+timestamp=2026-12-21T23:06:54.898Z level=INFO run=91e926ff msg="loading plugin" id=ultraopen@0.1.0 entrypoint=file:///tmp/verify-ZeVBHx/u/cache/opencode/npm/ultraopen@0.1.0/1797894414052/node_modules/ultraopen/dist/server.js http.span=86 role=server
+timestamp=2026-12-21T23:06:54.920Z level=WARN run=91e926ff message="failed to load plugin" target=ultraopen@0.1.0 ref=err_acbac293 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=108 role=server
+timestamp=2026-12-21T23:06:54.929Z level=INFO run=91e926ff message="location services booted" directory=/tmp/verify-ZeVBHx/u workspaceID=undefined durationMs=84 http.span=117 role=server
+timestamp=2026-12-21T23:06:55.330Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:55.331Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:55.331Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:55.349Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:55.350Z level=INFO run=91e926ff message="watcher started" path=/tmp/verify-ZeVBHx/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:55.368Z level=INFO run=91e926ff message=event event.id=evt_29adba408001YxaDbGaW89jSef event.created=1797894415368 event.type=provider.updated event.location.directory=/tmp/verify-ZeVBHx/u event.location.workspaceID=undefined event.data={} http.span=556 role=server
+timestamp=2026-12-21T23:06:55.384Z level=INFO run=91e926ff message=event event.id=evt_29adba418001Nj0YVDbwP8Jzva event.created=1797894415384 event.type=model.updated event.location.directory=/tmp/verify-ZeVBHx/u event.location.workspaceID=undefined event.data={} http.span=572 role=server
+timestamp=2026-12-21T23:06:55.392Z level=INFO run=91e926ff message=event event.id=evt_29adba420001xJKcyaX9C3eycA event.created=1797894415392 event.type=agent.updated event.location.directory=/tmp/verify-ZeVBHx/u event.location.workspaceID=undefined event.data={} http.span=580 role=server
+timestamp=2026-12-21T23:06:55.393Z level=INFO run=91e926ff message=event event.id=evt_29adba4210017g2Ex92s0v8Ba3 event.created=1797894415393 event.type=command.updated event.location.directory=/tmp/verify-ZeVBHx/u event.location.workspaceID=undefined event.data={} http.span=581 role=server
+timestamp=2026-12-21T23:06:55.603Z level=ERROR run=91e926ff message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=791 role=server
+timestamp=2026-12-21T23:06:55.764Z level=INFO run=91e926ff message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:55.765Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:55.765Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:55.769Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:55.770Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:55.770Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:55.788Z level=INFO run=91e926ff message="watcher stopped" path=/etc type=entries http.span=976 role=server
+timestamp=2026-12-21T23:06:55.788Z level=INFO run=91e926ff message="watcher stopped" path=/ type=entries http.span=976 role=server
+timestamp=2026-12-21T23:06:55.788Z level=INFO run=91e926ff message="watcher stopped" path=/tmp type=entries http.span=976 role=server
+timestamp=2026-12-21T23:06:55.788Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx type=entries http.span=976 role=server
+timestamp=2026-12-21T23:06:55.788Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u type=entries http.span=976 role=server
+timestamp=2026-12-21T23:06:55.789Z level=INFO run=91e926ff message="watcher stopped" path=/tmp/verify-ZeVBHx/u/.config/opencode type=directory http.span=977 role=server

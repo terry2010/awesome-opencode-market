@@ -1,0 +1,47 @@
+spec: @happycastle/opencode-gemini-search@1.1.5
+apiNames: @happycastle/opencode-gemini-search, opencode-gemini-search
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-UBibVE/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:32993
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:12.008Z level=INFO run=34bbadfe message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@happycastle/opencode-gemini-search@1.1.5\"]" role=cli
+timestamp=2026-12-21T23:06:19.769Z level=INFO run=1a5234fb message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"32993\"]" role=cli
+timestamp=2026-12-21T23:06:20.182Z level=INFO run=1a5234fb message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:20.233Z level=INFO run=1a5234fb message="database schema bootstrap completed" migrations=79 durationMs=51 role=server
+timestamp=2026-12-21T23:06:20.547Z level=INFO run=1a5234fb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=231 role=server
+timestamp=2026-12-21T23:06:20.548Z level=INFO run=1a5234fb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=232 role=server
+timestamp=2026-12-21T23:06:20.548Z level=INFO run=1a5234fb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=232 role=server
+timestamp=2026-12-21T23:06:20.549Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE type=entries backend=node ignores=0 http.span=233 role=server
+timestamp=2026-12-21T23:06:20.549Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u type=entries backend=node ignores=0 http.span=233 role=server
+timestamp=2026-12-21T23:06:20.591Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/.config/opencode type=directory backend=inotify ignores=6 http.span=275 role=server
+timestamp=2026-12-21T23:06:20.615Z level=INFO run=1a5234fb message="location services booted" directory=/tmp/verify-UBibVE/u workspaceID=undefined durationMs=162 http.span=299 role=server
+timestamp=2026-12-21T23:06:20.628Z level=INFO run=1a5234fb msg="loading plugin" id=@happycastle/opencode-gemini-search@1.1.5 entrypoint=file:///tmp/verify-UBibVE/u/cache/opencode/npm/@happycastle/opencode-gemini-search@1.1.5/1797894379088/node_modules/@happycastle/opencode-gemini-search/dist/index.js http.span=312 role=server
+timestamp=2026-12-21T23:06:20.699Z level=WARN run=1a5234fb message="failed to load plugin" target=@happycastle/opencode-gemini-search@1.1.5 ref=err_01eca886 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=383 role=server
+timestamp=2026-12-21T23:06:21.362Z level=ERROR run=1a5234fb message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1046 role=server
+timestamp=2026-12-21T23:06:21.818Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:21.822Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:21.822Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:21.865Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:21.873Z level=INFO run=1a5234fb message="watcher started" path=/tmp/verify-UBibVE/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T23:06:21.926Z level=INFO run=1a5234fb message=event event.id=evt_29adb2166001x3B16zAeYiFdCX event.created=1797894381926 event.type=provider.updated event.location.directory=/tmp/verify-UBibVE/u event.location.workspaceID=undefined event.data={} http.span=1610 role=server
+timestamp=2026-12-21T23:06:21.991Z level=INFO run=1a5234fb message=event event.id=evt_29adb21a7001f2diyHSvSX5vz2 event.created=1797894381991 event.type=model.updated event.location.directory=/tmp/verify-UBibVE/u event.location.workspaceID=undefined event.data={} http.span=1675 role=server
+timestamp=2026-12-21T23:06:22.005Z level=INFO run=1a5234fb message=event event.id=evt_29adb21b5001r9GzzSVWki4W6C event.created=1797894382005 event.type=agent.updated event.location.directory=/tmp/verify-UBibVE/u event.location.workspaceID=undefined event.data={} http.span=1689 role=server
+timestamp=2026-12-21T23:06:22.006Z level=INFO run=1a5234fb message=event event.id=evt_29adb21b6001zTrawIXNOfcpZn event.created=1797894382006 event.type=command.updated event.location.directory=/tmp/verify-UBibVE/u event.location.workspaceID=undefined event.data={} http.span=1690 role=server
+timestamp=2026-12-21T23:06:22.373Z level=INFO run=1a5234fb message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T23:06:22.373Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-21T23:06:22.373Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-21T23:06:22.382Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/CLAUDE.md type=file role=server
+timestamp=2026-12-21T23:06:22.382Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:22.384Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T23:06:22.461Z level=INFO run=1a5234fb message="watcher stopped" path=/etc type=entries http.span=2145 role=server
+timestamp=2026-12-21T23:06:22.462Z level=INFO run=1a5234fb message="watcher stopped" path=/ type=entries http.span=2146 role=server
+timestamp=2026-12-21T23:06:22.462Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp type=entries http.span=2146 role=server
+timestamp=2026-12-21T23:06:22.462Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE type=entries http.span=2146 role=server
+timestamp=2026-12-21T23:06:22.462Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u type=entries http.span=2146 role=server
+timestamp=2026-12-21T23:06:22.468Z level=INFO run=1a5234fb message="watcher stopped" path=/tmp/verify-UBibVE/u/.config/opencode type=directory http.span=2152 role=server

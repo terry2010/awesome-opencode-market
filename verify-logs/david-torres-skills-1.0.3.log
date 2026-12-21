@@ -1,0 +1,25 @@
+spec: david-torres-skills@1.0.3
+apiNames: david-torres-skills
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-7xGfgj/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37867
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-21T23:06:28.079Z level=INFO run=ab153e9c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"david-torres-skills@1.0.3\"]" role=cli
+timestamp=2026-12-21T23:06:28.553Z level=INFO run=0b8111e7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37867\"]" role=cli
+timestamp=2026-12-21T23:06:28.811Z level=INFO run=0b8111e7 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-21T23:06:29.030Z level=INFO run=0b8111e7 message="database schema bootstrap completed" migrations=79 durationMs=219 role=server
+timestamp=2026-12-21T23:06:29.196Z level=INFO run=0b8111e7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-21T23:06:29.197Z level=INFO run=0b8111e7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-21T23:06:29.197Z level=INFO run=0b8111e7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-21T23:06:29.198Z level=INFO run=0b8111e7 message="watcher started" path=/tmp/verify-7xGfgj type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-21T23:06:29.198Z level=INFO run=0b8111e7 message="watcher started" path=/tmp/verify-7xGfgj/u type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-21T23:06:29.223Z level=INFO run=0b8111e7 message="watcher started" path=/tmp/verify-7xGfgj/u/.config/opencode type=directory backend=inotify ignores=6 http.span=136 role=server
+timestamp=2026-12-21T23:06:29.230Z level=INFO run=0b8111e7 message="location services booted" directory=/tmp/verify-7xGfgj/u workspaceID=undefined durationMs=81 http.span=143 role=server
+timestamp=2026-12-21T23:06:29.251Z level=INFO run=0b8111e7 msg="loading plugin" id=david-torres-skills@1.0.3 entrypoint=file:///tmp/verify-7xGfgj/u/cache/opencode/npm/david-torres-skills@1.0.3/1797894388293/node_modules/david-torres-skills/scripts/index.mjs http.span=164 role=server
+timestamp=2026-12-21T23:06:29.256Z level=WARN run=0b8111e7 message="failed to load plugin" target=david-torres-skills@1.0.3 ref=err_fdf427ca cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=169 role=server
