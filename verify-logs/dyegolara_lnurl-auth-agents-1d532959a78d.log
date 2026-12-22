@@ -3,9 +3,20 @@ apiNames: dyegolara/lnurl-auth-agents, lnurl-auth-agents
 verdict: plugin load terminates the opencode host process (exit code 2) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:36427
+server listening on http://127.0.0.1:46421
 Unknown option: --port
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T11:28:09.720Z level=INFO run=9a692280 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"dyegolara/lnurl-auth-agents#1d532959a78dfee110d3683389994d706feaec32\"]" role=cli
+timestamp=2026-12-22T11:31:34.447Z level=INFO run=c6bcfcbf message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"dyegolara/lnurl-auth-agents#1d532959a78dfee110d3683389994d706feaec32\"]" role=cli
+timestamp=2026-12-22T11:31:36.065Z level=INFO run=df197fa6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46421\"]" role=cli
+timestamp=2026-12-22T11:31:36.328Z level=INFO run=df197fa6 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:31:36.372Z level=INFO run=df197fa6 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:31:36.390Z level=INFO run=df197fa6 message="database schema bootstrap completed" migrations=79 durationMs=62 role=server
+timestamp=2026-12-22T11:31:36.890Z level=INFO run=df197fa6 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=205 role=server
+timestamp=2026-12-22T11:31:36.891Z level=INFO run=df197fa6 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=206 role=server
+timestamp=2026-12-22T11:31:36.892Z level=INFO run=df197fa6 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=207 role=server
+timestamp=2026-12-22T11:31:36.893Z level=INFO run=df197fa6 message="watcher started" path=/tmp/verify-pLpdnV type=entries backend=node ignores=0 http.span=208 role=server
+timestamp=2026-12-22T11:31:36.895Z level=INFO run=df197fa6 message="watcher started" path=/tmp/verify-pLpdnV/u type=entries backend=node ignores=0 http.span=210 role=server
+timestamp=2026-12-22T11:31:37.001Z level=INFO run=df197fa6 message="watcher started" path=/tmp/verify-pLpdnV/u/.config/opencode type=directory backend=inotify ignores=6 http.span=316 role=server
+timestamp=2026-12-22T11:31:37.039Z level=INFO run=df197fa6 message="location services booted" directory=/tmp/verify-pLpdnV/u workspaceID=undefined durationMs=262 http.span=354 role=server
