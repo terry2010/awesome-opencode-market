@@ -1,0 +1,26 @@
+spec: opencode-anyrouter-auth@0.1.1
+apiNames: opencode-anyrouter-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-bKhx8l/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44165
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:21.707Z level=INFO run=fea6ba30 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-anyrouter-auth@0.1.1\"]" role=cli
+timestamp=2026-12-22T11:19:22.521Z level=INFO run=86f1b8b6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44165\"]" role=cli
+timestamp=2026-12-22T11:19:23.148Z level=INFO run=86f1b8b6 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:19:23.321Z level=INFO run=86f1b8b6 message="database schema bootstrap completed" migrations=79 durationMs=173 role=server
+timestamp=2026-12-22T11:19:23.629Z level=INFO run=86f1b8b6 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=171 role=server
+timestamp=2026-12-22T11:19:23.630Z level=INFO run=86f1b8b6 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T11:19:23.631Z level=INFO run=86f1b8b6 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T11:19:23.631Z level=INFO run=86f1b8b6 message="watcher started" path=/tmp/verify-bKhx8l type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T11:19:23.631Z level=INFO run=86f1b8b6 message="watcher started" path=/tmp/verify-bKhx8l/u type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T11:19:23.677Z level=INFO run=86f1b8b6 message="watcher started" path=/tmp/verify-bKhx8l/u/.config/opencode type=directory backend=inotify ignores=6 http.span=219 role=server
+timestamp=2026-12-22T11:19:23.699Z level=INFO run=86f1b8b6 message="location services booted" directory=/tmp/verify-bKhx8l/u workspaceID=undefined durationMs=112 http.span=241 role=server
+timestamp=2026-12-22T11:19:23.716Z level=INFO run=86f1b8b6 msg="loading plugin" id=opencode-anyrouter-auth@0.1.1 entrypoint=file:///tmp/verify-bKhx8l/u/cache/opencode/npm/opencode-anyrouter-auth@0.1.1/1797938361997/node_modules/opencode-anyrouter-auth/index.mjs http.span=258 role=server
+timestamp=2026-12-22T11:19:23.751Z level=WARN run=86f1b8b6 message="failed to load plugin" target=opencode-anyrouter-auth@0.1.1 ref=err_bc5f95b0 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=293 role=server
+timestamp=2026-12-22T11:19:24.585Z level=ERROR run=86f1b8b6 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1127 role=server

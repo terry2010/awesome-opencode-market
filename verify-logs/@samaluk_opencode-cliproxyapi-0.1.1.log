@@ -1,0 +1,48 @@
+spec: @samaluk/opencode-cliproxyapi@0.1.1
+apiNames: @samaluk/opencode-cliproxyapi, opencode-cliproxyapi
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-dKT2dj/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33137
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:44.416Z level=INFO run=216b03db message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@samaluk/opencode-cliproxyapi@0.1.1\"]" role=cli
+timestamp=2026-12-22T11:20:00.936Z level=INFO run=e3299b3d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33137\"]" role=cli
+timestamp=2026-12-22T11:20:01.267Z level=INFO run=e3299b3d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:20:01.325Z level=INFO run=e3299b3d message="database schema bootstrap completed" migrations=79 durationMs=58 role=server
+timestamp=2026-12-22T11:20:01.345Z level=INFO run=e3299b3d message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:20:01.803Z level=INFO run=e3299b3d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T11:20:01.805Z level=INFO run=e3299b3d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=147 role=server
+timestamp=2026-12-22T11:20:01.807Z level=INFO run=e3299b3d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=149 role=server
+timestamp=2026-12-22T11:20:01.808Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj type=entries backend=node ignores=0 http.span=150 role=server
+timestamp=2026-12-22T11:20:01.809Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u type=entries backend=node ignores=0 http.span=151 role=server
+timestamp=2026-12-22T11:20:01.856Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/.config/opencode type=directory backend=inotify ignores=6 http.span=198 role=server
+timestamp=2026-12-22T11:20:01.879Z level=INFO run=e3299b3d msg="loading plugin" id=@samaluk/opencode-cliproxyapi@0.1.1 entrypoint=file:///tmp/verify-dKT2dj/u/cache/opencode/npm/@samaluk/opencode-cliproxyapi@0.1.1/1797938400534/node_modules/@samaluk/opencode-cliproxyapi/dist/index.js http.span=221 role=server
+timestamp=2026-12-22T11:20:02.117Z level=INFO run=e3299b3d message="location services booted" directory=/tmp/verify-dKT2dj/u workspaceID=undefined durationMs=383 http.span=459 role=server
+timestamp=2026-12-22T11:20:02.646Z level=ERROR run=e3299b3d message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=988 role=server
+timestamp=2026-12-22T11:20:03.063Z level=WARN run=e3299b3d message="failed to load plugin" plugin.id=opencode-cliproxyapi cause="Cause([Die(Error: Set CLIPROXYAPI_BASE_URL and CLIPROXYAPI_API_KEY or pass options)])" http.span=1405 role=server
+timestamp=2026-12-22T11:20:03.066Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:20:03.068Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:20:03.068Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:20:03.115Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:20:03.117Z level=INFO run=e3299b3d message="watcher started" path=/tmp/verify-dKT2dj/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:20:03.163Z level=INFO run=e3299b3d message=event event.id=evt_29d7ad759001x6u25hcar30v12 event.created=1797938403161 event.type=provider.updated event.location.directory=/tmp/verify-dKT2dj/u event.location.workspaceID=undefined event.data={} http.span=1505 role=server
+timestamp=2026-12-22T11:20:03.220Z level=INFO run=e3299b3d message=event event.id=evt_29d7ad794001mNx6U3aUo4G8hP event.created=1797938403220 event.type=model.updated event.location.directory=/tmp/verify-dKT2dj/u event.location.workspaceID=undefined event.data={} http.span=1562 role=server
+timestamp=2026-12-22T11:20:03.236Z level=INFO run=e3299b3d message=event event.id=evt_29d7ad7a4001Rdev1JTCwLmAgO event.created=1797938403236 event.type=agent.updated event.location.directory=/tmp/verify-dKT2dj/u event.location.workspaceID=undefined event.data={} http.span=1578 role=server
+timestamp=2026-12-22T11:20:03.237Z level=INFO run=e3299b3d message=event event.id=evt_29d7ad7a5001bn3G28J5EPxXGs event.created=1797938403237 event.type=command.updated event.location.directory=/tmp/verify-dKT2dj/u event.location.workspaceID=undefined event.data={} http.span=1579 role=server
+timestamp=2026-12-22T11:20:03.520Z level=INFO run=e3299b3d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:20:03.520Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:20:03.521Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:20:03.528Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:20:03.528Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:20:03.528Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:20:03.571Z level=INFO run=e3299b3d message="watcher stopped" path=/etc type=entries http.span=1913 role=server
+timestamp=2026-12-22T11:20:03.571Z level=INFO run=e3299b3d message="watcher stopped" path=/ type=entries http.span=1913 role=server
+timestamp=2026-12-22T11:20:03.572Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp type=entries http.span=1914 role=server
+timestamp=2026-12-22T11:20:03.572Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj type=entries http.span=1914 role=server
+timestamp=2026-12-22T11:20:03.572Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u type=entries http.span=1914 role=server
+timestamp=2026-12-22T11:20:03.586Z level=INFO run=e3299b3d message="watcher stopped" path=/tmp/verify-dKT2dj/u/.config/opencode type=directory http.span=1928 role=server

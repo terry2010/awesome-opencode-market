@@ -1,0 +1,35 @@
+spec: magpie-plugin-amd@0.1.2
+apiNames: magpie-plugin-amd
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-0g8tdY/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38911
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:45.661Z level=INFO run=09086efa message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"magpie-plugin-amd@0.1.2\"]" role=cli
+timestamp=2026-12-22T11:19:46.517Z level=INFO run=7df8ae19 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38911\"]" role=cli
+timestamp=2026-12-22T11:19:46.970Z level=INFO run=7df8ae19 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:19:47.063Z level=INFO run=7df8ae19 message="database schema bootstrap completed" migrations=79 durationMs=93 role=server
+timestamp=2026-12-22T11:19:47.085Z level=INFO run=7df8ae19 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:19:47.493Z level=INFO run=7df8ae19 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=133 role=server
+timestamp=2026-12-22T11:19:47.495Z level=INFO run=7df8ae19 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-22T11:19:47.495Z level=INFO run=7df8ae19 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-22T11:19:47.496Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T11:19:47.497Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u type=entries backend=node ignores=0 http.span=137 role=server
+timestamp=2026-12-22T11:19:47.551Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/.config/opencode type=directory backend=inotify ignores=6 http.span=191 role=server
+timestamp=2026-12-22T11:19:47.562Z level=INFO run=7df8ae19 message="location services booted" directory=/tmp/verify-0g8tdY/u workspaceID=undefined durationMs=136 http.span=202 role=server
+timestamp=2026-12-22T11:19:47.578Z level=INFO run=7df8ae19 msg="loading plugin" id=magpie-plugin-amd@0.1.2 entrypoint=file:///tmp/verify-0g8tdY/u/cache/opencode/npm/magpie-plugin-amd@0.1.2/1797938386061/node_modules/magpie-plugin-amd/index.mjs http.span=218 role=server
+timestamp=2026-12-22T11:19:47.582Z level=WARN run=7df8ae19 message="failed to load plugin" target=magpie-plugin-amd@0.1.2 ref=err_0b013b53 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=222 role=server
+timestamp=2026-12-22T11:19:48.391Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:48.392Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:48.393Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:48.415Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:48.417Z level=INFO run=7df8ae19 message="watcher started" path=/tmp/verify-0g8tdY/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:48.466Z level=INFO run=7df8ae19 message=event event.id=evt_29d7a9df2001o9UKr0IP06pDwi event.created=1797938388466 event.type=provider.updated event.location.directory=/tmp/verify-0g8tdY/u event.location.workspaceID=undefined event.data={} http.span=1106 role=server
+timestamp=2026-12-22T11:19:48.508Z level=INFO run=7df8ae19 message=event event.id=evt_29d7a9e1c001a8n5YMSzyURulj event.created=1797938388508 event.type=model.updated event.location.directory=/tmp/verify-0g8tdY/u event.location.workspaceID=undefined event.data={} http.span=1148 role=server
+timestamp=2026-12-22T11:19:48.527Z level=INFO run=7df8ae19 message=event event.id=evt_29d7a9e2e001AyG3BeRCDmhvqS event.created=1797938388527 event.type=agent.updated event.location.directory=/tmp/verify-0g8tdY/u event.location.workspaceID=undefined event.data={} http.span=1167 role=server
+timestamp=2026-12-22T11:19:48.528Z level=INFO run=7df8ae19 message=event event.id=evt_29d7a9e300016ksCbqnMRvlkqh event.created=1797938388528 event.type=command.updated event.location.directory=/tmp/verify-0g8tdY/u event.location.workspaceID=undefined event.data={} http.span=1168 role=server

@@ -1,0 +1,47 @@
+spec: @rasyid_rafi/opencode-agy@0.1.0
+apiNames: @rasyid_rafi/opencode-agy, opencode-agy
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-JHIAUT/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33805
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:07.171Z level=INFO run=25d4a4b9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@rasyid_rafi/opencode-agy@0.1.0\"]" role=cli
+timestamp=2026-12-22T11:19:12.871Z level=INFO run=d2915b90 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33805\"]" role=cli
+timestamp=2026-12-22T11:19:13.142Z level=INFO run=d2915b90 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:19:13.193Z level=INFO run=d2915b90 message="database schema bootstrap completed" migrations=79 durationMs=51 role=server
+timestamp=2026-12-22T11:19:13.496Z level=INFO run=d2915b90 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=171 role=server
+timestamp=2026-12-22T11:19:13.497Z level=INFO run=d2915b90 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T11:19:13.497Z level=INFO run=d2915b90 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T11:19:13.498Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T11:19:13.499Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u type=entries backend=node ignores=0 http.span=174 role=server
+timestamp=2026-12-22T11:19:13.551Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/.config/opencode type=directory backend=inotify ignores=6 http.span=226 role=server
+timestamp=2026-12-22T11:19:13.562Z level=INFO run=d2915b90 message="location services booted" directory=/tmp/verify-JHIAUT/u workspaceID=undefined durationMs=126 http.span=237 role=server
+timestamp=2026-12-22T11:19:13.590Z level=INFO run=d2915b90 msg="loading plugin" id=@rasyid_rafi/opencode-agy@0.1.0 entrypoint=file:///tmp/verify-JHIAUT/u/cache/opencode/npm/@rasyid_rafi/opencode-agy@0.1.0/1797938352405/node_modules/@rasyid_rafi/opencode-agy/opencode-agy.js http.span=265 role=server
+timestamp=2026-12-22T11:19:13.808Z level=WARN run=d2915b90 message="failed to load plugin" target=@rasyid_rafi/opencode-agy@0.1.0 ref=err_74a5ba03 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=483 role=server
+timestamp=2026-12-22T11:19:14.406Z level=ERROR run=d2915b90 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1081 role=server
+timestamp=2026-12-22T11:19:14.688Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:14.689Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:14.690Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:14.729Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:14.730Z level=INFO run=d2915b90 message="watcher started" path=/tmp/verify-JHIAUT/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:19:14.774Z level=INFO run=d2915b90 message=event event.id=evt_29d7a1a56001xKUMcvHtOF5NbY event.created=1797938354774 event.type=provider.updated event.location.directory=/tmp/verify-JHIAUT/u event.location.workspaceID=undefined event.data={} http.span=1449 role=server
+timestamp=2026-12-22T11:19:14.802Z level=INFO run=d2915b90 message=event event.id=evt_29d7a1a720016E5f0dO2PfZQtK event.created=1797938354802 event.type=model.updated event.location.directory=/tmp/verify-JHIAUT/u event.location.workspaceID=undefined event.data={} http.span=1477 role=server
+timestamp=2026-12-22T11:19:14.816Z level=INFO run=d2915b90 message=event event.id=evt_29d7a1a800017ol7UViLKf3zfV event.created=1797938354816 event.type=agent.updated event.location.directory=/tmp/verify-JHIAUT/u event.location.workspaceID=undefined event.data={} http.span=1491 role=server
+timestamp=2026-12-22T11:19:14.816Z level=INFO run=d2915b90 message=event event.id=evt_29d7a1a80002kGQwEuHAE7RZFC event.created=1797938354816 event.type=command.updated event.location.directory=/tmp/verify-JHIAUT/u event.location.workspaceID=undefined event.data={} http.span=1491 role=server
+timestamp=2026-12-22T11:19:15.987Z level=INFO run=d2915b90 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:19:15.988Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:19:15.988Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:19:15.993Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:19:15.993Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:19:15.995Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:19:16.025Z level=INFO run=d2915b90 message="watcher stopped" path=/etc type=entries http.span=2700 role=server
+timestamp=2026-12-22T11:19:16.025Z level=INFO run=d2915b90 message="watcher stopped" path=/ type=entries http.span=2700 role=server
+timestamp=2026-12-22T11:19:16.025Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp type=entries http.span=2700 role=server
+timestamp=2026-12-22T11:19:16.025Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT type=entries http.span=2700 role=server
+timestamp=2026-12-22T11:19:16.026Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u type=entries http.span=2701 role=server
+timestamp=2026-12-22T11:19:16.028Z level=INFO run=d2915b90 message="watcher stopped" path=/tmp/verify-JHIAUT/u/.config/opencode type=directory http.span=2703 role=server

@@ -1,0 +1,25 @@
+spec: @reintersect/opencode@0.5.1
+apiNames: @reintersect/opencode, opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-16xdk2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43011
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:05.026Z level=INFO run=cd9e2962 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@reintersect/opencode@0.5.1\"]" role=cli
+timestamp=2026-12-22T11:19:05.688Z level=INFO run=73ee85ca message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43011\"]" role=cli
+timestamp=2026-12-22T11:19:05.820Z level=INFO run=73ee85ca message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:19:05.850Z level=INFO run=73ee85ca message="database schema bootstrap completed" migrations=79 durationMs=30 role=server
+timestamp=2026-12-22T11:19:06.129Z level=INFO run=73ee85ca message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T11:19:06.130Z level=INFO run=73ee85ca message="watcher started" path=/ type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T11:19:06.130Z level=INFO run=73ee85ca message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T11:19:06.131Z level=INFO run=73ee85ca message="watcher started" path=/tmp/verify-16xdk2 type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-22T11:19:06.131Z level=INFO run=73ee85ca message="watcher started" path=/tmp/verify-16xdk2/u type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-22T11:19:06.155Z level=INFO run=73ee85ca message="watcher started" path=/tmp/verify-16xdk2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=95 role=server
+timestamp=2026-12-22T11:19:06.166Z level=INFO run=73ee85ca message="location services booted" directory=/tmp/verify-16xdk2/u workspaceID=undefined durationMs=74 http.span=106 role=server
+timestamp=2026-12-22T11:19:06.175Z level=INFO run=73ee85ca msg="loading plugin" id=@reintersect/opencode@0.5.1 entrypoint=file:///tmp/verify-16xdk2/u/cache/opencode/npm/@reintersect/opencode@0.5.1/1797938345429/node_modules/@reintersect/opencode/dist/index.js http.span=115 role=server
+timestamp=2026-12-22T11:19:06.177Z level=WARN run=73ee85ca message="failed to load plugin" target=@reintersect/opencode@0.5.1 ref=err_68d5c549 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=117 role=server

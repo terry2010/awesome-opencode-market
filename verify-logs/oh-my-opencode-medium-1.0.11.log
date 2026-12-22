@@ -1,0 +1,25 @@
+spec: oh-my-opencode-medium@1.0.11
+apiNames: oh-my-opencode-medium
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-I8lvla/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41811
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:19:30.523Z level=INFO run=602080fb message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"oh-my-opencode-medium@1.0.11\"]" role=cli
+timestamp=2026-12-22T11:19:39.157Z level=INFO run=036492f1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41811\"]" role=cli
+timestamp=2026-12-22T11:19:39.392Z level=INFO run=036492f1 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:19:39.422Z level=INFO run=036492f1 message="database schema bootstrap completed" migrations=79 durationMs=30 role=server
+timestamp=2026-12-22T11:19:39.637Z level=INFO run=036492f1 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-22T11:19:39.638Z level=INFO run=036492f1 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T11:19:39.639Z level=INFO run=036492f1 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T11:19:39.640Z level=INFO run=036492f1 message="watcher started" path=/tmp/verify-I8lvla type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T11:19:39.640Z level=INFO run=036492f1 message="watcher started" path=/tmp/verify-I8lvla/u type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T11:19:39.690Z level=INFO run=036492f1 message="watcher started" path=/tmp/verify-I8lvla/u/.config/opencode type=directory backend=inotify ignores=6 http.span=162 role=server
+timestamp=2026-12-22T11:19:39.701Z level=INFO run=036492f1 message="location services booted" directory=/tmp/verify-I8lvla/u workspaceID=undefined durationMs=108 http.span=173 role=server
+timestamp=2026-12-22T11:19:39.720Z level=INFO run=036492f1 msg="loading plugin" id=oh-my-opencode-medium@1.0.11 entrypoint=file:///tmp/verify-I8lvla/u/cache/opencode/npm/oh-my-opencode-medium@1.0.11/1797938378825/node_modules/oh-my-opencode-medium/dist/index.js http.span=192 role=server
+timestamp=2026-12-22T11:19:39.822Z level=WARN run=036492f1 message="failed to load plugin" target=oh-my-opencode-medium@1.0.11 ref=err_d36d80a8 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=294 role=server
