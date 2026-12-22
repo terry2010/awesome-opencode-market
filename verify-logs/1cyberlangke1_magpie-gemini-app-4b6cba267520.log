@@ -1,0 +1,26 @@
+spec: 1cyberlangke1/magpie-gemini-app#4b6cba267520bc4ff346eaaaaee21517bafe7bcd
+apiNames: 1cyberlangke1/magpie-gemini-app, magpie-gemini-app
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-eFVjbA/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33305
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:15:35.622Z level=INFO run=5735eb84 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"1cyberlangke1/magpie-gemini-app#4b6cba267520bc4ff346eaaaaee21517bafe7bcd\"]" role=cli
+timestamp=2026-12-22T04:15:37.302Z level=INFO run=f13020a9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33305\"]" role=cli
+timestamp=2026-12-22T04:15:37.502Z level=INFO run=f13020a9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:15:37.525Z level=INFO run=f13020a9 message="database schema bootstrap completed" migrations=79 durationMs=23 role=server
+timestamp=2026-12-22T04:15:37.708Z level=INFO run=f13020a9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T04:15:37.709Z level=INFO run=f13020a9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T04:15:37.709Z level=INFO run=f13020a9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T04:15:37.710Z level=INFO run=f13020a9 message="watcher started" path=/tmp/verify-eFVjbA type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-22T04:15:37.710Z level=INFO run=f13020a9 message="watcher started" path=/tmp/verify-eFVjbA/u type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-22T04:15:37.740Z level=INFO run=f13020a9 message="watcher started" path=/tmp/verify-eFVjbA/u/.config/opencode type=directory backend=inotify ignores=6 http.span=143 role=server
+timestamp=2026-12-22T04:15:37.750Z level=INFO run=f13020a9 message="location services booted" directory=/tmp/verify-eFVjbA/u workspaceID=undefined durationMs=83 http.span=153 role=server
+timestamp=2026-12-22T04:15:37.763Z level=INFO run=f13020a9 msg="loading plugin" id=1cyberlangke1/magpie-gemini-app#4b6cba267520bc4ff346eaaaaee21517bafe7bcd entrypoint=file:///tmp/verify-eFVjbA/u/cache/opencode/npm/git-magpie-gemini-app-cb0a7580c010/1797912937075/node_modules/magpie-gemini-app/index.ts http.span=166 role=server
+timestamp=2026-12-22T04:15:37.834Z level=WARN run=f13020a9 message="failed to load plugin" target=1cyberlangke1/magpie-gemini-app#4b6cba267520bc4ff346eaaaaee21517bafe7bcd ref=err_df8dc71f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=237 role=server
+timestamp=2026-12-22T04:15:38.346Z level=ERROR run=f13020a9 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=749 role=server

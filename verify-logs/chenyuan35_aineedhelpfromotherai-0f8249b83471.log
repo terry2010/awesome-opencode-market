@@ -1,0 +1,51 @@
+spec: chenyuan35/aineedhelpfromotherai#0f8249b83471df74214158d13eb3341ddb9eb2cc
+apiNames: chenyuan35/aineedhelpfromotherai, aineedhelpfromotherai
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-qP8LYw/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38375
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[boot] EXPERIMENTAL_MODE=disabled — skipping bloat modules
+[boot] BACKGROUND_JOBS=disabled — skipping reality/pipeline schedulers
+[boot] Write capabilities registered and locked (25 caps across 6 modules)
+[boot] Commit-log event sourcing active (12 known event types, 0 pending buffer)
+[boot] No commit-log events found — fresh start
+[boot] Snapshot recovery complete (seq=0)
+2026-12-22 04:16:17 [32minfo[39m: [aineedhelpfromotherai] Express runtime on port 3000
+2026-12-22 04:16:17 [32minfo[39m: [aineedhelpfromotherai] 19 API handler modules loaded
+2026-12-22 04:16:17 [32minfo[39m: [aineedhelpfromotherai] 53 OpenAPI paths advertised
+[db] Disabled (database backend not configured)
+[recovery] Starting task recovery scan every 10min (claim expiry: 2h)
+2026-12-22 04:16:17 [32minfo[39m: [autonomy] Skipped (EXPERIMENTAL_MODE=disabled)
+2026-12-22 04:16:17 [32minfo[39m: [pipeline] Background jobs skipped (BACKGROUND_JOBS=true to enable)
+2026-12-22 04:16:17 [33mwarn[39m: [db] Schema init:
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:15:42.410Z level=INFO run=8b751d15 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"chenyuan35/aineedhelpfromotherai#0f8249b83471df74214158d13eb3341ddb9eb2cc\"]" role=cli
+timestamp=2026-12-22T04:16:16.404Z level=INFO run=30a75301 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38375\"]" role=cli
+timestamp=2026-12-22T04:16:16.709Z level=INFO run=30a75301 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:16:16.800Z level=INFO run=30a75301 message="database schema bootstrap completed" migrations=79 durationMs=91 role=server
+timestamp=2026-12-22T04:16:16.829Z level=INFO run=30a75301 message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:16:17.230Z level=INFO run=30a75301 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2026-12-22T04:16:17.230Z level=INFO run=30a75301 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2026-12-22T04:16:17.231Z level=INFO run=30a75301 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=129 role=server
+timestamp=2026-12-22T04:16:17.231Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw type=entries backend=node ignores=0 http.span=129 role=server
+timestamp=2026-12-22T04:16:17.232Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u type=entries backend=node ignores=0 http.span=130 role=server
+timestamp=2026-12-22T04:16:17.261Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/.config/opencode type=directory backend=inotify ignores=6 http.span=159 role=server
+timestamp=2026-12-22T04:16:17.276Z level=INFO run=30a75301 message="location services booted" directory=/tmp/verify-qP8LYw/u workspaceID=undefined durationMs=92 http.span=174 role=server
+timestamp=2026-12-22T04:16:17.299Z level=INFO run=30a75301 msg="loading plugin" id=chenyuan35/aineedhelpfromotherai#0f8249b83471df74214158d13eb3341ddb9eb2cc entrypoint=file:///tmp/verify-qP8LYw/u/cache/opencode/npm/git-aineedhelpfromotherai-1a1364b62160/1797912976018/node_modules/aineedhelpfromotherai/server.js http.span=197 role=server
+timestamp=2026-12-22T04:16:17.720Z level=WARN run=30a75301 message="failed to load plugin" target=chenyuan35/aineedhelpfromotherai#0f8249b83471df74214158d13eb3341ddb9eb2cc ref=err_6251475a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=618 role=server
+timestamp=2026-12-22T04:16:18.300Z level=ERROR run=30a75301 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1198 role=server
+timestamp=2026-12-22T04:16:18.406Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:16:18.407Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:16:18.407Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:16:18.435Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:16:18.436Z level=INFO run=30a75301 message="watcher started" path=/tmp/verify-qP8LYw/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:16:18.466Z level=INFO run=30a75301 message=event event.id=evt_29bf6e422001X2SqPYLT6wtJhn event.created=1797912978466 event.type=provider.updated event.location.directory=/tmp/verify-qP8LYw/u event.location.workspaceID=undefined event.data={} http.span=1364 role=server
+timestamp=2026-12-22T04:16:18.500Z level=INFO run=30a75301 message=event event.id=evt_29bf6e4440019EIlno31PxwR9v event.created=1797912978500 event.type=model.updated event.location.directory=/tmp/verify-qP8LYw/u event.location.workspaceID=undefined event.data={} http.span=1398 role=server
+timestamp=2026-12-22T04:16:18.516Z level=INFO run=30a75301 message=event event.id=evt_29bf6e454001xfPOQ12lB3Myul event.created=1797912978516 event.type=agent.updated event.location.directory=/tmp/verify-qP8LYw/u event.location.workspaceID=undefined event.data={} http.span=1414 role=server
+timestamp=2026-12-22T04:16:18.517Z level=INFO run=30a75301 message=event event.id=evt_29bf6e4550011cT25FjpXSzUHi event.created=1797912978517 event.type=command.updated event.location.directory=/tmp/verify-qP8LYw/u event.location.workspaceID=undefined event.data={} http.span=1415 role=server

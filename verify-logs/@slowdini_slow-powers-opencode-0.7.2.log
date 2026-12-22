@@ -1,0 +1,47 @@
+spec: @slowdini/slow-powers-opencode@0.7.2
+apiNames: @slowdini/slow-powers-opencode, slow-powers-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-IKNows/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42017
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:15:53.803Z level=INFO run=da7a6ce4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@slowdini/slow-powers-opencode@0.7.2\"]" role=cli
+timestamp=2026-12-22T04:15:54.587Z level=INFO run=d9d42d81 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"42017\"]" role=cli
+timestamp=2026-12-22T04:15:54.918Z level=INFO run=d9d42d81 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:15:54.945Z level=INFO run=d9d42d81 message="database schema bootstrap completed" migrations=79 durationMs=27 role=server
+timestamp=2026-12-22T04:15:55.248Z level=INFO run=d9d42d81 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=181 role=server
+timestamp=2026-12-22T04:15:55.249Z level=INFO run=d9d42d81 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=182 role=server
+timestamp=2026-12-22T04:15:55.251Z level=INFO run=d9d42d81 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=184 role=server
+timestamp=2026-12-22T04:15:55.252Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T04:15:55.252Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T04:15:55.312Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/.config/opencode type=directory backend=inotify ignores=6 http.span=245 role=server
+timestamp=2026-12-22T04:15:55.332Z level=INFO run=d9d42d81 message="location services booted" directory=/tmp/verify-IKNows/u workspaceID=undefined durationMs=145 http.span=265 role=server
+timestamp=2026-12-22T04:15:55.361Z level=INFO run=d9d42d81 msg="loading plugin" id=@slowdini/slow-powers-opencode@0.7.2 entrypoint=file:///tmp/verify-IKNows/u/cache/opencode/npm/@slowdini/slow-powers-opencode@0.7.2/1797912954286/node_modules/@slowdini/slow-powers-opencode/opencode/plugins/slow-powers.js http.span=294 role=server
+timestamp=2026-12-22T04:15:55.364Z level=WARN run=d9d42d81 message="failed to load plugin" target=@slowdini/slow-powers-opencode@0.7.2 ref=err_240256fb cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=297 role=server
+timestamp=2026-12-22T04:15:56.067Z level=ERROR run=d9d42d81 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1000 role=server
+timestamp=2026-12-22T04:15:56.459Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:15:56.461Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:15:56.462Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:15:56.539Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:15:56.542Z level=INFO run=d9d42d81 message="watcher started" path=/tmp/verify-IKNows/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:15:56.590Z level=INFO run=d9d42d81 message=event event.id=evt_29bf68eae001jWZKCCCiVp6Ltu event.created=1797912956590 event.type=provider.updated event.location.directory=/tmp/verify-IKNows/u event.location.workspaceID=undefined event.data={} http.span=1523 role=server
+timestamp=2026-12-22T04:15:56.637Z level=INFO run=d9d42d81 message=event event.id=evt_29bf68eda00154jF8jSb3xb9WH event.created=1797912956636 event.type=model.updated event.location.directory=/tmp/verify-IKNows/u event.location.workspaceID=undefined event.data={} http.span=1570 role=server
+timestamp=2026-12-22T04:15:56.652Z level=INFO run=d9d42d81 message=event event.id=evt_29bf68eec001HgBbo8W9m2Kth0 event.created=1797912956652 event.type=agent.updated event.location.directory=/tmp/verify-IKNows/u event.location.workspaceID=undefined event.data={} http.span=1585 role=server
+timestamp=2026-12-22T04:15:56.652Z level=INFO run=d9d42d81 message=event event.id=evt_29bf68eec0028YcRGntTwYMFyZ event.created=1797912956652 event.type=command.updated event.location.directory=/tmp/verify-IKNows/u event.location.workspaceID=undefined event.data={} http.span=1585 role=server
+timestamp=2026-12-22T04:15:57.011Z level=INFO run=d9d42d81 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:15:57.011Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:15:57.012Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:15:57.020Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:15:57.020Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:15:57.020Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:15:57.105Z level=INFO run=d9d42d81 message="watcher stopped" path=/etc type=entries http.span=2038 role=server
+timestamp=2026-12-22T04:15:57.106Z level=INFO run=d9d42d81 message="watcher stopped" path=/ type=entries http.span=2039 role=server
+timestamp=2026-12-22T04:15:57.106Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp type=entries http.span=2039 role=server
+timestamp=2026-12-22T04:15:57.106Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows type=entries http.span=2039 role=server
+timestamp=2026-12-22T04:15:57.107Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u type=entries http.span=2040 role=server
+timestamp=2026-12-22T04:15:57.107Z level=INFO run=d9d42d81 message="watcher stopped" path=/tmp/verify-IKNows/u/.config/opencode type=directory http.span=2040 role=server
