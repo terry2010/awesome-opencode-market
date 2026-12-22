@@ -1,0 +1,47 @@
+spec: zhang3776813/magpie-jevtypesafe#64037a9febbce87a97f214f61d2125fe4823c0e6
+apiNames: zhang3776813/magpie-jevtypesafe, magpie-jevtypesafe
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-0lWXgT/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34063
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:51:54.753Z level=INFO run=47964072 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"zhang3776813/magpie-jevtypesafe#64037a9febbce87a97f214f61d2125fe4823c0e6\"]" role=cli
+timestamp=2026-12-22T03:51:55.646Z level=INFO run=db79c82b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34063\"]" role=cli
+timestamp=2026-12-22T03:51:56.613Z level=INFO run=db79c82b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:51:56.844Z level=INFO run=db79c82b message="database schema bootstrap completed" migrations=79 durationMs=231 role=server
+timestamp=2026-12-22T03:51:56.998Z level=INFO run=db79c82b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2026-12-22T03:51:56.998Z level=INFO run=db79c82b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2026-12-22T03:51:56.999Z level=INFO run=db79c82b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=99 role=server
+timestamp=2026-12-22T03:51:56.999Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT type=entries backend=node ignores=0 http.span=99 role=server
+timestamp=2026-12-22T03:51:56.999Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u type=entries backend=node ignores=0 http.span=99 role=server
+timestamp=2026-12-22T03:51:57.021Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/.config/opencode type=directory backend=inotify ignores=6 http.span=121 role=server
+timestamp=2026-12-22T03:51:57.031Z level=INFO run=db79c82b message="location services booted" directory=/tmp/verify-0lWXgT/u workspaceID=undefined durationMs=65 http.span=131 role=server
+timestamp=2026-12-22T03:51:57.042Z level=INFO run=db79c82b msg="loading plugin" id=zhang3776813/magpie-jevtypesafe#64037a9febbce87a97f214f61d2125fe4823c0e6 entrypoint=file:///tmp/verify-0lWXgT/u/cache/opencode/npm/git-magpie-jevtypesafe-b34eebf213ad/1797911515335/node_modules/jevtypesafe-auth/index.mjs http.span=142 role=server
+timestamp=2026-12-22T03:51:57.044Z level=WARN run=db79c82b message="failed to load plugin" target=zhang3776813/magpie-jevtypesafe#64037a9febbce87a97f214f61d2125fe4823c0e6 ref=err_f21d9212 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=144 role=server
+timestamp=2026-12-22T03:51:57.600Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:57.601Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:57.601Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:57.618Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:57.620Z level=INFO run=db79c82b message="watcher started" path=/tmp/verify-0lWXgT/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:57.641Z level=INFO run=db79c82b message=event event.id=evt_29be099c8001G85WNTGiii1d5I event.created=1797911517640 event.type=provider.updated event.location.directory=/tmp/verify-0lWXgT/u event.location.workspaceID=undefined event.data={} http.span=741 role=server
+timestamp=2026-12-22T03:51:57.661Z level=INFO run=db79c82b message=event event.id=evt_29be099dd001Oz3l2FugBv0L5R event.created=1797911517661 event.type=model.updated event.location.directory=/tmp/verify-0lWXgT/u event.location.workspaceID=undefined event.data={} http.span=761 role=server
+timestamp=2026-12-22T03:51:57.672Z level=INFO run=db79c82b message=event event.id=evt_29be099e8001g69sRSHiNZNYaO event.created=1797911517672 event.type=agent.updated event.location.directory=/tmp/verify-0lWXgT/u event.location.workspaceID=undefined event.data={} http.span=772 role=server
+timestamp=2026-12-22T03:51:57.672Z level=INFO run=db79c82b message=event event.id=evt_29be099e8002BrYzIBhe8DITok event.created=1797911517672 event.type=command.updated event.location.directory=/tmp/verify-0lWXgT/u event.location.workspaceID=undefined event.data={} http.span=772 role=server
+timestamp=2026-12-22T03:51:57.831Z level=ERROR run=db79c82b message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=931 role=server
+timestamp=2026-12-22T03:51:57.982Z level=INFO run=db79c82b message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:51:57.982Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:51:57.983Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:51:57.989Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:51:57.990Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:51:57.990Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:51:58.018Z level=INFO run=db79c82b message="watcher stopped" path=/etc type=entries http.span=1118 role=server
+timestamp=2026-12-22T03:51:58.018Z level=INFO run=db79c82b message="watcher stopped" path=/ type=entries http.span=1118 role=server
+timestamp=2026-12-22T03:51:58.018Z level=INFO run=db79c82b message="watcher stopped" path=/tmp type=entries http.span=1118 role=server
+timestamp=2026-12-22T03:51:58.019Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT type=entries http.span=1119 role=server
+timestamp=2026-12-22T03:51:58.019Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u type=entries http.span=1119 role=server
+timestamp=2026-12-22T03:51:58.019Z level=INFO run=db79c82b message="watcher stopped" path=/tmp/verify-0lWXgT/u/.config/opencode type=directory http.span=1119 role=server

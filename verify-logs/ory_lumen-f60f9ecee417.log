@@ -1,0 +1,26 @@
+spec: ory/lumen#f60f9ecee41723b42f3758e9a9409141881ac7d5
+apiNames: ory/lumen, lumen
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-wACLvm/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46435
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:52:01.224Z level=INFO run=ec9deada message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"ory/lumen#f60f9ecee41723b42f3758e9a9409141881ac7d5\"]" role=cli
+timestamp=2026-12-22T03:52:03.616Z level=INFO run=04e4278c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46435\"]" role=cli
+timestamp=2026-12-22T03:52:03.934Z level=INFO run=04e4278c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:04.064Z level=INFO run=04e4278c message="database schema bootstrap completed" migrations=79 durationMs=130 role=server
+timestamp=2026-12-22T03:52:04.072Z level=INFO run=04e4278c message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:52:04.449Z level=INFO run=04e4278c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T03:52:04.450Z level=INFO run=04e4278c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T03:52:04.450Z level=INFO run=04e4278c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T03:52:04.451Z level=INFO run=04e4278c message="watcher started" path=/tmp/verify-wACLvm type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T03:52:04.451Z level=INFO run=04e4278c message="watcher started" path=/tmp/verify-wACLvm/u type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T03:52:04.469Z level=INFO run=04e4278c message="watcher started" path=/tmp/verify-wACLvm/u/.config/opencode type=directory backend=inotify ignores=6 http.span=130 role=server
+timestamp=2026-12-22T03:52:04.476Z level=INFO run=04e4278c message="location services booted" directory=/tmp/verify-wACLvm/u workspaceID=undefined durationMs=90 http.span=137 role=server
+timestamp=2026-12-22T03:52:04.490Z level=INFO run=04e4278c msg="loading plugin" id=ory/lumen#f60f9ecee41723b42f3758e9a9409141881ac7d5 entrypoint=file:///tmp/verify-wACLvm/u/cache/opencode/npm/git-lumen-ff2f0798575b/1797911523242/node_modules/@ory/lumen-opencode/.opencode/plugins/lumen.js http.span=151 role=server
+timestamp=2026-12-22T03:52:04.493Z level=WARN run=04e4278c message="failed to load plugin" target=ory/lumen#f60f9ecee41723b42f3758e9a9409141881ac7d5 ref=err_f0304532 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=154 role=server

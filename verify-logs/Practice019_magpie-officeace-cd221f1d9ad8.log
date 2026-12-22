@@ -1,0 +1,25 @@
+spec: Practice019/magpie-officeace#cd221f1d9ad82cbd6dfca86eb6e38d263672b925
+apiNames: Practice019/magpie-officeace, magpie-officeace, practice019/magpie-officeace
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-OklRRy/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40313
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:51:59.756Z level=INFO run=07d28bad message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Practice019/magpie-officeace#cd221f1d9ad82cbd6dfca86eb6e38d263672b925\"]" role=cli
+timestamp=2026-12-22T03:52:01.678Z level=INFO run=4c4c293d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40313\"]" role=cli
+timestamp=2026-12-22T03:52:02.109Z level=INFO run=4c4c293d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:02.198Z level=INFO run=4c4c293d message="database schema bootstrap completed" migrations=79 durationMs=89 role=server
+timestamp=2026-12-22T03:52:02.345Z level=INFO run=4c4c293d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T03:52:02.346Z level=INFO run=4c4c293d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T03:52:02.346Z level=INFO run=4c4c293d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T03:52:02.346Z level=INFO run=4c4c293d message="watcher started" path=/tmp/verify-OklRRy type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T03:52:02.347Z level=INFO run=4c4c293d message="watcher started" path=/tmp/verify-OklRRy/u type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T03:52:02.368Z level=INFO run=4c4c293d message="watcher started" path=/tmp/verify-OklRRy/u/.config/opencode type=directory backend=inotify ignores=6 http.span=99 role=server
+timestamp=2026-12-22T03:52:02.376Z level=INFO run=4c4c293d message="location services booted" directory=/tmp/verify-OklRRy/u workspaceID=undefined durationMs=59 http.span=107 role=server
+timestamp=2026-12-22T03:52:02.391Z level=INFO run=4c4c293d msg="loading plugin" id=Practice019/magpie-officeace#cd221f1d9ad82cbd6dfca86eb6e38d263672b925 entrypoint=file:///tmp/verify-OklRRy/u/cache/opencode/npm/git-magpie-officeace-3b07eeb45efd/1797911521257/node_modules/magpie-officeace/index.mjs http.span=122 role=server
+timestamp=2026-12-22T03:52:02.425Z level=WARN run=4c4c293d message="failed to load plugin" target=Practice019/magpie-officeace#cd221f1d9ad82cbd6dfca86eb6e38d263672b925 ref=err_26280a35 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=156 role=server

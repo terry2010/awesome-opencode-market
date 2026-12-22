@@ -1,0 +1,15 @@
+spec: exdrama23/aiox-universal#ec8ef9ea0c7c8bbd7a1556784a5504566b7e0c24
+apiNames: exdrama23/aiox-universal, aiox-universal
+verdict: plugin load terminates the opencode host process (exit code 1) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33395
+Unknown command: serve. Run "aiox-global help" for usage.
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:51:39.930Z level=INFO run=073591b3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"exdrama23/aiox-universal#ec8ef9ea0c7c8bbd7a1556784a5504566b7e0c24\"]" role=cli
+timestamp=2026-12-22T03:51:41.311Z level=INFO run=0f61c5a3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33395\"]" role=cli
+timestamp=2026-12-22T03:51:41.902Z level=INFO run=0f61c5a3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:51:42.124Z level=INFO run=0f61c5a3 message="database schema bootstrap completed" migrations=79 durationMs=222 role=server
+timestamp=2026-12-22T03:51:42.133Z level=INFO run=0f61c5a3 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503

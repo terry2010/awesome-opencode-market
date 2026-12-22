@@ -1,0 +1,22 @@
+spec: yilmazhalilibr/ChatToFree#c5fe77d78485fd6d68949b3cbeb68fd00a9e0ae5
+apiNames: yilmazhalilibr/ChatToFree, ChatToFree, yilmazhalilibr/chattofree, chattofree
+verdict: plugin load terminates the opencode host process (exit code 1) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38521
+[31mFailed to start server. Is port 38521 in use?[0m
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:51:58.664Z level=INFO run=f200f496 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"yilmazhalilibr/ChatToFree#c5fe77d78485fd6d68949b3cbeb68fd00a9e0ae5\"]" role=cli
+timestamp=2026-12-22T03:52:00.698Z level=INFO run=f3cb99ef message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38521\"]" role=cli
+timestamp=2026-12-22T03:52:00.990Z level=INFO run=f3cb99ef message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:01.080Z level=INFO run=f3cb99ef message="database schema bootstrap completed" migrations=79 durationMs=90 role=server
+timestamp=2026-12-22T03:52:01.117Z level=INFO run=f3cb99ef message="Sent HTTP response" http.span=14 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:52:01.528Z level=INFO run=f3cb99ef message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=142 role=server
+timestamp=2026-12-22T03:52:01.528Z level=INFO run=f3cb99ef message="watcher started" path=/ type=entries backend=node ignores=0 http.span=142 role=server
+timestamp=2026-12-22T03:52:01.529Z level=INFO run=f3cb99ef message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T03:52:01.530Z level=INFO run=f3cb99ef message="watcher started" path=/tmp/verify-JLiMly type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T03:52:01.530Z level=INFO run=f3cb99ef message="watcher started" path=/tmp/verify-JLiMly/u type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T03:52:01.579Z level=INFO run=f3cb99ef message="watcher started" path=/tmp/verify-JLiMly/u/.config/opencode type=directory backend=inotify ignores=6 http.span=193 role=server
+timestamp=2026-12-22T03:52:01.691Z level=INFO run=f3cb99ef message="location services booted" directory=/tmp/verify-JLiMly/u workspaceID=undefined durationMs=245 http.span=305 role=server

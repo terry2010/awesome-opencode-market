@@ -3,41 +3,63 @@ apiNames: avaritiachaos/qoder-proxy, qoder-proxy
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-WI4PIX/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-1P1cSK/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:34955
-[2026-12-22T03:48:15.953Z] Qoder Proxy listening on http://127.0.0.1:3000
-[2026-12-22T03:48:15.953Z] CLI backend {
+server listening on http://127.0.0.1:46109
+[2026-12-22T03:51:48.462Z] Qoder Proxy listening on http://127.0.0.1:3000
+[2026-12-22T03:51:48.462Z] CLI backend {
   name: "cn",
   command: "qoderclicn",
-  home: "/tmp/verify-WI4PIX/u/.qoderworkcn",
+  home: "/tmp/verify-1P1cSK/u/.qoderworkcn",
   token_configured: "[REDACTED]",
   dynamic_models: "enabled",
 }
-[2026-12-22T03:48:15.954Z] security {
+[2026-12-22T03:51:48.462Z] security {
   proxy_api_key: "not set",
   cross_origin: "loopback origins only",
   server_tool_execution: "off",
 }
-[2026-12-22T03:48:15.954Z] note: PROXY_API_KEY is not set, so any process on this machine can use the proxy. Set it in .env to require a key.
-[2026-12-22T03:48:15.956Z] warning: dynamic model discovery failed; using fallback list {
+[2026-12-22T03:51:48.462Z] note: PROXY_API_KEY is not set, so any process on this machine can use the proxy. Set it in .env to require a key.
+[2026-12-22T03:51:48.464Z] warning: dynamic model discovery failed; using fallback list {
   message: "Failed to start qoderclicn --list-models: Executable not found in $PATH: \"qoderclicn\"",
 }
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T03:48:12.406Z level=INFO run=e4a2db11 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4\"]" role=cli
-timestamp=2026-12-22T03:48:15.197Z level=INFO run=8be0be10 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34955\"]" role=cli
-timestamp=2026-12-22T03:48:15.381Z level=INFO run=8be0be10 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T03:48:15.399Z level=INFO run=8be0be10 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-22T03:48:15.405Z level=INFO run=8be0be10 message="database schema bootstrap completed" migrations=79 durationMs=24 role=server
-timestamp=2026-12-22T03:48:15.757Z level=INFO run=8be0be10 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=93 role=server
-timestamp=2026-12-22T03:48:15.757Z level=INFO run=8be0be10 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=93 role=server
-timestamp=2026-12-22T03:48:15.758Z level=INFO run=8be0be10 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=94 role=server
-timestamp=2026-12-22T03:48:15.758Z level=INFO run=8be0be10 message="watcher started" path=/tmp/verify-WI4PIX type=entries backend=node ignores=0 http.span=94 role=server
-timestamp=2026-12-22T03:48:15.759Z level=INFO run=8be0be10 message="watcher started" path=/tmp/verify-WI4PIX/u type=entries backend=node ignores=0 http.span=95 role=server
-timestamp=2026-12-22T03:48:15.792Z level=INFO run=8be0be10 message="watcher started" path=/tmp/verify-WI4PIX/u/.config/opencode type=directory backend=inotify ignores=6 http.span=128 role=server
-timestamp=2026-12-22T03:48:15.800Z level=INFO run=8be0be10 message="location services booted" directory=/tmp/verify-WI4PIX/u workspaceID=undefined durationMs=78 http.span=136 role=server
-timestamp=2026-12-22T03:48:15.817Z level=INFO run=8be0be10 msg="loading plugin" id=avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4 entrypoint=file:///tmp/verify-WI4PIX/u/cache/opencode/npm/git-qoder-proxy-a6d1123e0ac9/1797911295018/node_modules/qoder-proxy/clean/server.js http.span=153 role=server
-timestamp=2026-12-22T03:48:15.908Z level=WARN run=8be0be10 message="failed to load plugin" target=avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4 ref=err_3d9fd2f5 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=244 role=server
+timestamp=2026-12-22T03:51:44.896Z level=INFO run=c9f00d3f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4\"]" role=cli
+timestamp=2026-12-22T03:51:47.737Z level=INFO run=19fbeb80 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46109\"]" role=cli
+timestamp=2026-12-22T03:51:47.908Z level=INFO run=19fbeb80 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:51:47.927Z level=INFO run=19fbeb80 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:51:47.939Z level=INFO run=19fbeb80 message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
+timestamp=2026-12-22T03:51:48.297Z level=INFO run=19fbeb80 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-22T03:51:48.298Z level=INFO run=19fbeb80 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:51:48.298Z level=INFO run=19fbeb80 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:51:48.299Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T03:51:48.299Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T03:51:48.327Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/.config/opencode type=directory backend=inotify ignores=6 http.span=123 role=server
+timestamp=2026-12-22T03:51:48.335Z level=INFO run=19fbeb80 message="location services booted" directory=/tmp/verify-1P1cSK/u workspaceID=undefined durationMs=78 http.span=131 role=server
+timestamp=2026-12-22T03:51:48.348Z level=INFO run=19fbeb80 msg="loading plugin" id=avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4 entrypoint=file:///tmp/verify-1P1cSK/u/cache/opencode/npm/git-qoder-proxy-a6d1123e0ac9/1797911507538/node_modules/qoder-proxy/clean/server.js http.span=144 role=server
+timestamp=2026-12-22T03:51:48.449Z level=WARN run=19fbeb80 message="failed to load plugin" target=avaritiachaos/qoder-proxy#93954d6ce22f340f307f13cf2e17fdc7199d28b4 ref=err_2e6c682a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=245 role=server
+timestamp=2026-12-22T03:51:48.978Z level=ERROR run=19fbeb80 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=774 role=server
+timestamp=2026-12-22T03:51:49.418Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:49.421Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:49.422Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:49.471Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:49.472Z level=INFO run=19fbeb80 message="watcher started" path=/tmp/verify-1P1cSK/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:51:49.505Z level=INFO run=19fbeb80 message=event event.id=evt_29be07a01001z1Ur7JoEx3NXN1 event.created=1797911509505 event.type=provider.updated event.location.directory=/tmp/verify-1P1cSK/u event.location.workspaceID=undefined event.data={} http.span=1301 role=server
+timestamp=2026-12-22T03:51:49.537Z level=INFO run=19fbeb80 message=event event.id=evt_29be07a21001oMlgoW6XTfkImB event.created=1797911509537 event.type=model.updated event.location.directory=/tmp/verify-1P1cSK/u event.location.workspaceID=undefined event.data={} http.span=1333 role=server
+timestamp=2026-12-22T03:51:49.552Z level=INFO run=19fbeb80 message=event event.id=evt_29be07a2f001vkgf6fpJA7xtj1 event.created=1797911509552 event.type=agent.updated event.location.directory=/tmp/verify-1P1cSK/u event.location.workspaceID=undefined event.data={} http.span=1348 role=server
+timestamp=2026-12-22T03:51:49.552Z level=INFO run=19fbeb80 message=event event.id=evt_29be07a300019kybaz8uVSbUa3 event.created=1797911509552 event.type=command.updated event.location.directory=/tmp/verify-1P1cSK/u event.location.workspaceID=undefined event.data={} http.span=1348 role=server
+timestamp=2026-12-22T03:51:49.897Z level=INFO run=19fbeb80 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:51:49.897Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:51:49.898Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:51:49.903Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:51:49.903Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:51:49.903Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:51:49.933Z level=INFO run=19fbeb80 message="watcher stopped" path=/etc type=entries http.span=1729 role=server
+timestamp=2026-12-22T03:51:49.933Z level=INFO run=19fbeb80 message="watcher stopped" path=/ type=entries http.span=1729 role=server
+timestamp=2026-12-22T03:51:49.933Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp type=entries http.span=1729 role=server
+timestamp=2026-12-22T03:51:49.934Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK type=entries http.span=1730 role=server
+timestamp=2026-12-22T03:51:49.934Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u type=entries http.span=1730 role=server
+timestamp=2026-12-22T03:51:49.936Z level=INFO run=19fbeb80 message="watcher stopped" path=/tmp/verify-1P1cSK/u/.config/opencode type=directory http.span=1732 role=server

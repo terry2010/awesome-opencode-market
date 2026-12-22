@@ -1,0 +1,26 @@
+spec: szaffarano/org-mcp-server#0969f23751e9f567a80293004b6df7fd8481d284
+apiNames: szaffarano/org-mcp-server, org-mcp-server
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-JvFmfP/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39585
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:52:01.897Z level=INFO run=7b65b7b0 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"szaffarano/org-mcp-server#0969f23751e9f567a80293004b6df7fd8481d284\"]" role=cli
+timestamp=2026-12-22T03:52:03.491Z level=INFO run=2e34ec5e message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39585\"]" role=cli
+timestamp=2026-12-22T03:52:03.944Z level=INFO run=2e34ec5e message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:03.995Z level=INFO run=2e34ec5e message="database schema bootstrap completed" migrations=79 durationMs=51 role=server
+timestamp=2026-12-22T03:52:04.008Z level=INFO run=2e34ec5e message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:52:04.346Z level=INFO run=2e34ec5e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2026-12-22T03:52:04.347Z level=INFO run=2e34ec5e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2026-12-22T03:52:04.347Z level=INFO run=2e34ec5e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2026-12-22T03:52:04.348Z level=INFO run=2e34ec5e message="watcher started" path=/tmp/verify-JvFmfP type=entries backend=node ignores=0 http.span=63 role=server
+timestamp=2026-12-22T03:52:04.348Z level=INFO run=2e34ec5e message="watcher started" path=/tmp/verify-JvFmfP/u type=entries backend=node ignores=0 http.span=63 role=server
+timestamp=2026-12-22T03:52:04.367Z level=INFO run=2e34ec5e message="watcher started" path=/tmp/verify-JvFmfP/u/.config/opencode type=directory backend=inotify ignores=6 http.span=82 role=server
+timestamp=2026-12-22T03:52:04.379Z level=INFO run=2e34ec5e message="location services booted" directory=/tmp/verify-JvFmfP/u workspaceID=undefined durationMs=63 http.span=94 role=server
+timestamp=2026-12-22T03:52:04.392Z level=INFO run=2e34ec5e msg="loading plugin" id=szaffarano/org-mcp-server#0969f23751e9f567a80293004b6df7fd8481d284 entrypoint=file:///tmp/verify-JvFmfP/u/cache/opencode/npm/git-org-mcp-server-c4bc17a5ab88/1797911523202/node_modules/org-mcp-server/.opencode/plugins/org-mcp-server.js http.span=107 role=server
+timestamp=2026-12-22T03:52:04.397Z level=WARN run=2e34ec5e message="failed to load plugin" target=szaffarano/org-mcp-server#0969f23751e9f567a80293004b6df7fd8481d284 ref=err_275bb8c7 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=112 role=server

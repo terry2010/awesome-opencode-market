@@ -1,0 +1,47 @@
+spec: rotteng749-lgtm/gura-skill#bf32f96ee0fd64ed97efd431887df877a31da610
+apiNames: rotteng749-lgtm/gura-skill, gura-skill
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-3tqp5B/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37933
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:52:01.438Z level=INFO run=28f13a39 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"rotteng749-lgtm/gura-skill#bf32f96ee0fd64ed97efd431887df877a31da610\"]" role=cli
+timestamp=2026-12-22T03:52:02.506Z level=INFO run=8bc88b20 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37933\"]" role=cli
+timestamp=2026-12-22T03:52:02.629Z level=INFO run=8bc88b20 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:02.661Z level=INFO run=8bc88b20 message="database schema bootstrap completed" migrations=79 durationMs=32 role=server
+timestamp=2026-12-22T03:52:02.877Z level=INFO run=8bc88b20 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-22T03:52:02.878Z level=INFO run=8bc88b20 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T03:52:02.878Z level=INFO run=8bc88b20 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T03:52:02.878Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T03:52:02.879Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T03:52:02.894Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/.config/opencode type=directory backend=inotify ignores=6 http.span=83 role=server
+timestamp=2026-12-22T03:52:02.901Z level=INFO run=8bc88b20 message="location services booted" directory=/tmp/verify-3tqp5B/u workspaceID=undefined durationMs=50 http.span=90 role=server
+timestamp=2026-12-22T03:52:02.912Z level=INFO run=8bc88b20 msg="loading plugin" id=rotteng749-lgtm/gura-skill#bf32f96ee0fd64ed97efd431887df877a31da610 entrypoint=file:///tmp/verify-3tqp5B/u/cache/opencode/npm/git-gura-skill-41ab9cd01493/1797911522115/node_modules/gura-skill/SKILL.md http.span=101 role=server
+timestamp=2026-12-22T03:52:02.914Z level=WARN run=8bc88b20 message="failed to load plugin" target=rotteng749-lgtm/gura-skill#bf32f96ee0fd64ed97efd431887df877a31da610 ref=err_4ba7b06a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=103 role=server
+timestamp=2026-12-22T03:52:03.376Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:03.377Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:03.378Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:03.393Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:03.394Z level=INFO run=8bc88b20 message="watcher started" path=/tmp/verify-3tqp5B/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:03.417Z level=INFO run=8bc88b20 message=event event.id=evt_29be0b0590013jR5gGsQSovY7f event.created=1797911523417 event.type=provider.updated event.location.directory=/tmp/verify-3tqp5B/u event.location.workspaceID=undefined event.data={} http.span=606 role=server
+timestamp=2026-12-22T03:52:03.445Z level=INFO run=8bc88b20 message=event event.id=evt_29be0b075001hqBui75kBmp8sV event.created=1797911523445 event.type=model.updated event.location.directory=/tmp/verify-3tqp5B/u event.location.workspaceID=undefined event.data={} http.span=634 role=server
+timestamp=2026-12-22T03:52:03.454Z level=INFO run=8bc88b20 message=event event.id=evt_29be0b07e001440Km0ephqOW6b event.created=1797911523454 event.type=agent.updated event.location.directory=/tmp/verify-3tqp5B/u event.location.workspaceID=undefined event.data={} http.span=643 role=server
+timestamp=2026-12-22T03:52:03.455Z level=INFO run=8bc88b20 message=event event.id=evt_29be0b07f0019O5ZENUCMXTd5J event.created=1797911523455 event.type=command.updated event.location.directory=/tmp/verify-3tqp5B/u event.location.workspaceID=undefined event.data={} http.span=644 role=server
+timestamp=2026-12-22T03:52:03.593Z level=ERROR run=8bc88b20 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=782 role=server
+timestamp=2026-12-22T03:52:03.708Z level=INFO run=8bc88b20 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:52:03.708Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:52:03.709Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:52:03.712Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:52:03.713Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:52:03.713Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:52:03.730Z level=INFO run=8bc88b20 message="watcher stopped" path=/etc type=entries http.span=919 role=server
+timestamp=2026-12-22T03:52:03.730Z level=INFO run=8bc88b20 message="watcher stopped" path=/ type=entries http.span=919 role=server
+timestamp=2026-12-22T03:52:03.730Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp type=entries http.span=919 role=server
+timestamp=2026-12-22T03:52:03.730Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B type=entries http.span=919 role=server
+timestamp=2026-12-22T03:52:03.730Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u type=entries http.span=919 role=server
+timestamp=2026-12-22T03:52:03.732Z level=INFO run=8bc88b20 message="watcher stopped" path=/tmp/verify-3tqp5B/u/.config/opencode type=directory http.span=921 role=server

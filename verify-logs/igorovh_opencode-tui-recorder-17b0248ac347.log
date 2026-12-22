@@ -1,0 +1,47 @@
+spec: igorovh/opencode-tui-recorder#17b0248ac347887015559484ead12eac8131b552
+apiNames: igorovh/opencode-tui-recorder, opencode-tui-recorder
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-eOrOM6/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45257
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:52:03.830Z level=INFO run=66a113d4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"igorovh/opencode-tui-recorder#17b0248ac347887015559484ead12eac8131b552\"]" role=cli
+timestamp=2026-12-22T03:52:06.026Z level=INFO run=06446286 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45257\"]" role=cli
+timestamp=2026-12-22T03:52:06.318Z level=INFO run=06446286 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:52:06.373Z level=INFO run=06446286 message="database schema bootstrap completed" migrations=79 durationMs=54 role=server
+timestamp=2026-12-22T03:52:06.533Z level=INFO run=06446286 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=96 role=server
+timestamp=2026-12-22T03:52:06.533Z level=INFO run=06446286 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=96 role=server
+timestamp=2026-12-22T03:52:06.534Z level=INFO run=06446286 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2026-12-22T03:52:06.534Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6 type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2026-12-22T03:52:06.535Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2026-12-22T03:52:06.563Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/.config/opencode type=directory backend=inotify ignores=6 http.span=126 role=server
+timestamp=2026-12-22T03:52:06.569Z level=INFO run=06446286 message="location services booted" directory=/tmp/verify-eOrOM6/u workspaceID=undefined durationMs=87 http.span=132 role=server
+timestamp=2026-12-22T03:52:06.580Z level=INFO run=06446286 msg="loading plugin" id=igorovh/opencode-tui-recorder#17b0248ac347887015559484ead12eac8131b552 entrypoint=file:///tmp/verify-eOrOM6/u/cache/opencode/npm/git-opencode-tui-recorder-dc9c16506e05/1797911525691/node_modules/opencode-tui-recorder/src/index.ts http.span=143 role=server
+timestamp=2026-12-22T03:52:06.582Z level=WARN run=06446286 message="failed to load plugin" target=igorovh/opencode-tui-recorder#17b0248ac347887015559484ead12eac8131b552 ref=err_d10d98a9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=145 role=server
+timestamp=2026-12-22T03:52:07.280Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:07.281Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:07.282Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:07.322Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:07.324Z level=INFO run=06446286 message="watcher started" path=/tmp/verify-eOrOM6/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:52:07.351Z level=INFO run=06446286 message=event event.id=evt_29be0bfb7001NCGiFbb30iNscE event.created=1797911527351 event.type=provider.updated event.location.directory=/tmp/verify-eOrOM6/u event.location.workspaceID=undefined event.data={} http.span=914 role=server
+timestamp=2026-12-22T03:52:07.378Z level=INFO run=06446286 message=event event.id=evt_29be0bfd2001VQ9Sxth4t4qT63 event.created=1797911527378 event.type=model.updated event.location.directory=/tmp/verify-eOrOM6/u event.location.workspaceID=undefined event.data={} http.span=941 role=server
+timestamp=2026-12-22T03:52:07.391Z level=INFO run=06446286 message=event event.id=evt_29be0bfdf001IWYIvg88fgffrv event.created=1797911527391 event.type=agent.updated event.location.directory=/tmp/verify-eOrOM6/u event.location.workspaceID=undefined event.data={} http.span=954 role=server
+timestamp=2026-12-22T03:52:07.393Z level=INFO run=06446286 message=event event.id=evt_29be0bfe0001PwwgcdKvJwdrdE event.created=1797911527392 event.type=command.updated event.location.directory=/tmp/verify-eOrOM6/u event.location.workspaceID=undefined event.data={} http.span=956 role=server
+timestamp=2026-12-22T03:52:07.510Z level=ERROR run=06446286 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1073 role=server
+timestamp=2026-12-22T03:52:08.029Z level=INFO run=06446286 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:52:08.029Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:52:08.030Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:52:08.033Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:52:08.034Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:52:08.034Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:52:08.056Z level=INFO run=06446286 message="watcher stopped" path=/etc type=entries http.span=1619 role=server
+timestamp=2026-12-22T03:52:08.056Z level=INFO run=06446286 message="watcher stopped" path=/ type=entries http.span=1619 role=server
+timestamp=2026-12-22T03:52:08.056Z level=INFO run=06446286 message="watcher stopped" path=/tmp type=entries http.span=1619 role=server
+timestamp=2026-12-22T03:52:08.056Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6 type=entries http.span=1619 role=server
+timestamp=2026-12-22T03:52:08.056Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u type=entries http.span=1619 role=server
+timestamp=2026-12-22T03:52:08.063Z level=INFO run=06446286 message="watcher stopped" path=/tmp/verify-eOrOM6/u/.config/opencode type=directory http.span=1626 role=server
