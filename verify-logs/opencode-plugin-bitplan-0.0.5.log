@@ -1,0 +1,48 @@
+spec: opencode-plugin-bitplan@0.0.5
+apiNames: opencode-plugin-bitplan
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ujSvih/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38781
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:48.832Z level=INFO run=ba00666d message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-plugin-bitplan@0.0.5\"]" role=cli
+timestamp=2026-12-22T11:15:51.309Z level=INFO run=d3dd7050 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38781\"]" role=cli
+timestamp=2026-12-22T11:15:51.647Z level=INFO run=d3dd7050 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:51.693Z level=INFO run=d3dd7050 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-22T11:15:51.717Z level=INFO run=d3dd7050 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:15:52.280Z level=INFO run=d3dd7050 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=233 role=server
+timestamp=2026-12-22T11:15:52.336Z level=INFO run=d3dd7050 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=289 role=server
+timestamp=2026-12-22T11:15:52.336Z level=INFO run=d3dd7050 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=289 role=server
+timestamp=2026-12-22T11:15:52.337Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih type=entries backend=node ignores=0 http.span=290 role=server
+timestamp=2026-12-22T11:15:52.337Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u type=entries backend=node ignores=0 http.span=290 role=server
+timestamp=2026-12-22T11:15:52.409Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/.config/opencode type=directory backend=inotify ignores=6 http.span=362 role=server
+timestamp=2026-12-22T11:15:52.465Z level=INFO run=d3dd7050 message="location services booted" directory=/tmp/verify-ujSvih/u workspaceID=undefined durationMs=325 http.span=418 role=server
+timestamp=2026-12-22T11:15:52.605Z level=INFO run=d3dd7050 msg="loading plugin" id=opencode-plugin-bitplan@0.0.5 entrypoint=file:///tmp/verify-ujSvih/u/cache/opencode/npm/opencode-plugin-bitplan@0.0.5/1797938151013/node_modules/opencode-plugin-bitplan/dist/index.js http.span=558 role=server
+timestamp=2026-12-22T11:15:52.822Z level=WARN run=d3dd7050 message="failed to load plugin" target=opencode-plugin-bitplan@0.0.5 ref=err_482ea313 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=775 role=server
+timestamp=2026-12-22T11:15:53.374Z level=ERROR run=d3dd7050 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1327 role=server
+timestamp=2026-12-22T11:15:53.709Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:53.710Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:53.710Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:53.727Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:53.728Z level=INFO run=d3dd7050 message="watcher started" path=/tmp/verify-ujSvih/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:53.752Z level=INFO run=d3dd7050 message=event event.id=evt_29d770918001YLO6VCGQ3YkZwW event.created=1797938153752 event.type=provider.updated event.location.directory=/tmp/verify-ujSvih/u event.location.workspaceID=undefined event.data={} http.span=1705 role=server
+timestamp=2026-12-22T11:15:53.767Z level=INFO run=d3dd7050 message=event event.id=evt_29d770927001NP4iw4WqNvuXqf event.created=1797938153767 event.type=model.updated event.location.directory=/tmp/verify-ujSvih/u event.location.workspaceID=undefined event.data={} http.span=1720 role=server
+timestamp=2026-12-22T11:15:53.773Z level=INFO run=d3dd7050 message=event event.id=evt_29d77092d001WaBom0GxErsjiV event.created=1797938153773 event.type=agent.updated event.location.directory=/tmp/verify-ujSvih/u event.location.workspaceID=undefined event.data={} http.span=1726 role=server
+timestamp=2026-12-22T11:15:53.774Z level=INFO run=d3dd7050 message=event event.id=evt_29d77092e0014RwNVeZvlP15ia event.created=1797938153774 event.type=command.updated event.location.directory=/tmp/verify-ujSvih/u event.location.workspaceID=undefined event.data={} http.span=1727 role=server
+timestamp=2026-12-22T11:15:54.327Z level=INFO run=d3dd7050 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:15:54.328Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:15:54.328Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:15:54.333Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:15:54.333Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:54.333Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:54.355Z level=INFO run=d3dd7050 message="watcher stopped" path=/etc type=entries http.span=2308 role=server
+timestamp=2026-12-22T11:15:54.356Z level=INFO run=d3dd7050 message="watcher stopped" path=/ type=entries http.span=2309 role=server
+timestamp=2026-12-22T11:15:54.356Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp type=entries http.span=2309 role=server
+timestamp=2026-12-22T11:15:54.356Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih type=entries http.span=2309 role=server
+timestamp=2026-12-22T11:15:54.356Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u type=entries http.span=2309 role=server
+timestamp=2026-12-22T11:15:54.358Z level=INFO run=d3dd7050 message="watcher stopped" path=/tmp/verify-ujSvih/u/.config/opencode type=directory http.span=2311 role=server

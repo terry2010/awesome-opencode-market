@@ -1,0 +1,48 @@
+spec: opencode-op-loading@0.2.0
+apiNames: opencode-op-loading
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-pvpmDF/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33981
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:11.338Z level=INFO run=fbe84ebb message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-op-loading@0.2.0\"]" role=cli
+timestamp=2026-12-22T11:15:12.024Z level=INFO run=a81c6e2f message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33981\"]" role=cli
+timestamp=2026-12-22T11:15:12.343Z level=INFO run=a81c6e2f message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:12.430Z level=INFO run=a81c6e2f message="database schema bootstrap completed" migrations=79 durationMs=87 role=server
+timestamp=2026-12-22T11:15:12.461Z level=INFO run=a81c6e2f message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:15:13.001Z level=INFO run=a81c6e2f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=242 role=server
+timestamp=2026-12-22T11:15:13.002Z level=INFO run=a81c6e2f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=243 role=server
+timestamp=2026-12-22T11:15:13.003Z level=INFO run=a81c6e2f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=244 role=server
+timestamp=2026-12-22T11:15:13.003Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF type=entries backend=node ignores=0 http.span=244 role=server
+timestamp=2026-12-22T11:15:13.004Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u type=entries backend=node ignores=0 http.span=245 role=server
+timestamp=2026-12-22T11:15:13.028Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/.config/opencode type=directory backend=inotify ignores=6 http.span=269 role=server
+timestamp=2026-12-22T11:15:13.043Z level=INFO run=a81c6e2f msg="loading plugin" id=opencode-op-loading@0.2.0 entrypoint=file:///tmp/verify-pvpmDF/u/cache/opencode/npm/opencode-op-loading@0.2.0/1797938111569/node_modules/opencode-op-loading/src/index.ts http.span=284 role=server
+timestamp=2026-12-22T11:15:13.045Z level=WARN run=a81c6e2f message="failed to load plugin" target=opencode-op-loading@0.2.0 ref=err_6b1930f5 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=286 role=server
+timestamp=2026-12-22T11:15:13.066Z level=INFO run=a81c6e2f message="location services booted" directory=/tmp/verify-pvpmDF/u workspaceID=undefined durationMs=128 http.span=307 role=server
+timestamp=2026-12-22T11:15:14.239Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:14.240Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:14.240Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:14.267Z level=ERROR run=a81c6e2f message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1508 role=server
+timestamp=2026-12-22T11:15:14.296Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:14.300Z level=INFO run=a81c6e2f message="watcher started" path=/tmp/verify-pvpmDF/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:14.337Z level=INFO run=a81c6e2f message=event event.id=evt_29d766f200018GN9klaU5jMvVi event.created=1797938114337 event.type=provider.updated event.location.directory=/tmp/verify-pvpmDF/u event.location.workspaceID=undefined event.data={} http.span=1578 role=server
+timestamp=2026-12-22T11:15:14.390Z level=INFO run=a81c6e2f message=event event.id=evt_29d766f550017k732HxPGbAnUm event.created=1797938114389 event.type=model.updated event.location.directory=/tmp/verify-pvpmDF/u event.location.workspaceID=undefined event.data={} http.span=1631 role=server
+timestamp=2026-12-22T11:15:14.410Z level=INFO run=a81c6e2f message=event event.id=evt_29d766f6a001vqz4TOau83Vah3 event.created=1797938114410 event.type=agent.updated event.location.directory=/tmp/verify-pvpmDF/u event.location.workspaceID=undefined event.data={} http.span=1651 role=server
+timestamp=2026-12-22T11:15:14.411Z level=INFO run=a81c6e2f message=event event.id=evt_29d766f6b001J9haBlNSi348Fn event.created=1797938114411 event.type=command.updated event.location.directory=/tmp/verify-pvpmDF/u event.location.workspaceID=undefined event.data={} http.span=1652 role=server
+timestamp=2026-12-22T11:15:14.751Z level=INFO run=a81c6e2f message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:15:14.751Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:15:14.752Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:15:14.760Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:15:14.760Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:14.760Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:14.793Z level=INFO run=a81c6e2f message="watcher stopped" path=/etc type=entries http.span=2034 role=server
+timestamp=2026-12-22T11:15:14.793Z level=INFO run=a81c6e2f message="watcher stopped" path=/ type=entries http.span=2034 role=server
+timestamp=2026-12-22T11:15:14.793Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp type=entries http.span=2034 role=server
+timestamp=2026-12-22T11:15:14.794Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF type=entries http.span=2035 role=server
+timestamp=2026-12-22T11:15:14.794Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u type=entries http.span=2035 role=server
+timestamp=2026-12-22T11:15:14.795Z level=INFO run=a81c6e2f message="watcher stopped" path=/tmp/verify-pvpmDF/u/.config/opencode type=directory http.span=2036 role=server

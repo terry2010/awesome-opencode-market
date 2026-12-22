@@ -1,0 +1,47 @@
+spec: opencode-goal-lite@0.1.1
+apiNames: opencode-goal-lite
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-nioGB8/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41293
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:39.367Z level=INFO run=cf704ebd message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-goal-lite@0.1.1\"]" role=cli
+timestamp=2026-12-22T11:15:43.082Z level=INFO run=e024d51d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41293\"]" role=cli
+timestamp=2026-12-22T11:15:43.314Z level=INFO run=e024d51d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:43.328Z level=INFO run=e024d51d message="database schema bootstrap completed" migrations=79 durationMs=14 role=server
+timestamp=2026-12-22T11:15:43.568Z level=INFO run=e024d51d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-22T11:15:43.569Z level=INFO run=e024d51d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T11:15:43.570Z level=INFO run=e024d51d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T11:15:43.570Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8 type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T11:15:43.570Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T11:15:43.595Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/.config/opencode type=directory backend=inotify ignores=6 http.span=136 role=server
+timestamp=2026-12-22T11:15:43.600Z level=INFO run=e024d51d message="location services booted" directory=/tmp/verify-nioGB8/u workspaceID=undefined durationMs=92 http.span=141 role=server
+timestamp=2026-12-22T11:15:43.611Z level=INFO run=e024d51d msg="loading plugin" id=opencode-goal-lite@0.1.1 entrypoint=file:///tmp/verify-nioGB8/u/cache/opencode/npm/opencode-goal-lite@0.1.1/1797938142763/node_modules/opencode-goal-lite/src/server.js http.span=152 role=server
+timestamp=2026-12-22T11:15:43.619Z level=WARN run=e024d51d message="failed to load plugin" target=opencode-goal-lite@0.1.1 ref=err_c776aa71 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=160 role=server
+timestamp=2026-12-22T11:15:44.303Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:44.304Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:44.304Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:44.339Z level=ERROR run=e024d51d message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=880 role=server
+timestamp=2026-12-22T11:15:44.339Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:44.340Z level=INFO run=e024d51d message="watcher started" path=/tmp/verify-nioGB8/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:44.369Z level=INFO run=e024d51d message=event event.id=evt_29d76e4710015IGzvgeIn3Q1HJ event.created=1797938144369 event.type=provider.updated event.location.directory=/tmp/verify-nioGB8/u event.location.workspaceID=undefined event.data={} http.span=910 role=server
+timestamp=2026-12-22T11:15:44.388Z level=INFO run=e024d51d message=event event.id=evt_29d76e484001EURGW3QG0t7YER event.created=1797938144388 event.type=model.updated event.location.directory=/tmp/verify-nioGB8/u event.location.workspaceID=undefined event.data={} http.span=929 role=server
+timestamp=2026-12-22T11:15:44.408Z level=INFO run=e024d51d message=event event.id=evt_29d76e498001qPcBuAMBquHWVY event.created=1797938144408 event.type=agent.updated event.location.directory=/tmp/verify-nioGB8/u event.location.workspaceID=undefined event.data={} http.span=949 role=server
+timestamp=2026-12-22T11:15:44.409Z level=INFO run=e024d51d message=event event.id=evt_29d76e498002UnpG9ZiC2DPPHU event.created=1797938144409 event.type=command.updated event.location.directory=/tmp/verify-nioGB8/u event.location.workspaceID=undefined event.data={} http.span=950 role=server
+timestamp=2026-12-22T11:15:44.779Z level=INFO run=e024d51d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:15:44.779Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:15:44.779Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:15:44.787Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:15:44.788Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:44.789Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:44.805Z level=INFO run=e024d51d message="watcher stopped" path=/etc type=entries http.span=1346 role=server
+timestamp=2026-12-22T11:15:44.805Z level=INFO run=e024d51d message="watcher stopped" path=/ type=entries http.span=1346 role=server
+timestamp=2026-12-22T11:15:44.805Z level=INFO run=e024d51d message="watcher stopped" path=/tmp type=entries http.span=1346 role=server
+timestamp=2026-12-22T11:15:44.805Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8 type=entries http.span=1346 role=server
+timestamp=2026-12-22T11:15:44.805Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u type=entries http.span=1346 role=server
+timestamp=2026-12-22T11:15:44.808Z level=INFO run=e024d51d message="watcher stopped" path=/tmp/verify-nioGB8/u/.config/opencode type=directory http.span=1349 role=server

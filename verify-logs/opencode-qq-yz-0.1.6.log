@@ -1,0 +1,30 @@
+spec: opencode-qq-yz@0.1.6
+apiNames: opencode-qq-yz
+verdict: plugin absent from /api/plugin after the load window
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Vj2lTd/u"},"data":[]}
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39857
+[opencode-qq] INPUT_KEYS ["app","location","options","rpc","agent","aisdk","provider","model","command","credential","experimental","generate","integration","mcp","permission","plugin","reference","skill","shell","tool","vcs","websearch","worktree","session","event","storage"] client=false app=false
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.3s  layer @opencode/Worktree releasing
+  0.3s  layer @opencode/example/LocationServiceMap releasing
+  0.2s  layer plugin-supervisor releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:14:52.316Z level=INFO run=5a3b14d2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-qq-yz@0.1.6\"]" role=cli
+timestamp=2026-12-22T11:14:56.643Z level=INFO run=4169c8f7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39857\"]" role=cli
+timestamp=2026-12-22T11:14:57.002Z level=INFO run=4169c8f7 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:14:57.049Z level=INFO run=4169c8f7 message="database schema bootstrap completed" migrations=79 durationMs=47 role=server
+timestamp=2026-12-22T11:14:57.264Z level=INFO run=4169c8f7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T11:14:57.265Z level=INFO run=4169c8f7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T11:14:57.265Z level=INFO run=4169c8f7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T11:14:57.266Z level=INFO run=4169c8f7 message="watcher started" path=/tmp/verify-Vj2lTd type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T11:14:57.266Z level=INFO run=4169c8f7 message="watcher started" path=/tmp/verify-Vj2lTd/u type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T11:14:57.285Z level=INFO run=4169c8f7 message="watcher started" path=/tmp/verify-Vj2lTd/u/.config/opencode type=directory backend=inotify ignores=6 http.span=123 role=server
+timestamp=2026-12-22T11:14:57.293Z level=INFO run=4169c8f7 message="location services booted" directory=/tmp/verify-Vj2lTd/u workspaceID=undefined durationMs=67 http.span=131 role=server
+timestamp=2026-12-22T11:14:57.315Z level=INFO run=4169c8f7 msg="loading plugin" id=opencode-qq-yz@0.1.6 entrypoint=file:///tmp/verify-Vj2lTd/u/cache/opencode/npm/opencode-qq-yz@0.1.6/1797938096202/node_modules/opencode-qq-yz/dist/index.js http.span=153 role=server
+timestamp=2026-12-22T11:14:57.927Z level=ERROR run=4169c8f7 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=765 role=server

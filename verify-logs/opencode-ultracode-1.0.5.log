@@ -1,0 +1,19 @@
+spec: opencode-ultracode@1.0.5
+apiNames: opencode-ultracode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-lQ98yr/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45065
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.0s  layer @opencode/Worktree releasing
+  0.0s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer @opencode/LocationLifecycle releasing
+  0.0s  layer @opencode/Permission releasing
+  0.0s  layer @opencode/Config releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:51.171Z level=INFO run=c3b874fe message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-ultracode@1.0.5\"]" role=cli

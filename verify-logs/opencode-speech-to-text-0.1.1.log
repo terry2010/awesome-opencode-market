@@ -1,0 +1,47 @@
+spec: opencode-speech-to-text@0.1.1
+apiNames: opencode-speech-to-text
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LVdSFY/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36769
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:49.389Z level=INFO run=4c904892 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-speech-to-text@0.1.1\"]" role=cli
+timestamp=2026-12-22T11:15:54.376Z level=INFO run=70b59b09 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36769\"]" role=cli
+timestamp=2026-12-22T11:15:54.566Z level=INFO run=70b59b09 message="Sent HTTP response" http.span=7 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:15:54.586Z level=INFO run=70b59b09 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:54.605Z level=INFO run=70b59b09 message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-22T11:15:54.918Z level=INFO run=70b59b09 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T11:15:54.919Z level=INFO run=70b59b09 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T11:15:54.920Z level=INFO run=70b59b09 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T11:15:54.923Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2026-12-22T11:15:54.923Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2026-12-22T11:15:54.942Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/.config/opencode type=directory backend=inotify ignores=6 http.span=105 role=server
+timestamp=2026-12-22T11:15:54.950Z level=INFO run=70b59b09 message="location services booted" directory=/tmp/verify-LVdSFY/u workspaceID=undefined durationMs=68 http.span=113 role=server
+timestamp=2026-12-22T11:15:54.955Z level=INFO run=70b59b09 msg="loading plugin" id=opencode-speech-to-text@0.1.1 entrypoint=file:///tmp/verify-LVdSFY/u/cache/opencode/npm/opencode-speech-to-text@0.1.1/1797938154121/node_modules/opencode-speech-to-text/dist/index.js http.span=118 role=server
+timestamp=2026-12-22T11:15:54.956Z level=WARN run=70b59b09 message="failed to load plugin" target=opencode-speech-to-text@0.1.1 ref=err_820d2ea1 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=119 role=server
+timestamp=2026-12-22T11:15:55.402Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:55.403Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:55.403Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:55.419Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:55.420Z level=INFO run=70b59b09 message="watcher started" path=/tmp/verify-LVdSFY/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:55.437Z level=INFO run=70b59b09 message=event event.id=evt_29d770fad001U5bUShHxS9gRJS event.created=1797938155437 event.type=provider.updated event.location.directory=/tmp/verify-LVdSFY/u event.location.workspaceID=undefined event.data={} http.span=600 role=server
+timestamp=2026-12-22T11:15:55.452Z level=INFO run=70b59b09 message=event event.id=evt_29d770fbc001xTjsXrbN86rNNS event.created=1797938155452 event.type=model.updated event.location.directory=/tmp/verify-LVdSFY/u event.location.workspaceID=undefined event.data={} http.span=615 role=server
+timestamp=2026-12-22T11:15:55.459Z level=INFO run=70b59b09 message=event event.id=evt_29d770fc3001Xq4KdJlgSjCo4i event.created=1797938155459 event.type=agent.updated event.location.directory=/tmp/verify-LVdSFY/u event.location.workspaceID=undefined event.data={} http.span=622 role=server
+timestamp=2026-12-22T11:15:55.459Z level=INFO run=70b59b09 message=event event.id=evt_29d770fc3002S369Ho2SAGcsrM event.created=1797938155459 event.type=command.updated event.location.directory=/tmp/verify-LVdSFY/u event.location.workspaceID=undefined event.data={} http.span=622 role=server
+timestamp=2026-12-22T11:15:55.632Z level=INFO run=70b59b09 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:15:55.632Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:15:55.632Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:15:55.637Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:15:55.637Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:55.637Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:55.663Z level=INFO run=70b59b09 message="watcher stopped" path=/etc type=entries http.span=826 role=server
+timestamp=2026-12-22T11:15:55.663Z level=INFO run=70b59b09 message="watcher stopped" path=/ type=entries http.span=826 role=server
+timestamp=2026-12-22T11:15:55.663Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp type=entries http.span=826 role=server
+timestamp=2026-12-22T11:15:55.664Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY type=entries http.span=827 role=server
+timestamp=2026-12-22T11:15:55.664Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u type=entries http.span=827 role=server
+timestamp=2026-12-22T11:15:55.664Z level=INFO run=70b59b09 message="watcher stopped" path=/tmp/verify-LVdSFY/u/.config/opencode type=directory http.span=827 role=server

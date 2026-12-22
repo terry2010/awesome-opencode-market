@@ -1,0 +1,47 @@
+spec: opencode-skills-doctor@0.9.7
+apiNames: opencode-skills-doctor
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-qngILL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43205
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:21.992Z level=INFO run=3e326c33 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-skills-doctor@0.9.7\"]" role=cli
+timestamp=2026-12-22T11:15:24.291Z level=INFO run=2ec6e94d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43205\"]" role=cli
+timestamp=2026-12-22T11:15:24.442Z level=INFO run=2ec6e94d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:24.453Z level=INFO run=2ec6e94d message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:15:24.459Z level=INFO run=2ec6e94d message="database schema bootstrap completed" migrations=79 durationMs=17 role=server
+timestamp=2026-12-22T11:15:24.780Z level=INFO run=2ec6e94d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-22T11:15:24.780Z level=INFO run=2ec6e94d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-22T11:15:24.781Z level=INFO run=2ec6e94d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T11:15:24.781Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T11:15:24.782Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T11:15:24.804Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=90 role=server
+timestamp=2026-12-22T11:15:24.811Z level=INFO run=2ec6e94d message="location services booted" directory=/tmp/verify-qngILL/u workspaceID=undefined durationMs=62 http.span=97 role=server
+timestamp=2026-12-22T11:15:24.817Z level=INFO run=2ec6e94d msg="loading plugin" id=opencode-skills-doctor@0.9.7 entrypoint=file:///tmp/verify-qngILL/u/cache/opencode/npm/opencode-skills-doctor@0.9.7/1797938123298/node_modules/opencode-skills-doctor/src/plugin-v1.mjs http.span=103 role=server
+timestamp=2026-12-22T11:15:24.818Z level=WARN run=2ec6e94d message="failed to load plugin" target=opencode-skills-doctor@0.9.7 ref=err_e18baca8 cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-qngILL/u/cache/opencode/npm/opencode-skills-doctor@0.9.7/1797938123298/node_modules/opencode-skills-doctor/src/plugin-v1.mjs)])" http.span=104 role=server
+timestamp=2026-12-22T11:15:25.232Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:25.233Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:25.233Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:25.249Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:25.249Z level=INFO run=2ec6e94d message="watcher started" path=/tmp/verify-qngILL/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:15:25.266Z level=INFO run=2ec6e94d message=event event.id=evt_29d7699d2001rvPa1D7LAY4kCr event.created=1797938125266 event.type=provider.updated event.location.directory=/tmp/verify-qngILL/u event.location.workspaceID=undefined event.data={} http.span=552 role=server
+timestamp=2026-12-22T11:15:25.280Z level=INFO run=2ec6e94d message=event event.id=evt_29d7699e0001grL0btgW0az0zU event.created=1797938125280 event.type=model.updated event.location.directory=/tmp/verify-qngILL/u event.location.workspaceID=undefined event.data={} http.span=566 role=server
+timestamp=2026-12-22T11:15:25.287Z level=INFO run=2ec6e94d message=event event.id=evt_29d7699e7001SSDPjRDUsbRJhh event.created=1797938125287 event.type=agent.updated event.location.directory=/tmp/verify-qngILL/u event.location.workspaceID=undefined event.data={} http.span=573 role=server
+timestamp=2026-12-22T11:15:25.288Z level=INFO run=2ec6e94d message=event event.id=evt_29d7699e8001VCMEm6N9041mM2 event.created=1797938125288 event.type=command.updated event.location.directory=/tmp/verify-qngILL/u event.location.workspaceID=undefined event.data={} http.span=574 role=server
+timestamp=2026-12-22T11:15:25.441Z level=INFO run=2ec6e94d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:15:25.441Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:15:25.441Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:15:25.444Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:15:25.444Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:25.444Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:15:25.458Z level=INFO run=2ec6e94d message="watcher stopped" path=/etc type=entries http.span=744 role=server
+timestamp=2026-12-22T11:15:25.458Z level=INFO run=2ec6e94d message="watcher stopped" path=/ type=entries http.span=744 role=server
+timestamp=2026-12-22T11:15:25.458Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp type=entries http.span=744 role=server
+timestamp=2026-12-22T11:15:25.458Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL type=entries http.span=744 role=server
+timestamp=2026-12-22T11:15:25.459Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u type=entries http.span=745 role=server
+timestamp=2026-12-22T11:15:25.460Z level=INFO run=2ec6e94d message="watcher stopped" path=/tmp/verify-qngILL/u/.config/opencode type=directory http.span=746 role=server

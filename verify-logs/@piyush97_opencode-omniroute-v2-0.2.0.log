@@ -1,0 +1,29 @@
+spec: @piyush97/opencode-omniroute-v2@0.2.0
+apiNames: @piyush97/opencode-omniroute-v2, opencode-omniroute-v2
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LYTg3L/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44891
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.0s  layer @opencode/Worktree releasing
+  0.0s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer plugin-supervisor releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:15:46.015Z level=INFO run=535435ba message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@piyush97/opencode-omniroute-v2@0.2.0\"]" role=cli
+timestamp=2026-12-22T11:15:50.700Z level=INFO run=458fbdf4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44891\"]" role=cli
+timestamp=2026-12-22T11:15:51.015Z level=INFO run=458fbdf4 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:15:51.080Z level=INFO run=458fbdf4 message="database schema bootstrap completed" migrations=79 durationMs=65 role=server
+timestamp=2026-12-22T11:15:51.115Z level=INFO run=458fbdf4 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:15:51.472Z level=INFO run=458fbdf4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T11:15:51.472Z level=INFO run=458fbdf4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T11:15:51.476Z level=INFO run=458fbdf4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=87 role=server
+timestamp=2026-12-22T11:15:51.477Z level=INFO run=458fbdf4 message="watcher started" path=/tmp/verify-LYTg3L type=entries backend=node ignores=0 http.span=88 role=server
+timestamp=2026-12-22T11:15:51.477Z level=INFO run=458fbdf4 message="watcher started" path=/tmp/verify-LYTg3L/u type=entries backend=node ignores=0 http.span=88 role=server
+timestamp=2026-12-22T11:15:51.510Z level=INFO run=458fbdf4 message="watcher started" path=/tmp/verify-LYTg3L/u/.config/opencode type=directory backend=inotify ignores=6 http.span=121 role=server
+timestamp=2026-12-22T11:15:51.522Z level=INFO run=458fbdf4 message="location services booted" directory=/tmp/verify-LYTg3L/u workspaceID=undefined durationMs=86 http.span=133 role=server
+timestamp=2026-12-22T11:15:51.574Z level=INFO run=458fbdf4 msg="loading plugin" id=@piyush97/opencode-omniroute-v2@0.2.0 entrypoint=file:///tmp/verify-LYTg3L/u/cache/opencode/npm/@piyush97/opencode-omniroute-v2@0.2.0/1797938150295/node_modules/@piyush97/opencode-omniroute-v2/dist/index.js http.span=185 role=server
