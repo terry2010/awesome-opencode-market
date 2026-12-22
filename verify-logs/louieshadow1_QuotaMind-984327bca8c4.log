@@ -1,0 +1,47 @@
+spec: louieshadow1/QuotaMind#984327bca8c473e3ceda72eb93aeaa67c6423cf6
+apiNames: louieshadow1/QuotaMind, QuotaMind, louieshadow1/quotamind, quotamind
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-8T1oVz/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36829
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:05:59.345Z level=INFO run=738886fe message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"louieshadow1/QuotaMind#984327bca8c473e3ceda72eb93aeaa67c6423cf6\"]" role=cli
+timestamp=2026-12-22T04:06:01.001Z level=INFO run=70c9fe26 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36829\"]" role=cli
+timestamp=2026-12-22T04:06:01.267Z level=INFO run=70c9fe26 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:06:01.292Z level=INFO run=70c9fe26 message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-22T04:06:01.503Z level=INFO run=70c9fe26 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T04:06:01.504Z level=INFO run=70c9fe26 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:06:01.505Z level=INFO run=70c9fe26 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T04:06:01.505Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T04:06:01.506Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T04:06:01.526Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/.config/opencode type=directory backend=inotify ignores=6 http.span=103 role=server
+timestamp=2026-12-22T04:06:01.532Z level=INFO run=70c9fe26 message="location services booted" directory=/tmp/verify-8T1oVz/u workspaceID=undefined durationMs=66 http.span=109 role=server
+timestamp=2026-12-22T04:06:01.542Z level=INFO run=70c9fe26 msg="loading plugin" id=louieshadow1/QuotaMind#984327bca8c473e3ceda72eb93aeaa67c6423cf6 entrypoint=file:///tmp/verify-8T1oVz/u/cache/opencode/npm/git-QuotaMind-01bd2c39a1cf/1797912360707/node_modules/quota-board/server.mjs http.span=119 role=server
+timestamp=2026-12-22T04:06:01.585Z level=WARN run=70c9fe26 message="failed to load plugin" target=louieshadow1/QuotaMind#984327bca8c473e3ceda72eb93aeaa67c6423cf6 ref=err_8c39b708 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=162 role=server
+timestamp=2026-12-22T04:06:02.302Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:06:02.303Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:06:02.304Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:06:02.336Z level=ERROR run=70c9fe26 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=913 role=server
+timestamp=2026-12-22T04:06:02.338Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:06:02.339Z level=INFO run=70c9fe26 message="watcher started" path=/tmp/verify-8T1oVz/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:06:02.384Z level=INFO run=70c9fe26 message=event event.id=evt_29bed7d90001Njwpa413bxSory event.created=1797912362384 event.type=provider.updated event.location.directory=/tmp/verify-8T1oVz/u event.location.workspaceID=undefined event.data={} http.span=961 role=server
+timestamp=2026-12-22T04:06:02.409Z level=INFO run=70c9fe26 message=event event.id=evt_29bed7da9001UAQJjH5VflqkCj event.created=1797912362409 event.type=model.updated event.location.directory=/tmp/verify-8T1oVz/u event.location.workspaceID=undefined event.data={} http.span=986 role=server
+timestamp=2026-12-22T04:06:02.422Z level=INFO run=70c9fe26 message=event event.id=evt_29bed7db6001VS00h5j9porRcW event.created=1797912362422 event.type=agent.updated event.location.directory=/tmp/verify-8T1oVz/u event.location.workspaceID=undefined event.data={} http.span=999 role=server
+timestamp=2026-12-22T04:06:02.422Z level=INFO run=70c9fe26 message=event event.id=evt_29bed7db6002splYBuj1iVuvk6 event.created=1797912362422 event.type=command.updated event.location.directory=/tmp/verify-8T1oVz/u event.location.workspaceID=undefined event.data={} http.span=999 role=server
+timestamp=2026-12-22T04:06:02.733Z level=INFO run=70c9fe26 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:06:02.733Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:06:02.733Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:06:02.737Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:06:02.737Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:06:02.738Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:06:02.766Z level=INFO run=70c9fe26 message="watcher stopped" path=/etc type=entries http.span=1343 role=server
+timestamp=2026-12-22T04:06:02.766Z level=INFO run=70c9fe26 message="watcher stopped" path=/ type=entries http.span=1343 role=server
+timestamp=2026-12-22T04:06:02.766Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp type=entries http.span=1343 role=server
+timestamp=2026-12-22T04:06:02.767Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz type=entries http.span=1344 role=server
+timestamp=2026-12-22T04:06:02.767Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u type=entries http.span=1344 role=server
+timestamp=2026-12-22T04:06:02.767Z level=INFO run=70c9fe26 message="watcher stopped" path=/tmp/verify-8T1oVz/u/.config/opencode type=directory http.span=1344 role=server

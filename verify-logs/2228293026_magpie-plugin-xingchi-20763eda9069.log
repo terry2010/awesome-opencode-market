@@ -1,0 +1,30 @@
+spec: 2228293026/magpie-plugin-xingchi#20763eda90691a153c32bbb7d19f69a9e65bc5a9
+apiNames: 2228293026/magpie-plugin-xingchi, magpie-plugin-xingchi
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-W7pGI4/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46631
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:05:38.361Z level=INFO run=768d88e1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"2228293026/magpie-plugin-xingchi#20763eda90691a153c32bbb7d19f69a9e65bc5a9\"]" role=cli
+timestamp=2026-12-22T04:05:39.434Z level=INFO run=94f104d3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46631\"]" role=cli
+timestamp=2026-12-22T04:05:39.864Z level=INFO run=94f104d3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:05:39.915Z level=INFO run=94f104d3 message="database schema bootstrap completed" migrations=79 durationMs=50 role=server
+timestamp=2026-12-22T04:05:39.936Z level=INFO run=94f104d3 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:05:40.359Z level=INFO run=94f104d3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2026-12-22T04:05:40.359Z level=INFO run=94f104d3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2026-12-22T04:05:40.360Z level=INFO run=94f104d3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=157 role=server
+timestamp=2026-12-22T04:05:40.360Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4 type=entries backend=node ignores=0 http.span=157 role=server
+timestamp=2026-12-22T04:05:40.366Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4/u type=entries backend=node ignores=0 http.span=163 role=server
+timestamp=2026-12-22T04:05:40.439Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4/u/.config/opencode type=directory backend=inotify ignores=6 http.span=236 role=server
+timestamp=2026-12-22T04:05:40.468Z level=INFO run=94f104d3 message="location services booted" directory=/tmp/verify-W7pGI4/u workspaceID=undefined durationMs=230 http.span=265 role=server
+timestamp=2026-12-22T04:05:40.496Z level=INFO run=94f104d3 msg="loading plugin" id=2228293026/magpie-plugin-xingchi#20763eda90691a153c32bbb7d19f69a9e65bc5a9 entrypoint=file:///tmp/verify-W7pGI4/u/cache/opencode/npm/git-magpie-plugin-xingchi-64948eed6240/1797912339149/node_modules/magpie-plugin-xingchi/index.mjs http.span=293 role=server
+timestamp=2026-12-22T04:05:40.511Z level=WARN run=94f104d3 message="failed to load plugin" target=2228293026/magpie-plugin-xingchi#20763eda90691a153c32bbb7d19f69a9e65bc5a9 ref=err_2cb489e5 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=308 role=server
+timestamp=2026-12-22T04:05:41.215Z level=ERROR run=94f104d3 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1012 role=server
+timestamp=2026-12-22T04:05:41.528Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:41.532Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:41.532Z level=INFO run=94f104d3 message="watcher started" path=/tmp/verify-W7pGI4/u/CLAUDE.md type=file backend=node ignores=0 role=server

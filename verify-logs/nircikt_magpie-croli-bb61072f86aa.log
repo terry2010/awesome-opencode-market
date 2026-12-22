@@ -1,0 +1,48 @@
+spec: nircikt/magpie-croli#bb61072f86aaecb749351fb8e50e4717b800f105
+apiNames: nircikt/magpie-croli, magpie-croli
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-WFeO6W/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34281
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:05:25.670Z level=INFO run=4d00866a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"nircikt/magpie-croli#bb61072f86aaecb749351fb8e50e4717b800f105\"]" role=cli
+timestamp=2026-12-22T04:05:26.431Z level=INFO run=401f8713 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34281\"]" role=cli
+timestamp=2026-12-22T04:05:26.599Z level=INFO run=401f8713 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:05:26.616Z level=INFO run=401f8713 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:05:26.624Z level=INFO run=401f8713 message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-22T04:05:26.958Z level=INFO run=401f8713 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T04:05:26.960Z level=INFO run=401f8713 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T04:05:26.960Z level=INFO run=401f8713 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T04:05:26.961Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T04:05:26.962Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:05:26.996Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/.config/opencode type=directory backend=inotify ignores=6 http.span=115 role=server
+timestamp=2026-12-22T04:05:27.015Z level=INFO run=401f8713 message="location services booted" directory=/tmp/verify-WFeO6W/u workspaceID=undefined durationMs=100 http.span=134 role=server
+timestamp=2026-12-22T04:05:27.032Z level=INFO run=401f8713 msg="loading plugin" id=nircikt/magpie-croli#bb61072f86aaecb749351fb8e50e4717b800f105 entrypoint=file:///tmp/verify-WFeO6W/u/cache/opencode/npm/git-magpie-croli-455d18f539d5/1797912326215/node_modules/magpie-croli-plus/index.mjs http.span=151 role=server
+timestamp=2026-12-22T04:05:27.052Z level=WARN run=401f8713 message="failed to load plugin" target=nircikt/magpie-croli#bb61072f86aaecb749351fb8e50e4717b800f105 ref=err_8fdfedd8 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=171 role=server
+timestamp=2026-12-22T04:05:27.830Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:27.831Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:27.832Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:27.846Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:27.847Z level=INFO run=401f8713 message="watcher started" path=/tmp/verify-WFeO6W/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:27.865Z level=INFO run=401f8713 message=event event.id=evt_29becf6b9001VO8oTf3ctmXaRV event.created=1797912327865 event.type=provider.updated event.location.directory=/tmp/verify-WFeO6W/u event.location.workspaceID=undefined event.data={} http.span=984 role=server
+timestamp=2026-12-22T04:05:27.880Z level=INFO run=401f8713 message=event event.id=evt_29becf6c8001su34z8Z85Jn9MZ event.created=1797912327880 event.type=model.updated event.location.directory=/tmp/verify-WFeO6W/u event.location.workspaceID=undefined event.data={} http.span=999 role=server
+timestamp=2026-12-22T04:05:27.887Z level=INFO run=401f8713 message=event event.id=evt_29becf6cf001urGxTdxIe5opSQ event.created=1797912327887 event.type=agent.updated event.location.directory=/tmp/verify-WFeO6W/u event.location.workspaceID=undefined event.data={} http.span=1006 role=server
+timestamp=2026-12-22T04:05:27.887Z level=INFO run=401f8713 message=event event.id=evt_29becf6cf00229WFa0T3e0zETR event.created=1797912327887 event.type=command.updated event.location.directory=/tmp/verify-WFeO6W/u event.location.workspaceID=undefined event.data={} http.span=1006 role=server
+timestamp=2026-12-22T04:05:27.951Z level=ERROR run=401f8713 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1070 role=server
+timestamp=2026-12-22T04:05:28.215Z level=INFO run=401f8713 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:05:28.216Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:05:28.216Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:05:28.224Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:05:28.224Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:05:28.227Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:05:28.253Z level=INFO run=401f8713 message="watcher stopped" path=/etc type=entries http.span=1372 role=server
+timestamp=2026-12-22T04:05:28.253Z level=INFO run=401f8713 message="watcher stopped" path=/ type=entries http.span=1372 role=server
+timestamp=2026-12-22T04:05:28.253Z level=INFO run=401f8713 message="watcher stopped" path=/tmp type=entries http.span=1372 role=server
+timestamp=2026-12-22T04:05:28.253Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W type=entries http.span=1372 role=server
+timestamp=2026-12-22T04:05:28.253Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u type=entries http.span=1372 role=server
+timestamp=2026-12-22T04:05:28.257Z level=INFO run=401f8713 message="watcher stopped" path=/tmp/verify-WFeO6W/u/.config/opencode type=directory http.span=1376 role=server

@@ -1,0 +1,25 @@
+spec: yingtianhao/mayimaas2all#f453c589788c6d4b3a4159d830a21ed1297d9105
+apiNames: yingtianhao/mayimaas2all, mayimaas2all
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-RP935a/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42837
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:05:34.044Z level=INFO run=48c33668 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"yingtianhao/mayimaas2all#f453c589788c6d4b3a4159d830a21ed1297d9105\"]" role=cli
+timestamp=2026-12-22T04:05:34.893Z level=INFO run=49b5515f message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"42837\"]" role=cli
+timestamp=2026-12-22T04:05:35.170Z level=INFO run=49b5515f message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:05:35.190Z level=INFO run=49b5515f message="database schema bootstrap completed" migrations=79 durationMs=20 role=server
+timestamp=2026-12-22T04:05:35.366Z level=INFO run=49b5515f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T04:05:35.366Z level=INFO run=49b5515f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T04:05:35.367Z level=INFO run=49b5515f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T04:05:35.367Z level=INFO run=49b5515f message="watcher started" path=/tmp/verify-RP935a type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T04:05:35.368Z level=INFO run=49b5515f message="watcher started" path=/tmp/verify-RP935a/u type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T04:05:35.406Z level=INFO run=49b5515f message="watcher started" path=/tmp/verify-RP935a/u/.config/opencode type=directory backend=inotify ignores=6 http.span=108 role=server
+timestamp=2026-12-22T04:05:35.428Z level=INFO run=49b5515f message="location services booted" directory=/tmp/verify-RP935a/u workspaceID=undefined durationMs=99 http.span=130 role=server
+timestamp=2026-12-22T04:05:35.433Z level=INFO run=49b5515f msg="loading plugin" id=yingtianhao/mayimaas2all#f453c589788c6d4b3a4159d830a21ed1297d9105 entrypoint=file:///tmp/verify-RP935a/u/cache/opencode/npm/git-mayimaas2all-55329a649dc8/1797912334591/node_modules/mayimaas2all/opencode.mjs http.span=135 role=server
+timestamp=2026-12-22T04:05:35.435Z level=WARN run=49b5515f message="failed to load plugin" target=yingtianhao/mayimaas2all#f453c589788c6d4b3a4159d830a21ed1297d9105 ref=err_717d4b14 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=137 role=server

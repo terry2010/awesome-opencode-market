@@ -1,0 +1,29 @@
+spec: lyjjl/magpie-bohrium-provider#6e95c8bc24d2a6f18829c9d256802b6ba660715d
+apiNames: lyjjl/magpie-bohrium-provider, magpie-bohrium-provider
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-jlqCrD/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40015
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:05:52.118Z level=INFO run=e09d1ec8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"lyjjl/magpie-bohrium-provider#6e95c8bc24d2a6f18829c9d256802b6ba660715d\"]" role=cli
+timestamp=2026-12-22T04:05:53.406Z level=INFO run=9fada533 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40015\"]" role=cli
+timestamp=2026-12-22T04:05:53.843Z level=INFO run=9fada533 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:05:53.927Z level=INFO run=9fada533 message="database schema bootstrap completed" migrations=79 durationMs=85 role=server
+timestamp=2026-12-22T04:05:54.217Z level=INFO run=9fada533 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T04:05:54.218Z level=INFO run=9fada533 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T04:05:54.218Z level=INFO run=9fada533 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T04:05:54.218Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T04:05:54.225Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD/u type=entries backend=node ignores=0 http.span=152 role=server
+timestamp=2026-12-22T04:05:54.290Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD/u/.config/opencode type=directory backend=inotify ignores=6 http.span=217 role=server
+timestamp=2026-12-22T04:05:54.299Z level=INFO run=9fada533 message="location services booted" directory=/tmp/verify-jlqCrD/u workspaceID=undefined durationMs=144 http.span=226 role=server
+timestamp=2026-12-22T04:05:54.334Z level=INFO run=9fada533 msg="loading plugin" id=lyjjl/magpie-bohrium-provider#6e95c8bc24d2a6f18829c9d256802b6ba660715d entrypoint=file:///tmp/verify-jlqCrD/u/cache/opencode/npm/git-magpie-bohrium-provider-3161a68e39b4/1797912352979/node_modules/magpie-bohrium-provider/index.mjs http.span=261 role=server
+timestamp=2026-12-22T04:05:54.349Z level=WARN run=9fada533 message="failed to load plugin" target=lyjjl/magpie-bohrium-provider#6e95c8bc24d2a6f18829c9d256802b6ba660715d ref=err_d960f222 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=276 role=server
+timestamp=2026-12-22T04:05:55.100Z level=ERROR run=9fada533 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1027 role=server
+timestamp=2026-12-22T04:05:55.373Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:55.376Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:05:55.376Z level=INFO run=9fada533 message="watcher started" path=/tmp/verify-jlqCrD/u/CLAUDE.md type=file backend=node ignores=0 role=server
