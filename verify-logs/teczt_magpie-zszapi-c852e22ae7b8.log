@@ -1,0 +1,47 @@
+spec: teczt/magpie-zszapi#c852e22ae7b88739fb0dd0795ef5d7c595e4b9ae
+apiNames: teczt/magpie-zszapi, magpie-zszapi
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-QUXuWp/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39991
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:42:09.815Z level=INFO run=a97bb958 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"teczt/magpie-zszapi#c852e22ae7b88739fb0dd0795ef5d7c595e4b9ae\"]" role=cli
+timestamp=2026-12-22T03:42:10.822Z level=INFO run=493cc4c6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39991\"]" role=cli
+timestamp=2026-12-22T03:42:11.244Z level=INFO run=493cc4c6 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:42:11.311Z level=INFO run=493cc4c6 message="database schema bootstrap completed" migrations=79 durationMs=67 role=server
+timestamp=2026-12-22T03:42:11.617Z level=INFO run=493cc4c6 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=130 role=server
+timestamp=2026-12-22T03:42:11.618Z level=INFO run=493cc4c6 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=131 role=server
+timestamp=2026-12-22T03:42:11.619Z level=INFO run=493cc4c6 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-22T03:42:11.619Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-22T03:42:11.620Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u type=entries backend=node ignores=0 http.span=133 role=server
+timestamp=2026-12-22T03:42:11.690Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/.config/opencode type=directory backend=inotify ignores=6 http.span=203 role=server
+timestamp=2026-12-22T03:42:11.703Z level=INFO run=493cc4c6 message="location services booted" directory=/tmp/verify-QUXuWp/u workspaceID=undefined durationMs=149 http.span=216 role=server
+timestamp=2026-12-22T03:42:11.718Z level=INFO run=493cc4c6 msg="loading plugin" id=teczt/magpie-zszapi#c852e22ae7b88739fb0dd0795ef5d7c595e4b9ae entrypoint=file:///tmp/verify-QUXuWp/u/cache/opencode/npm/git-magpie-zszapi-f348c644b947/1797910930424/node_modules/magpie-zszapi/index.mjs http.span=231 role=server
+timestamp=2026-12-22T03:42:11.724Z level=WARN run=493cc4c6 message="failed to load plugin" target=teczt/magpie-zszapi#c852e22ae7b88739fb0dd0795ef5d7c595e4b9ae ref=err_6e7d90e9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=237 role=server
+timestamp=2026-12-22T03:42:12.423Z level=ERROR run=493cc4c6 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=936 role=server
+timestamp=2026-12-22T03:42:12.748Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:12.749Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:12.750Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:12.781Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:12.782Z level=INFO run=493cc4c6 message="watcher started" path=/tmp/verify-QUXuWp/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:12.822Z level=INFO run=493cc4c6 message=event event.id=evt_29bd7ad56001k93tdJTWr25iKr event.created=1797910932822 event.type=provider.updated event.location.directory=/tmp/verify-QUXuWp/u event.location.workspaceID=undefined event.data={} http.span=1335 role=server
+timestamp=2026-12-22T03:42:12.854Z level=INFO run=493cc4c6 message=event event.id=evt_29bd7ad76001lasTlZh2FfWibS event.created=1797910932854 event.type=model.updated event.location.directory=/tmp/verify-QUXuWp/u event.location.workspaceID=undefined event.data={} http.span=1367 role=server
+timestamp=2026-12-22T03:42:12.866Z level=INFO run=493cc4c6 message=event event.id=evt_29bd7ad820014qDJsPDwlVaNS1 event.created=1797910932866 event.type=agent.updated event.location.directory=/tmp/verify-QUXuWp/u event.location.workspaceID=undefined event.data={} http.span=1379 role=server
+timestamp=2026-12-22T03:42:12.867Z level=INFO run=493cc4c6 message=event event.id=evt_29bd7ad83001xYLjAQp54tMHz7 event.created=1797910932867 event.type=command.updated event.location.directory=/tmp/verify-QUXuWp/u event.location.workspaceID=undefined event.data={} http.span=1380 role=server
+timestamp=2026-12-22T03:42:13.219Z level=INFO run=493cc4c6 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:42:13.220Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:42:13.220Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:42:13.224Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:42:13.225Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:42:13.225Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:42:13.251Z level=INFO run=493cc4c6 message="watcher stopped" path=/etc type=entries http.span=1764 role=server
+timestamp=2026-12-22T03:42:13.251Z level=INFO run=493cc4c6 message="watcher stopped" path=/ type=entries http.span=1764 role=server
+timestamp=2026-12-22T03:42:13.251Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp type=entries http.span=1764 role=server
+timestamp=2026-12-22T03:42:13.252Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp type=entries http.span=1765 role=server
+timestamp=2026-12-22T03:42:13.252Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u type=entries http.span=1765 role=server
+timestamp=2026-12-22T03:42:13.252Z level=INFO run=493cc4c6 message="watcher stopped" path=/tmp/verify-QUXuWp/u/.config/opencode type=directory http.span=1765 role=server

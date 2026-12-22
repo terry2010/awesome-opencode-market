@@ -1,0 +1,25 @@
+spec: YE4IM/magpie-ducoro-plugin#f8b430adfc8e285cb4bed9f9394af35a9f69c234
+apiNames: YE4IM/magpie-ducoro-plugin, magpie-ducoro-plugin, ye4im/magpie-ducoro-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-BOLocQ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45649
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:41:40.887Z level=INFO run=ddb9dcaf message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"YE4IM/magpie-ducoro-plugin#f8b430adfc8e285cb4bed9f9394af35a9f69c234\"]" role=cli
+timestamp=2026-12-22T03:41:42.252Z level=INFO run=33480385 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45649\"]" role=cli
+timestamp=2026-12-22T03:41:42.489Z level=INFO run=33480385 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:41:42.522Z level=INFO run=33480385 message="database schema bootstrap completed" migrations=79 durationMs=33 role=server
+timestamp=2026-12-22T03:41:42.800Z level=INFO run=33480385 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=114 role=server
+timestamp=2026-12-22T03:41:42.803Z level=INFO run=33480385 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T03:41:42.803Z level=INFO run=33480385 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T03:41:42.805Z level=INFO run=33480385 message="watcher started" path=/tmp/verify-BOLocQ type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T03:41:42.807Z level=INFO run=33480385 message="watcher started" path=/tmp/verify-BOLocQ/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T03:41:42.847Z level=INFO run=33480385 message="watcher started" path=/tmp/verify-BOLocQ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=161 role=server
+timestamp=2026-12-22T03:41:42.855Z level=INFO run=33480385 message="location services booted" directory=/tmp/verify-BOLocQ/u workspaceID=undefined durationMs=121 http.span=169 role=server
+timestamp=2026-12-22T03:41:42.867Z level=INFO run=33480385 msg="loading plugin" id=YE4IM/magpie-ducoro-plugin#f8b430adfc8e285cb4bed9f9394af35a9f69c234 entrypoint=file:///tmp/verify-BOLocQ/u/cache/opencode/npm/git-magpie-ducoro-plugin-dba8e4d06b0e/1797910901982/node_modules/magpie-ducoro/bridge.mjs http.span=181 role=server
+timestamp=2026-12-22T03:41:42.952Z level=WARN run=33480385 message="failed to load plugin" target=YE4IM/magpie-ducoro-plugin#f8b430adfc8e285cb4bed9f9394af35a9f69c234 ref=err_c4a022a0 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=266 role=server

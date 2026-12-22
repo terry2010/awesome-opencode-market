@@ -1,0 +1,48 @@
+spec: DollarDill/beads-superpowers#35fe0d121bf7fa0c116bcf589cfb4383bc77d818
+apiNames: DollarDill/beads-superpowers, beads-superpowers, dollardill/beads-superpowers
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-MVSA7Z/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34945
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:41:42.153Z level=INFO run=27a226b6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"DollarDill/beads-superpowers#35fe0d121bf7fa0c116bcf589cfb4383bc77d818\"]" role=cli
+timestamp=2026-12-22T03:41:46.219Z level=INFO run=3026d982 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34945\"]" role=cli
+timestamp=2026-12-22T03:41:46.592Z level=INFO run=3026d982 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:41:46.705Z level=INFO run=3026d982 message="database schema bootstrap completed" migrations=79 durationMs=113 role=server
+timestamp=2026-12-22T03:41:46.755Z level=INFO run=3026d982 message="Sent HTTP response" http.span=8 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:41:47.308Z level=INFO run=3026d982 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=271 role=server
+timestamp=2026-12-22T03:41:47.310Z level=INFO run=3026d982 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=273 role=server
+timestamp=2026-12-22T03:41:47.313Z level=INFO run=3026d982 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=276 role=server
+timestamp=2026-12-22T03:41:47.315Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z type=entries backend=node ignores=0 http.span=278 role=server
+timestamp=2026-12-22T03:41:47.318Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u type=entries backend=node ignores=0 http.span=281 role=server
+timestamp=2026-12-22T03:41:47.349Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/.config/opencode type=directory backend=inotify ignores=6 http.span=312 role=server
+timestamp=2026-12-22T03:41:47.377Z level=INFO run=3026d982 message="location services booted" directory=/tmp/verify-MVSA7Z/u workspaceID=undefined durationMs=206 http.span=340 role=server
+timestamp=2026-12-22T03:41:47.404Z level=INFO run=3026d982 msg="loading plugin" id=DollarDill/beads-superpowers#35fe0d121bf7fa0c116bcf589cfb4383bc77d818 entrypoint=file:///tmp/verify-MVSA7Z/u/cache/opencode/npm/git-beads-superpowers-1988c33ee012/1797910905603/node_modules/beads-superpowers/.opencode/plugins/beads-superpowers.js http.span=367 role=server
+timestamp=2026-12-22T03:41:47.409Z level=WARN run=3026d982 message="failed to load plugin" target=DollarDill/beads-superpowers#35fe0d121bf7fa0c116bcf589cfb4383bc77d818 ref=err_d08f2e4e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=372 role=server
+timestamp=2026-12-22T03:41:48.238Z level=ERROR run=3026d982 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1201 role=server
+timestamp=2026-12-22T03:41:48.730Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.732Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.732Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.864Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.875Z level=INFO run=3026d982 message="watcher started" path=/tmp/verify-MVSA7Z/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.952Z level=INFO run=3026d982 message=event event.id=evt_29bd75012001WNtFFJGe8COfHX event.created=1797910908946 event.type=provider.updated event.location.directory=/tmp/verify-MVSA7Z/u event.location.workspaceID=undefined event.data={} http.span=1915 role=server
+timestamp=2026-12-22T03:41:49.072Z level=INFO run=3026d982 message=event event.id=evt_29bd75090001hwzU6pgQ1rYJR7 event.created=1797910909072 event.type=model.updated event.location.directory=/tmp/verify-MVSA7Z/u event.location.workspaceID=undefined event.data={} http.span=2035 role=server
+timestamp=2026-12-22T03:41:49.099Z level=INFO run=3026d982 message=event event.id=evt_29bd750ab001rIBg5I76oHoCdu event.created=1797910909099 event.type=agent.updated event.location.directory=/tmp/verify-MVSA7Z/u event.location.workspaceID=undefined event.data={} http.span=2062 role=server
+timestamp=2026-12-22T03:41:49.099Z level=INFO run=3026d982 message=event event.id=evt_29bd750ab002TzTsQP5t0ra4zB event.created=1797910909099 event.type=command.updated event.location.directory=/tmp/verify-MVSA7Z/u event.location.workspaceID=undefined event.data={} http.span=2062 role=server
+timestamp=2026-12-22T03:41:49.436Z level=INFO run=3026d982 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:41:49.437Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:41:49.437Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:41:49.447Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:41:49.447Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:49.451Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:49.509Z level=INFO run=3026d982 message="watcher stopped" path=/etc type=entries http.span=2472 role=server
+timestamp=2026-12-22T03:41:49.509Z level=INFO run=3026d982 message="watcher stopped" path=/ type=entries http.span=2472 role=server
+timestamp=2026-12-22T03:41:49.509Z level=INFO run=3026d982 message="watcher stopped" path=/tmp type=entries http.span=2472 role=server
+timestamp=2026-12-22T03:41:49.509Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z type=entries http.span=2472 role=server
+timestamp=2026-12-22T03:41:49.509Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u type=entries http.span=2472 role=server
+timestamp=2026-12-22T03:41:49.512Z level=INFO run=3026d982 message="watcher stopped" path=/tmp/verify-MVSA7Z/u/.config/opencode type=directory http.span=2475 role=server

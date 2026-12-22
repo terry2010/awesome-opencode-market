@@ -1,0 +1,50 @@
+spec: K-Dense-AI/science-superpowers#0374bdf82c2372bdf1667e3c762146c3a29215f5
+apiNames: K-Dense-AI/science-superpowers, science-superpowers, k-dense-ai/science-superpowers
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-CfRd4y/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33023
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:41:43.622Z level=INFO run=72d404af message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"K-Dense-AI/science-superpowers#0374bdf82c2372bdf1667e3c762146c3a29215f5\"]" role=cli
+timestamp=2026-12-22T03:41:45.927Z level=INFO run=e155b974 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33023\"]" role=cli
+timestamp=2026-12-22T03:41:46.560Z level=INFO run=e155b974 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:41:46.621Z level=INFO run=e155b974 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:41:46.656Z level=INFO run=e155b974 message="database schema bootstrap completed" migrations=79 durationMs=96 role=server
+timestamp=2026-12-22T03:41:47.081Z level=INFO run=e155b974 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=166 role=server
+timestamp=2026-12-22T03:41:47.082Z level=INFO run=e155b974 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=167 role=server
+timestamp=2026-12-22T03:41:47.082Z level=INFO run=e155b974 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=167 role=server
+timestamp=2026-12-22T03:41:47.083Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y type=entries backend=node ignores=0 http.span=168 role=server
+timestamp=2026-12-22T03:41:47.084Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u type=entries backend=node ignores=0 http.span=169 role=server
+timestamp=2026-12-22T03:41:47.128Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/.config/opencode type=directory backend=inotify ignores=6 http.span=213 role=server
+timestamp=2026-12-22T03:41:47.143Z level=INFO run=e155b974 message="location services booted" directory=/tmp/verify-CfRd4y/u workspaceID=undefined durationMs=153 http.span=228 role=server
+timestamp=2026-12-22T03:41:47.173Z level=INFO run=e155b974 msg="loading plugin" id=K-Dense-AI/science-superpowers#0374bdf82c2372bdf1667e3c762146c3a29215f5 entrypoint=file:///tmp/verify-CfRd4y/u/cache/opencode/npm/git-science-superpowers-5e1fdb983786/1797910905312/node_modules/science-superpowers/.opencode/plugins/science-superpowers.js http.span=258 role=server
+timestamp=2026-12-22T03:41:47.180Z level=WARN run=e155b974 message="failed to load plugin" target=K-Dense-AI/science-superpowers#0374bdf82c2372bdf1667e3c762146c3a29215f5 ref=err_17cfced6 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=265 role=server
+timestamp=2026-12-22T03:41:47.832Z level=ERROR run=e155b974 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=917 role=server
+timestamp=2026-12-22T03:41:48.123Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.127Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.128Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.185Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.188Z level=INFO run=e155b974 message="watcher started" path=/tmp/verify-CfRd4y/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:48.241Z level=INFO run=e155b974 message=event event.id=evt_29bd74d510018E8cNSG6fLW8Ow event.created=1797910908241 event.type=provider.updated event.location.directory=/tmp/verify-CfRd4y/u event.location.workspaceID=undefined event.data={} http.span=1326 role=server
+timestamp=2026-12-22T03:41:48.325Z level=INFO run=e155b974 message=event event.id=evt_29bd74da2001PsC3p5E4PaD9t6 event.created=1797910908325 event.type=model.updated event.location.directory=/tmp/verify-CfRd4y/u event.location.workspaceID=undefined event.data={} http.span=1410 role=server
+timestamp=2026-12-22T03:41:48.358Z level=INFO run=e155b974 message=event event.id=evt_29bd74dc60013HxP12N3j8M0Xt event.created=1797910908358 event.type=agent.updated event.location.directory=/tmp/verify-CfRd4y/u event.location.workspaceID=undefined event.data={} http.span=1443 role=server
+timestamp=2026-12-22T03:41:48.358Z level=INFO run=e155b974 message=event event.id=evt_29bd74dc6002igOnORuQNuwS38 event.created=1797910908358 event.type=command.updated event.location.directory=/tmp/verify-CfRd4y/u event.location.workspaceID=undefined event.data={} http.span=1443 role=server
+timestamp=2026-12-22T03:41:48.695Z level=INFO run=e155b974 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:41:48.696Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:41:48.696Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:41:48.704Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:41:48.706Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:48.707Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:48.759Z level=INFO run=e155b974 message="watcher stopped" path=/etc type=entries http.span=1844 role=server
+timestamp=2026-12-22T03:41:48.760Z level=INFO run=e155b974 message="watcher stopped" path=/ type=entries http.span=1845 role=server
+timestamp=2026-12-22T03:41:48.761Z level=INFO run=e155b974 message="watcher stopped" path=/tmp type=entries http.span=1846 role=server
+timestamp=2026-12-22T03:41:48.761Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y type=entries http.span=1846 role=server
+timestamp=2026-12-22T03:41:48.761Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u type=entries http.span=1846 role=server
+timestamp=2026-12-22T03:41:48.788Z level=INFO run=e155b974 message="watcher stopped" path=/tmp/verify-CfRd4y/u/.config/opencode type=directory http.span=1873 role=server

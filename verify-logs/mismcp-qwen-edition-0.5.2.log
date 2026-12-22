@@ -1,0 +1,47 @@
+spec: mismcp-qwen-edition@0.5.2
+apiNames: mismcp-qwen-edition
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-nWZVxl/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39331
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:41:44.736Z level=INFO run=f1fe4659 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"mismcp-qwen-edition@0.5.2\"]" role=cli
+timestamp=2026-12-22T03:41:51.985Z level=INFO run=6ff79244 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39331\"]" role=cli
+timestamp=2026-12-22T03:41:52.405Z level=INFO run=6ff79244 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:41:52.469Z level=INFO run=6ff79244 message="database schema bootstrap completed" migrations=79 durationMs=64 role=server
+timestamp=2026-12-22T03:41:52.974Z level=INFO run=6ff79244 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=319 role=server
+timestamp=2026-12-22T03:41:52.980Z level=INFO run=6ff79244 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=325 role=server
+timestamp=2026-12-22T03:41:52.981Z level=INFO run=6ff79244 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=326 role=server
+timestamp=2026-12-22T03:41:52.981Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl type=entries backend=node ignores=0 http.span=326 role=server
+timestamp=2026-12-22T03:41:52.983Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u type=entries backend=node ignores=0 http.span=328 role=server
+timestamp=2026-12-22T03:41:53.037Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/.config/opencode type=directory backend=inotify ignores=6 http.span=382 role=server
+timestamp=2026-12-22T03:41:53.056Z level=INFO run=6ff79244 message="location services booted" directory=/tmp/verify-nWZVxl/u workspaceID=undefined durationMs=301 http.span=401 role=server
+timestamp=2026-12-22T03:41:53.074Z level=INFO run=6ff79244 msg="loading plugin" id=mismcp-qwen-edition@0.5.2 entrypoint=file:///tmp/verify-nWZVxl/u/cache/opencode/npm/mismcp-qwen-edition@0.5.2/1797910911493/node_modules/mismcp-qwen-edition/plugin/mismcp.ts http.span=419 role=server
+timestamp=2026-12-22T03:41:53.141Z level=WARN run=6ff79244 message="failed to load plugin" target=mismcp-qwen-edition@0.5.2 ref=err_55770920 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=486 role=server
+timestamp=2026-12-22T03:41:54.182Z level=ERROR run=6ff79244 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1527 role=server
+timestamp=2026-12-22T03:41:54.703Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:54.704Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:54.705Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:54.752Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:54.757Z level=INFO run=6ff79244 message="watcher started" path=/tmp/verify-nWZVxl/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:41:54.826Z level=INFO run=6ff79244 message=event event.id=evt_29bd7670a001gd9HjFVnghUQ5z event.created=1797910914826 event.type=provider.updated event.location.directory=/tmp/verify-nWZVxl/u event.location.workspaceID=undefined event.data={} http.span=2171 role=server
+timestamp=2026-12-22T03:41:54.865Z level=INFO run=6ff79244 message=event event.id=evt_29bd767300013fxJyvxPIME8zg event.created=1797910914865 event.type=model.updated event.location.directory=/tmp/verify-nWZVxl/u event.location.workspaceID=undefined event.data={} http.span=2210 role=server
+timestamp=2026-12-22T03:41:54.891Z level=INFO run=6ff79244 message=event event.id=evt_29bd7674b001Eg85th4jyi7pum event.created=1797910914891 event.type=agent.updated event.location.directory=/tmp/verify-nWZVxl/u event.location.workspaceID=undefined event.data={} http.span=2236 role=server
+timestamp=2026-12-22T03:41:54.891Z level=INFO run=6ff79244 message=event event.id=evt_29bd7674b002PIKHbPt29s68vE event.created=1797910914891 event.type=command.updated event.location.directory=/tmp/verify-nWZVxl/u event.location.workspaceID=undefined event.data={} http.span=2236 role=server
+timestamp=2026-12-22T03:41:55.211Z level=INFO run=6ff79244 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:41:55.212Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:41:55.212Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:41:55.216Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:41:55.216Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:55.217Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:41:55.254Z level=INFO run=6ff79244 message="watcher stopped" path=/etc type=entries http.span=2599 role=server
+timestamp=2026-12-22T03:41:55.254Z level=INFO run=6ff79244 message="watcher stopped" path=/ type=entries http.span=2599 role=server
+timestamp=2026-12-22T03:41:55.254Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp type=entries http.span=2599 role=server
+timestamp=2026-12-22T03:41:55.255Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl type=entries http.span=2600 role=server
+timestamp=2026-12-22T03:41:55.255Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u type=entries http.span=2600 role=server
+timestamp=2026-12-22T03:41:55.257Z level=INFO run=6ff79244 message="watcher stopped" path=/tmp/verify-nWZVxl/u/.config/opencode type=directory http.span=2602 role=server

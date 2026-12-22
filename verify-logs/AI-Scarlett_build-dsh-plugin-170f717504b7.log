@@ -1,0 +1,48 @@
+spec: AI-Scarlett/build-dsh-plugin#170f717504b74a1507583a8f83e4c745873f3d45
+apiNames: AI-Scarlett/build-dsh-plugin, build-dsh-plugin, ai-scarlett/build-dsh-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-sGpwX5/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34143
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:42:01.248Z level=INFO run=5867d361 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"AI-Scarlett/build-dsh-plugin#170f717504b74a1507583a8f83e4c745873f3d45\"]" role=cli
+timestamp=2026-12-22T03:42:03.252Z level=INFO run=1dda3df7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34143\"]" role=cli
+timestamp=2026-12-22T03:42:03.642Z level=INFO run=1dda3df7 message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:42:03.681Z level=INFO run=1dda3df7 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:42:03.727Z level=INFO run=1dda3df7 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-22T03:42:04.131Z level=INFO run=1dda3df7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=184 role=server
+timestamp=2026-12-22T03:42:04.132Z level=INFO run=1dda3df7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T03:42:04.132Z level=INFO run=1dda3df7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T03:42:04.133Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5 type=entries backend=node ignores=0 http.span=186 role=server
+timestamp=2026-12-22T03:42:04.133Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u type=entries backend=node ignores=0 http.span=186 role=server
+timestamp=2026-12-22T03:42:04.164Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/.config/opencode type=directory backend=inotify ignores=6 http.span=217 role=server
+timestamp=2026-12-22T03:42:04.173Z level=INFO run=1dda3df7 message="location services booted" directory=/tmp/verify-sGpwX5/u workspaceID=undefined durationMs=147 http.span=226 role=server
+timestamp=2026-12-22T03:42:04.191Z level=INFO run=1dda3df7 msg="loading plugin" id=AI-Scarlett/build-dsh-plugin#170f717504b74a1507583a8f83e4c745873f3d45 entrypoint=file:///tmp/verify-sGpwX5/u/cache/opencode/npm/git-build-dsh-plugin-3f6807c9184d/1797910922872/node_modules/dsh-build-plugin/src/index.mjs http.span=244 role=server
+timestamp=2026-12-22T03:42:04.195Z level=WARN run=1dda3df7 message="failed to load plugin" target=AI-Scarlett/build-dsh-plugin#170f717504b74a1507583a8f83e4c745873f3d45 ref=err_afdcb559 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=248 role=server
+timestamp=2026-12-22T03:42:04.783Z level=ERROR run=1dda3df7 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=836 role=server
+timestamp=2026-12-22T03:42:05.310Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:05.316Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:05.317Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:05.396Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:05.401Z level=INFO run=1dda3df7 message="watcher started" path=/tmp/verify-sGpwX5/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:42:05.443Z level=INFO run=1dda3df7 message=event event.id=evt_29bd79083001vv7ZVSWXYY4IhH event.created=1797910925443 event.type=provider.updated event.location.directory=/tmp/verify-sGpwX5/u event.location.workspaceID=undefined event.data={} http.span=1496 role=server
+timestamp=2026-12-22T03:42:05.490Z level=INFO run=1dda3df7 message=event event.id=evt_29bd790b20019tKOQpm168y9IY event.created=1797910925490 event.type=model.updated event.location.directory=/tmp/verify-sGpwX5/u event.location.workspaceID=undefined event.data={} http.span=1543 role=server
+timestamp=2026-12-22T03:42:05.510Z level=INFO run=1dda3df7 message=event event.id=evt_29bd790c5001ph8czfYssiEZcN event.created=1797910925510 event.type=agent.updated event.location.directory=/tmp/verify-sGpwX5/u event.location.workspaceID=undefined event.data={} http.span=1563 role=server
+timestamp=2026-12-22T03:42:05.513Z level=INFO run=1dda3df7 message=event event.id=evt_29bd790c9001sW1tGsQus3h4Sb event.created=1797910925513 event.type=command.updated event.location.directory=/tmp/verify-sGpwX5/u event.location.workspaceID=undefined event.data={} http.span=1566 role=server
+timestamp=2026-12-22T03:42:05.691Z level=INFO run=1dda3df7 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:42:05.691Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:42:05.692Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:42:05.708Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:42:05.708Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:42:05.710Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:42:05.762Z level=INFO run=1dda3df7 message="watcher stopped" path=/etc type=entries http.span=1815 role=server
+timestamp=2026-12-22T03:42:05.762Z level=INFO run=1dda3df7 message="watcher stopped" path=/ type=entries http.span=1815 role=server
+timestamp=2026-12-22T03:42:05.764Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp type=entries http.span=1817 role=server
+timestamp=2026-12-22T03:42:05.764Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5 type=entries http.span=1817 role=server
+timestamp=2026-12-22T03:42:05.764Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u type=entries http.span=1817 role=server
+timestamp=2026-12-22T03:42:05.765Z level=INFO run=1dda3df7 message="watcher stopped" path=/tmp/verify-sGpwX5/u/.config/opencode type=directory http.span=1818 role=server
