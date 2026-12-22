@@ -1,0 +1,26 @@
+spec: SnarkyGhost/opencode-antdigital-maas-auth#c2420938ebb0edec030e1fddb28cad2d63ff4b33
+apiNames: SnarkyGhost/opencode-antdigital-maas-auth, opencode-antdigital-maas-auth, snarkyghost/opencode-antdigital-maas-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-6WUHGL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44361
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:09:15.104Z level=INFO run=ac065f19 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"SnarkyGhost/opencode-antdigital-maas-auth#c2420938ebb0edec030e1fddb28cad2d63ff4b33\"]" role=cli
+timestamp=2026-12-22T04:09:16.260Z level=INFO run=3613efc9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44361\"]" role=cli
+timestamp=2026-12-22T04:09:16.807Z level=INFO run=3613efc9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:09:17.208Z level=INFO run=3613efc9 message="database schema bootstrap completed" migrations=79 durationMs=401 role=server
+timestamp=2026-12-22T04:09:17.225Z level=INFO run=3613efc9 message="Sent HTTP response" http.span=5 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:09:17.763Z level=INFO run=3613efc9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=251 role=server
+timestamp=2026-12-22T04:09:17.764Z level=INFO run=3613efc9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=252 role=server
+timestamp=2026-12-22T04:09:17.764Z level=INFO run=3613efc9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=252 role=server
+timestamp=2026-12-22T04:09:17.765Z level=INFO run=3613efc9 message="watcher started" path=/tmp/verify-6WUHGL type=entries backend=node ignores=0 http.span=253 role=server
+timestamp=2026-12-22T04:09:17.766Z level=INFO run=3613efc9 message="watcher started" path=/tmp/verify-6WUHGL/u type=entries backend=node ignores=0 http.span=254 role=server
+timestamp=2026-12-22T04:09:17.802Z level=INFO run=3613efc9 message="watcher started" path=/tmp/verify-6WUHGL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=290 role=server
+timestamp=2026-12-22T04:09:17.813Z level=INFO run=3613efc9 message="location services booted" directory=/tmp/verify-6WUHGL/u workspaceID=undefined durationMs=169 http.span=301 role=server
+timestamp=2026-12-22T04:09:17.831Z level=INFO run=3613efc9 msg="loading plugin" id=SnarkyGhost/opencode-antdigital-maas-auth#c2420938ebb0edec030e1fddb28cad2d63ff4b33 entrypoint=file:///tmp/verify-6WUHGL/u/cache/opencode/npm/git-opencode-antdigital-maas-auth-7e2328ee748f/1797912555794/node_modules/opencode-antdigital-maas-auth/opencode.mjs http.span=319 role=server
+timestamp=2026-12-22T04:09:17.838Z level=WARN run=3613efc9 message="failed to load plugin" target=SnarkyGhost/opencode-antdigital-maas-auth#c2420938ebb0edec030e1fddb28cad2d63ff4b33 ref=err_60625c8e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=326 role=server

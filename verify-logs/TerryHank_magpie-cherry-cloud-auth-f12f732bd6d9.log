@@ -1,0 +1,50 @@
+spec: TerryHank/magpie-cherry-cloud-auth#f12f732bd6d9a27b50f9e7a29cdd97f484446381
+apiNames: TerryHank/magpie-cherry-cloud-auth, magpie-cherry-cloud-auth, terryhank/magpie-cherry-cloud-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-FvaCMk/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43605
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:08:53.253Z level=INFO run=58274939 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"TerryHank/magpie-cherry-cloud-auth#f12f732bd6d9a27b50f9e7a29cdd97f484446381\"]" role=cli
+timestamp=2026-12-22T04:08:54.542Z level=INFO run=6b99d7e2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43605\"]" role=cli
+timestamp=2026-12-22T04:08:54.801Z level=INFO run=6b99d7e2 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:08:54.832Z level=INFO run=6b99d7e2 message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
+timestamp=2026-12-22T04:08:54.866Z level=INFO run=6b99d7e2 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:08:55.213Z level=INFO run=6b99d7e2 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T04:08:55.214Z level=INFO run=6b99d7e2 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:08:55.214Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:08:55.214Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:08:55.215Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T04:08:55.247Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/.config/opencode type=directory backend=inotify ignores=6 http.span=114 role=server
+timestamp=2026-12-22T04:08:55.261Z level=INFO run=6b99d7e2 message="location services booted" directory=/tmp/verify-FvaCMk/u workspaceID=undefined durationMs=87 http.span=128 role=server
+timestamp=2026-12-22T04:08:55.277Z level=INFO run=6b99d7e2 msg="loading plugin" id=TerryHank/magpie-cherry-cloud-auth#f12f732bd6d9a27b50f9e7a29cdd97f484446381 entrypoint=file:///tmp/verify-FvaCMk/u/cache/opencode/npm/git-magpie-cherry-cloud-auth-74057b9e5cde/1797912534179/node_modules/magpie-cherry-cloud-auth/index.mjs http.span=144 role=server
+timestamp=2026-12-22T04:08:55.289Z level=WARN run=6b99d7e2 message="failed to load plugin" target=TerryHank/magpie-cherry-cloud-auth#f12f732bd6d9a27b50f9e7a29cdd97f484446381 ref=err_8a2e2855 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=156 role=server
+timestamp=2026-12-22T04:08:56.051Z level=ERROR run=6b99d7e2 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=918 role=server
+timestamp=2026-12-22T04:08:56.118Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:08:56.119Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:08:56.119Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:08:56.151Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:08:56.153Z level=INFO run=6b99d7e2 message="watcher started" path=/tmp/verify-FvaCMk/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:08:56.198Z level=INFO run=6b99d7e2 message=event event.id=evt_29bf02485001m1FikGciB8r1I5 event.created=1797912536197 event.type=provider.updated event.location.directory=/tmp/verify-FvaCMk/u event.location.workspaceID=undefined event.data={} http.span=1065 role=server
+timestamp=2026-12-22T04:08:56.275Z level=INFO run=6b99d7e2 message=event event.id=evt_29bf024d3001SoAIfWVJzoTJeA event.created=1797912536275 event.type=model.updated event.location.directory=/tmp/verify-FvaCMk/u event.location.workspaceID=undefined event.data={} http.span=1142 role=server
+timestamp=2026-12-22T04:08:56.314Z level=INFO run=6b99d7e2 message=event event.id=evt_29bf024fa001PshhQex9F7IHta event.created=1797912536314 event.type=agent.updated event.location.directory=/tmp/verify-FvaCMk/u event.location.workspaceID=undefined event.data={} http.span=1181 role=server
+timestamp=2026-12-22T04:08:56.320Z level=INFO run=6b99d7e2 message=event event.id=evt_29bf024fa002nANMW09P84e9j2 event.created=1797912536320 event.type=command.updated event.location.directory=/tmp/verify-FvaCMk/u event.location.workspaceID=undefined event.data={} http.span=1187 role=server
+timestamp=2026-12-22T04:08:56.586Z level=INFO run=6b99d7e2 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:08:56.586Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:08:56.586Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:08:56.589Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:08:56.589Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:08:56.591Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:08:56.624Z level=INFO run=6b99d7e2 message="watcher stopped" path=/etc type=entries http.span=1491 role=server
+timestamp=2026-12-22T04:08:56.624Z level=INFO run=6b99d7e2 message="watcher stopped" path=/ type=entries http.span=1491 role=server
+timestamp=2026-12-22T04:08:56.624Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp type=entries http.span=1491 role=server
+timestamp=2026-12-22T04:08:56.624Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk type=entries http.span=1491 role=server
+timestamp=2026-12-22T04:08:56.624Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u type=entries http.span=1491 role=server
+timestamp=2026-12-22T04:08:56.626Z level=INFO run=6b99d7e2 message="watcher stopped" path=/tmp/verify-FvaCMk/u/.config/opencode type=directory http.span=1493 role=server

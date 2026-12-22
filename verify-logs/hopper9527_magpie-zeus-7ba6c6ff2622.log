@@ -1,0 +1,25 @@
+spec: hopper9527/magpie-zeus#7ba6c6ff2622ebafd209bdd8472d6a4ee76fcf91
+apiNames: hopper9527/magpie-zeus, magpie-zeus
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-jttwCD/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40421
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:08:57.392Z level=INFO run=dd94f1e5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"hopper9527/magpie-zeus#7ba6c6ff2622ebafd209bdd8472d6a4ee76fcf91\"]" role=cli
+timestamp=2026-12-22T04:08:58.174Z level=INFO run=a4d5ebc9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40421\"]" role=cli
+timestamp=2026-12-22T04:08:58.487Z level=INFO run=a4d5ebc9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:08:58.521Z level=INFO run=a4d5ebc9 message="database schema bootstrap completed" migrations=79 durationMs=34 role=server
+timestamp=2026-12-22T04:08:58.714Z level=INFO run=a4d5ebc9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T04:08:58.714Z level=INFO run=a4d5ebc9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T04:08:58.715Z level=INFO run=a4d5ebc9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-22T04:08:58.715Z level=INFO run=a4d5ebc9 message="watcher started" path=/tmp/verify-jttwCD type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-22T04:08:58.715Z level=INFO run=a4d5ebc9 message="watcher started" path=/tmp/verify-jttwCD/u type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-22T04:08:58.738Z level=INFO run=a4d5ebc9 message="watcher started" path=/tmp/verify-jttwCD/u/.config/opencode type=directory backend=inotify ignores=6 http.span=128 role=server
+timestamp=2026-12-22T04:08:58.749Z level=INFO run=a4d5ebc9 message="location services booted" directory=/tmp/verify-jttwCD/u workspaceID=undefined durationMs=63 http.span=139 role=server
+timestamp=2026-12-22T04:08:58.754Z level=INFO run=a4d5ebc9 msg="loading plugin" id=hopper9527/magpie-zeus#7ba6c6ff2622ebafd209bdd8472d6a4ee76fcf91 entrypoint=file:///tmp/verify-jttwCD/u/cache/opencode/npm/git-magpie-zeus-1f8c2a18d5d1/1797912537926/node_modules/@hopper9527/opencode-zeus-api-auth/opencode.mjs http.span=144 role=server
+timestamp=2026-12-22T04:08:58.756Z level=WARN run=a4d5ebc9 message="failed to load plugin" target=hopper9527/magpie-zeus#7ba6c6ff2622ebafd209bdd8472d6a4ee76fcf91 ref=err_f31f0cfb cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=146 role=server

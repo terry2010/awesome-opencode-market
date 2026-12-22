@@ -1,0 +1,47 @@
+spec: tzhu240-bot/magpie-tokenrouter-auth#3ecb372b1cc7d4ddfa7fecb03403495414cacde9
+apiNames: tzhu240-bot/magpie-tokenrouter-auth, magpie-tokenrouter-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-iOhxWs/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46745
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:08:58.589Z level=INFO run=8ecd3824 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"tzhu240-bot/magpie-tokenrouter-auth#3ecb372b1cc7d4ddfa7fecb03403495414cacde9\"]" role=cli
+timestamp=2026-12-22T04:08:59.319Z level=INFO run=ec1a89ca message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46745\"]" role=cli
+timestamp=2026-12-22T04:08:59.645Z level=INFO run=ec1a89ca message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:08:59.672Z level=INFO run=ec1a89ca message="database schema bootstrap completed" migrations=79 durationMs=27 role=server
+timestamp=2026-12-22T04:08:59.987Z level=INFO run=ec1a89ca message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=212 role=server
+timestamp=2026-12-22T04:08:59.988Z level=INFO run=ec1a89ca message="watcher started" path=/ type=entries backend=node ignores=0 http.span=213 role=server
+timestamp=2026-12-22T04:08:59.990Z level=INFO run=ec1a89ca message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-22T04:08:59.990Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-22T04:08:59.991Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u type=entries backend=node ignores=0 http.span=216 role=server
+timestamp=2026-12-22T04:09:00.021Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/.config/opencode type=directory backend=inotify ignores=6 http.span=246 role=server
+timestamp=2026-12-22T04:09:00.045Z level=INFO run=ec1a89ca message="location services booted" directory=/tmp/verify-iOhxWs/u workspaceID=undefined durationMs=117 http.span=270 role=server
+timestamp=2026-12-22T04:09:00.078Z level=INFO run=ec1a89ca msg="loading plugin" id=tzhu240-bot/magpie-tokenrouter-auth#3ecb372b1cc7d4ddfa7fecb03403495414cacde9 entrypoint=file:///tmp/verify-iOhxWs/u/cache/opencode/npm/git-magpie-tokenrouter-auth-6e4e0d79620f/1797912538999/node_modules/tokenrouter-auth/index.mjs http.span=303 role=server
+timestamp=2026-12-22T04:09:00.085Z level=WARN run=ec1a89ca message="failed to load plugin" target=tzhu240-bot/magpie-tokenrouter-auth#3ecb372b1cc7d4ddfa7fecb03403495414cacde9 ref=err_341fe8d9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=310 role=server
+timestamp=2026-12-22T04:09:00.824Z level=ERROR run=ec1a89ca message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1049 role=server
+timestamp=2026-12-22T04:09:01.167Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.168Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.169Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.194Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.196Z level=INFO run=ec1a89ca message="watcher started" path=/tmp/verify-iOhxWs/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.240Z level=INFO run=ec1a89ca message=event event.id=evt_29bf03838001Ne6Rk9X8KjuwLf event.created=1797912541240 event.type=provider.updated event.location.directory=/tmp/verify-iOhxWs/u event.location.workspaceID=undefined event.data={} http.span=1465 role=server
+timestamp=2026-12-22T04:09:01.280Z level=INFO run=ec1a89ca message=event event.id=evt_29bf0385f001I8ptv1f867j4mE event.created=1797912541279 event.type=model.updated event.location.directory=/tmp/verify-iOhxWs/u event.location.workspaceID=undefined event.data={} http.span=1505 role=server
+timestamp=2026-12-22T04:09:01.303Z level=INFO run=ec1a89ca message=event event.id=evt_29bf03877001KNk6ZF5EJ2GJoi event.created=1797912541303 event.type=agent.updated event.location.directory=/tmp/verify-iOhxWs/u event.location.workspaceID=undefined event.data={} http.span=1528 role=server
+timestamp=2026-12-22T04:09:01.303Z level=INFO run=ec1a89ca message=event event.id=evt_29bf03877002b27aeYevDv9Dn4 event.created=1797912541303 event.type=command.updated event.location.directory=/tmp/verify-iOhxWs/u event.location.workspaceID=undefined event.data={} http.span=1528 role=server
+timestamp=2026-12-22T04:09:01.490Z level=INFO run=ec1a89ca message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:09:01.491Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:09:01.491Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:09:01.498Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:09:01.499Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:09:01.499Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:09:01.526Z level=INFO run=ec1a89ca message="watcher stopped" path=/etc type=entries http.span=1751 role=server
+timestamp=2026-12-22T04:09:01.526Z level=INFO run=ec1a89ca message="watcher stopped" path=/ type=entries http.span=1751 role=server
+timestamp=2026-12-22T04:09:01.526Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp type=entries http.span=1751 role=server
+timestamp=2026-12-22T04:09:01.526Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs type=entries http.span=1751 role=server
+timestamp=2026-12-22T04:09:01.526Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u type=entries http.span=1751 role=server
+timestamp=2026-12-22T04:09:01.528Z level=INFO run=ec1a89ca message="watcher stopped" path=/tmp/verify-iOhxWs/u/.config/opencode type=directory http.span=1753 role=server

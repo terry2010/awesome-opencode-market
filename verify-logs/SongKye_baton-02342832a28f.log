@@ -1,0 +1,38 @@
+spec: SongKye/baton#02342832a28f1bec4a122b117ed5456c8d07ff4e
+apiNames: SongKye/baton, baton, songkye/baton
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-KiJLPf/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40349
+[baton] listening on http://127.0.0.1:7420
+[baton] open  →  http://localhost:7420
+[baton] indexed 0 sessions in 5ms
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:08:55.508Z level=INFO run=d46d8453 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"SongKye/baton#02342832a28f1bec4a122b117ed5456c8d07ff4e\"]" role=cli
+timestamp=2026-12-22T04:09:01.109Z level=INFO run=4dab65a4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40349\"]" role=cli
+timestamp=2026-12-22T04:09:01.247Z level=INFO run=4dab65a4 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:09:01.265Z level=INFO run=4dab65a4 message="database schema bootstrap completed" migrations=79 durationMs=18 role=server
+timestamp=2026-12-22T04:09:01.381Z level=INFO run=4dab65a4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T04:09:01.381Z level=INFO run=4dab65a4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T04:09:01.382Z level=INFO run=4dab65a4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T04:09:01.382Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T04:09:01.382Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T04:09:01.398Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/.config/opencode type=directory backend=inotify ignores=6 http.span=86 role=server
+timestamp=2026-12-22T04:09:01.408Z level=INFO run=4dab65a4 message="location services booted" directory=/tmp/verify-KiJLPf/u workspaceID=undefined durationMs=52 http.span=96 role=server
+timestamp=2026-12-22T04:09:01.414Z level=INFO run=4dab65a4 msg="loading plugin" id=SongKye/baton#02342832a28f1bec4a122b117ed5456c8d07ff4e entrypoint=file:///tmp/verify-KiJLPf/u/cache/opencode/npm/git-baton-79956692108c/1797912540925/node_modules/baton/server/index.js http.span=102 role=server
+timestamp=2026-12-22T04:09:01.571Z level=WARN run=4dab65a4 message="failed to load plugin" target=SongKye/baton#02342832a28f1bec4a122b117ed5456c8d07ff4e ref=err_0d89991d cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=259 role=server
+timestamp=2026-12-22T04:09:01.926Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.926Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.927Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.948Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.949Z level=INFO run=4dab65a4 message="watcher started" path=/tmp/verify-KiJLPf/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:09:01.972Z level=INFO run=4dab65a4 message=event event.id=evt_29bf03b14001el1DDPgO5pQ8iB event.created=1797912541972 event.type=provider.updated event.location.directory=/tmp/verify-KiJLPf/u event.location.workspaceID=undefined event.data={} http.span=660 role=server
+timestamp=2026-12-22T04:09:01.989Z level=INFO run=4dab65a4 message=event event.id=evt_29bf03b25001IMqlb4YIxpaxH5 event.created=1797912541989 event.type=model.updated event.location.directory=/tmp/verify-KiJLPf/u event.location.workspaceID=undefined event.data={} http.span=677 role=server
+timestamp=2026-12-22T04:09:01.996Z level=INFO run=4dab65a4 message=event event.id=evt_29bf03b2c001vW0HEsBs0BoDG8 event.created=1797912541996 event.type=agent.updated event.location.directory=/tmp/verify-KiJLPf/u event.location.workspaceID=undefined event.data={} http.span=684 role=server
+timestamp=2026-12-22T04:09:01.996Z level=INFO run=4dab65a4 message=event event.id=evt_29bf03b2c002zSrrFWJEIMKMGJ event.created=1797912541996 event.type=command.updated event.location.directory=/tmp/verify-KiJLPf/u event.location.workspaceID=undefined event.data={} http.span=684 role=server
+timestamp=2026-12-22T04:09:02.058Z level=ERROR run=4dab65a4 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=746 role=server
