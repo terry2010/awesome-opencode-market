@@ -1,0 +1,48 @@
+spec: @aerovato/operator-opencode@1.1.1
+apiNames: @aerovato/operator-opencode, operator-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vSoPtC/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34877
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:50:51.508Z level=INFO run=9eb3c5be message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@aerovato/operator-opencode@1.1.1\"]" role=cli
+timestamp=2026-12-22T10:50:55.656Z level=INFO run=d6c092a3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34877\"]" role=cli
+timestamp=2026-12-22T10:50:55.816Z level=INFO run=d6c092a3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:50:55.826Z level=INFO run=d6c092a3 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T10:50:55.832Z level=INFO run=d6c092a3 message="database schema bootstrap completed" migrations=79 durationMs=16 role=server
+timestamp=2026-12-22T10:50:56.164Z level=INFO run=d6c092a3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-22T10:50:56.164Z level=INFO run=d6c092a3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-22T10:50:56.165Z level=INFO run=d6c092a3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T10:50:56.165Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T10:50:56.165Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T10:50:56.183Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/.config/opencode type=directory backend=inotify ignores=6 http.span=94 role=server
+timestamp=2026-12-22T10:50:56.201Z level=INFO run=d6c092a3 message="location services booted" directory=/tmp/verify-vSoPtC/u workspaceID=undefined durationMs=64 http.span=112 role=server
+timestamp=2026-12-22T10:50:56.213Z level=INFO run=d6c092a3 msg="loading plugin" id=@aerovato/operator-opencode@1.1.1 entrypoint=file:///tmp/verify-vSoPtC/u/cache/opencode/npm/@aerovato/operator-opencode@1.1.1/1797936655423/node_modules/@aerovato/operator-opencode/dist/index.js http.span=124 role=server
+timestamp=2026-12-22T10:50:56.248Z level=WARN run=d6c092a3 message="failed to load plugin" target=@aerovato/operator-opencode@1.1.1 ref=err_3ca3b25a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=159 role=server
+timestamp=2026-12-22T10:50:56.745Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:50:56.746Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:50:56.746Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:50:56.765Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:50:56.767Z level=INFO run=d6c092a3 message="watcher started" path=/tmp/verify-vSoPtC/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:50:56.787Z level=INFO run=d6c092a3 message=event event.id=evt_29d603193001YWvxBpYv0k5u78 event.created=1797936656787 event.type=provider.updated event.location.directory=/tmp/verify-vSoPtC/u event.location.workspaceID=undefined event.data={} http.span=698 role=server
+timestamp=2026-12-22T10:50:56.806Z level=INFO run=d6c092a3 message=event event.id=evt_29d6031a6001AD0KroL4yEXgwq event.created=1797936656806 event.type=model.updated event.location.directory=/tmp/verify-vSoPtC/u event.location.workspaceID=undefined event.data={} http.span=717 role=server
+timestamp=2026-12-22T10:50:56.823Z level=INFO run=d6c092a3 message=event event.id=evt_29d6031b7001zr15AEpsarjcS2 event.created=1797936656823 event.type=agent.updated event.location.directory=/tmp/verify-vSoPtC/u event.location.workspaceID=undefined event.data={} http.span=734 role=server
+timestamp=2026-12-22T10:50:56.824Z level=INFO run=d6c092a3 message=event event.id=evt_29d6031b8001axRNwXnalXyy52 event.created=1797936656824 event.type=command.updated event.location.directory=/tmp/verify-vSoPtC/u event.location.workspaceID=undefined event.data={} http.span=735 role=server
+timestamp=2026-12-22T10:50:57.036Z level=ERROR run=d6c092a3 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=947 role=server
+timestamp=2026-12-22T10:50:57.082Z level=INFO run=d6c092a3 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:50:57.082Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:50:57.082Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:50:57.092Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:50:57.093Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:50:57.093Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:50:57.129Z level=INFO run=d6c092a3 message="watcher stopped" path=/etc type=entries http.span=1040 role=server
+timestamp=2026-12-22T10:50:57.129Z level=INFO run=d6c092a3 message="watcher stopped" path=/ type=entries http.span=1040 role=server
+timestamp=2026-12-22T10:50:57.129Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp type=entries http.span=1040 role=server
+timestamp=2026-12-22T10:50:57.129Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC type=entries http.span=1040 role=server
+timestamp=2026-12-22T10:50:57.129Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u type=entries http.span=1040 role=server
+timestamp=2026-12-22T10:50:57.134Z level=INFO run=d6c092a3 message="watcher stopped" path=/tmp/verify-vSoPtC/u/.config/opencode type=directory http.span=1045 role=server

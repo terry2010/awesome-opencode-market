@@ -1,0 +1,27 @@
+spec: @yinxe/opencode-tui-usage@1.0.5
+apiNames: @yinxe/opencode-tui-usage, opencode-tui-usage
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-kQq3m4/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46693
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:50:48.830Z level=INFO run=bbba179e message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@yinxe/opencode-tui-usage@1.0.5\"]" role=cli
+timestamp=2026-12-22T10:50:57.341Z level=INFO run=966912a7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46693\"]" role=cli
+timestamp=2026-12-22T10:50:57.642Z level=INFO run=966912a7 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:50:57.674Z level=INFO run=966912a7 message="database schema bootstrap completed" migrations=79 durationMs=32 role=server
+timestamp=2026-12-22T10:50:57.819Z level=INFO run=966912a7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T10:50:57.819Z level=INFO run=966912a7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T10:50:57.820Z level=INFO run=966912a7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-22T10:50:57.820Z level=INFO run=966912a7 message="watcher started" path=/tmp/verify-kQq3m4 type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-22T10:50:57.821Z level=INFO run=966912a7 message="watcher started" path=/tmp/verify-kQq3m4/u type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-22T10:50:57.847Z level=INFO run=966912a7 message="watcher started" path=/tmp/verify-kQq3m4/u/.config/opencode type=directory backend=inotify ignores=6 http.span=98 role=server
+timestamp=2026-12-22T10:50:57.855Z level=INFO run=966912a7 message="location services booted" directory=/tmp/verify-kQq3m4/u workspaceID=undefined durationMs=66 http.span=106 role=server
+timestamp=2026-12-22T10:50:57.868Z level=INFO run=966912a7 msg="loading plugin" id=@yinxe/opencode-tui-usage@1.0.5 entrypoint=file:///tmp/verify-kQq3m4/u/cache/opencode/npm/@yinxe/opencode-tui-usage@1.0.5/1797936656931/node_modules/@yinxe/opencode-tui-usage/dist/index.js http.span=119 role=server
+timestamp=2026-12-22T10:50:57.882Z level=WARN run=966912a7 message="failed to load plugin" target=@yinxe/opencode-tui-usage@1.0.5 ref=err_1fdf54eb cause="Cause([Die(ResolveMessage: Cannot find package 'react' imported from /tmp/verify-kQq3m4/u/cache/opencode/npm/@yinxe/opencode-tui-usage@1.0.5/1797936656931/node_modules/@yinxe/opencode-tui-usage/dist/balance-view.jsx)])" http.span=133 role=server
