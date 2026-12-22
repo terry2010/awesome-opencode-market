@@ -3,46 +3,24 @@ apiNames: @gloomybrain/opencode-trino, opencode-trino
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-zwAnp2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-RvvqMR/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:46161
+server listening on http://127.0.0.1:42449
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T10:50:31.362Z level=INFO run=390c0898 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@gloomybrain/opencode-trino@0.3.0\"]" role=cli
-timestamp=2026-12-22T10:50:38.497Z level=INFO run=77ed430f message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46161\"]" role=cli
-timestamp=2026-12-22T10:50:38.829Z level=INFO run=77ed430f message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-22T10:50:38.859Z level=INFO run=77ed430f message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T10:50:38.908Z level=INFO run=77ed430f message="database schema bootstrap completed" migrations=79 durationMs=49 role=server
-timestamp=2026-12-22T10:50:39.320Z level=INFO run=77ed430f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=187 role=server
-timestamp=2026-12-22T10:50:39.322Z level=INFO run=77ed430f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=189 role=server
-timestamp=2026-12-22T10:50:39.323Z level=INFO run=77ed430f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=190 role=server
-timestamp=2026-12-22T10:50:39.325Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2 type=entries backend=node ignores=0 http.span=192 role=server
-timestamp=2026-12-22T10:50:39.326Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u type=entries backend=node ignores=0 http.span=193 role=server
-timestamp=2026-12-22T10:50:39.365Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=232 role=server
-timestamp=2026-12-22T10:50:39.381Z level=INFO run=77ed430f message="location services booted" directory=/tmp/verify-zwAnp2/u workspaceID=undefined durationMs=162 http.span=248 role=server
-timestamp=2026-12-22T10:50:39.395Z level=INFO run=77ed430f msg="loading plugin" id=@gloomybrain/opencode-trino@0.3.0 entrypoint=file:///tmp/verify-zwAnp2/u/cache/opencode/npm/@gloomybrain/opencode-trino@0.3.0/1797936637985/node_modules/@gloomybrain/opencode-trino/trino/index.js http.span=262 role=server
-timestamp=2026-12-22T10:50:40.368Z level=ERROR run=77ed430f message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1235 role=server
-timestamp=2026-12-22T10:50:40.640Z level=WARN run=77ed430f message="failed to load plugin" plugin.id=trino cause="Cause([Die(Error: Set the Trino server URL in plugin options)])" http.span=1507 role=server
-timestamp=2026-12-22T10:50:40.647Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:50:40.649Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:50:40.650Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:50:40.719Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:50:40.723Z level=INFO run=77ed430f message="watcher started" path=/tmp/verify-zwAnp2/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:50:40.812Z level=INFO run=77ed430f message=event event.id=evt_29d5ff32c0018MNSA6ku3Ez9Ii event.created=1797936640812 event.type=provider.updated event.location.directory=/tmp/verify-zwAnp2/u event.location.workspaceID=undefined event.data={} http.span=1679 role=server
-timestamp=2026-12-22T10:50:40.904Z level=INFO run=77ed430f message=event event.id=evt_29d5ff388001bJ5W2NVjP1PZe4 event.created=1797936640904 event.type=model.updated event.location.directory=/tmp/verify-zwAnp2/u event.location.workspaceID=undefined event.data={} http.span=1771 role=server
-timestamp=2026-12-22T10:50:40.939Z level=INFO run=77ed430f message=event event.id=evt_29d5ff3ab001lhQiR2Sc7SRi4g event.created=1797936640939 event.type=agent.updated event.location.directory=/tmp/verify-zwAnp2/u event.location.workspaceID=undefined event.data={} http.span=1806 role=server
-timestamp=2026-12-22T10:50:40.940Z level=INFO run=77ed430f message=event event.id=evt_29d5ff3ac001D3mUk6RYQjguey event.created=1797936640940 event.type=command.updated event.location.directory=/tmp/verify-zwAnp2/u event.location.workspaceID=undefined event.data={} http.span=1807 role=server
-timestamp=2026-12-22T10:50:41.246Z level=INFO run=77ed430f message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T10:50:41.246Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T10:50:41.247Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T10:50:41.252Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T10:50:41.252Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T10:50:41.253Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T10:50:41.312Z level=INFO run=77ed430f message="watcher stopped" path=/etc type=entries http.span=2179 role=server
-timestamp=2026-12-22T10:50:41.313Z level=INFO run=77ed430f message="watcher stopped" path=/ type=entries http.span=2180 role=server
-timestamp=2026-12-22T10:50:41.313Z level=INFO run=77ed430f message="watcher stopped" path=/tmp type=entries http.span=2180 role=server
-timestamp=2026-12-22T10:50:41.313Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2 type=entries http.span=2180 role=server
-timestamp=2026-12-22T10:50:41.313Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u type=entries http.span=2180 role=server
-timestamp=2026-12-22T10:50:41.317Z level=INFO run=77ed430f message="watcher stopped" path=/tmp/verify-zwAnp2/u/.config/opencode type=directory http.span=2184 role=server
+timestamp=2026-12-22T10:54:12.456Z level=INFO run=d34450dc message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@gloomybrain/opencode-trino@0.3.0\"]" role=cli
+timestamp=2026-12-22T10:54:16.977Z level=INFO run=e7f567e3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"42449\"]" role=cli
+timestamp=2026-12-22T10:54:17.497Z level=INFO run=e7f567e3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:54:17.674Z level=INFO run=e7f567e3 message="database schema bootstrap completed" migrations=79 durationMs=178 role=server
+timestamp=2026-12-22T10:54:17.771Z level=INFO run=e7f567e3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=54 role=server
+timestamp=2026-12-22T10:54:17.771Z level=INFO run=e7f567e3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=54 role=server
+timestamp=2026-12-22T10:54:17.772Z level=INFO run=e7f567e3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-22T10:54:17.772Z level=INFO run=e7f567e3 message="watcher started" path=/tmp/verify-RvvqMR type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-22T10:54:17.772Z level=INFO run=e7f567e3 message="watcher started" path=/tmp/verify-RvvqMR/u type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-22T10:54:17.786Z level=INFO run=e7f567e3 message="watcher started" path=/tmp/verify-RvvqMR/u/.config/opencode type=directory backend=inotify ignores=6 http.span=69 role=server
+timestamp=2026-12-22T10:54:17.790Z level=INFO run=e7f567e3 message="location services booted" directory=/tmp/verify-RvvqMR/u workspaceID=undefined durationMs=47 http.span=73 role=server
+timestamp=2026-12-22T10:54:17.799Z level=INFO run=e7f567e3 msg="loading plugin" id=@gloomybrain/opencode-trino@0.3.0 entrypoint=file:///tmp/verify-RvvqMR/u/cache/opencode/npm/@gloomybrain/opencode-trino@0.3.0/1797936856800/node_modules/@gloomybrain/opencode-trino/trino/index.js http.span=82 role=server

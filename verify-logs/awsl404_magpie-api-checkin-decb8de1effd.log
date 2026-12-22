@@ -1,0 +1,47 @@
+spec: awsl404/magpie-api-checkin#decb8de1effd2bedc8e9ed0dbbcb8a8ab639cfbe
+apiNames: awsl404/magpie-api-checkin, magpie-api-checkin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-GQATAR/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34865
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:54:36.007Z level=INFO run=cd75ae84 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"awsl404/magpie-api-checkin#decb8de1effd2bedc8e9ed0dbbcb8a8ab639cfbe\"]" role=cli
+timestamp=2026-12-22T10:54:37.206Z level=INFO run=0c0ed51d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34865\"]" role=cli
+timestamp=2026-12-22T10:54:37.547Z level=INFO run=0c0ed51d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:54:37.605Z level=INFO run=0c0ed51d message="database schema bootstrap completed" migrations=79 durationMs=58 role=server
+timestamp=2026-12-22T10:54:37.946Z level=INFO run=0c0ed51d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=192 role=server
+timestamp=2026-12-22T10:54:37.948Z level=INFO run=0c0ed51d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=194 role=server
+timestamp=2026-12-22T10:54:37.949Z level=INFO run=0c0ed51d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=195 role=server
+timestamp=2026-12-22T10:54:37.950Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR type=entries backend=node ignores=0 http.span=196 role=server
+timestamp=2026-12-22T10:54:37.950Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u type=entries backend=node ignores=0 http.span=196 role=server
+timestamp=2026-12-22T10:54:37.988Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/.config/opencode type=directory backend=inotify ignores=6 http.span=234 role=server
+timestamp=2026-12-22T10:54:38.014Z level=INFO run=0c0ed51d message="location services booted" directory=/tmp/verify-GQATAR/u workspaceID=undefined durationMs=159 http.span=260 role=server
+timestamp=2026-12-22T10:54:38.100Z level=INFO run=0c0ed51d msg="loading plugin" id=awsl404/magpie-api-checkin#decb8de1effd2bedc8e9ed0dbbcb8a8ab639cfbe entrypoint=file:///tmp/verify-GQATAR/u/cache/opencode/npm/git-magpie-api-checkin-f36fde825686/1797936876799/node_modules/magpie-api-checkin/index.mjs http.span=346 role=server
+timestamp=2026-12-22T10:54:38.122Z level=WARN run=0c0ed51d message="failed to load plugin" target=awsl404/magpie-api-checkin#decb8de1effd2bedc8e9ed0dbbcb8a8ab639cfbe ref=err_1fdd5127 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=368 role=server
+timestamp=2026-12-22T10:54:39.194Z level=ERROR run=0c0ed51d message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1440 role=server
+timestamp=2026-12-22T10:54:39.465Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:39.467Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:39.470Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:39.521Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:39.525Z level=INFO run=0c0ed51d message="watcher started" path=/tmp/verify-GQATAR/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:39.562Z level=INFO run=0c0ed51d message=event event.id=evt_29d6397c9001CV3sI60IbKIL0A event.created=1797936879561 event.type=provider.updated event.location.directory=/tmp/verify-GQATAR/u event.location.workspaceID=undefined event.data={} http.span=1808 role=server
+timestamp=2026-12-22T10:54:39.605Z level=INFO run=0c0ed51d message=event event.id=evt_29d6397f5001wMECEB1NS6B7AK event.created=1797936879605 event.type=model.updated event.location.directory=/tmp/verify-GQATAR/u event.location.workspaceID=undefined event.data={} http.span=1851 role=server
+timestamp=2026-12-22T10:54:39.619Z level=INFO run=0c0ed51d message=event event.id=evt_29d639803001fwK26EO7WMF8wt event.created=1797936879619 event.type=agent.updated event.location.directory=/tmp/verify-GQATAR/u event.location.workspaceID=undefined event.data={} http.span=1865 role=server
+timestamp=2026-12-22T10:54:39.620Z level=INFO run=0c0ed51d message=event event.id=evt_29d639804001jErxjqbyGhBoxA event.created=1797936879620 event.type=command.updated event.location.directory=/tmp/verify-GQATAR/u event.location.workspaceID=undefined event.data={} http.span=1866 role=server
+timestamp=2026-12-22T10:54:39.836Z level=INFO run=0c0ed51d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:54:39.837Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:54:39.837Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:54:39.859Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:54:39.859Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:54:39.859Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:54:39.926Z level=INFO run=0c0ed51d message="watcher stopped" path=/etc type=entries http.span=2172 role=server
+timestamp=2026-12-22T10:54:39.926Z level=INFO run=0c0ed51d message="watcher stopped" path=/ type=entries http.span=2172 role=server
+timestamp=2026-12-22T10:54:39.927Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp type=entries http.span=2173 role=server
+timestamp=2026-12-22T10:54:39.927Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR type=entries http.span=2173 role=server
+timestamp=2026-12-22T10:54:39.927Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u type=entries http.span=2173 role=server
+timestamp=2026-12-22T10:54:39.945Z level=INFO run=0c0ed51d message="watcher stopped" path=/tmp/verify-GQATAR/u/.config/opencode type=directory http.span=2191 role=server

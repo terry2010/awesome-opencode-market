@@ -1,0 +1,48 @@
+spec: anton1615/magpie-dify#5c993ce88e333a9fe180d1556d7190d9315ebbda
+apiNames: anton1615/magpie-dify, magpie-dify
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vgAadp/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45837
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:54:25.945Z level=INFO run=c2b706b2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"anton1615/magpie-dify#5c993ce88e333a9fe180d1556d7190d9315ebbda\"]" role=cli
+timestamp=2026-12-22T10:54:27.097Z level=INFO run=b38b4a87 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45837\"]" role=cli
+timestamp=2026-12-22T10:54:27.455Z level=INFO run=b38b4a87 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:54:27.486Z level=INFO run=b38b4a87 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T10:54:27.501Z level=INFO run=b38b4a87 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-22T10:54:27.930Z level=INFO run=b38b4a87 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-22T10:54:27.931Z level=INFO run=b38b4a87 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-22T10:54:27.931Z level=INFO run=b38b4a87 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=161 role=server
+timestamp=2026-12-22T10:54:27.932Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp type=entries backend=node ignores=0 http.span=162 role=server
+timestamp=2026-12-22T10:54:27.932Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u type=entries backend=node ignores=0 http.span=162 role=server
+timestamp=2026-12-22T10:54:27.981Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/.config/opencode type=directory backend=inotify ignores=6 http.span=211 role=server
+timestamp=2026-12-22T10:54:27.996Z level=INFO run=b38b4a87 message="location services booted" directory=/tmp/verify-vgAadp/u workspaceID=undefined durationMs=140 http.span=226 role=server
+timestamp=2026-12-22T10:54:28.017Z level=INFO run=b38b4a87 msg="loading plugin" id=anton1615/magpie-dify#5c993ce88e333a9fe180d1556d7190d9315ebbda entrypoint=file:///tmp/verify-vgAadp/u/cache/opencode/npm/git-magpie-dify-158c4d9cb04b/1797936866696/node_modules/magpie-dify/index.mjs http.span=247 role=server
+timestamp=2026-12-22T10:54:28.028Z level=WARN run=b38b4a87 message="failed to load plugin" target=anton1615/magpie-dify#5c993ce88e333a9fe180d1556d7190d9315ebbda ref=err_568ca920 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=258 role=server
+timestamp=2026-12-22T10:54:28.561Z level=ERROR run=b38b4a87 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=791 role=server
+timestamp=2026-12-22T10:54:29.025Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:29.029Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:29.030Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:29.111Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:29.118Z level=INFO run=b38b4a87 message="watcher started" path=/tmp/verify-vgAadp/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:54:29.167Z level=INFO run=b38b4a87 message=event event.id=evt_29d636f2f001aBsGqTyOqjGgiS event.created=1797936869167 event.type=provider.updated event.location.directory=/tmp/verify-vgAadp/u event.location.workspaceID=undefined event.data={} http.span=1397 role=server
+timestamp=2026-12-22T10:54:29.248Z level=INFO run=b38b4a87 message=event event.id=evt_29d636f80001CrpAxFg8KdtHUA event.created=1797936869248 event.type=model.updated event.location.directory=/tmp/verify-vgAadp/u event.location.workspaceID=undefined event.data={} http.span=1478 role=server
+timestamp=2026-12-22T10:54:29.306Z level=INFO run=b38b4a87 message=event event.id=evt_29d636fba001UUCiKrEvho9dzo event.created=1797936869306 event.type=agent.updated event.location.directory=/tmp/verify-vgAadp/u event.location.workspaceID=undefined event.data={} http.span=1536 role=server
+timestamp=2026-12-22T10:54:29.307Z level=INFO run=b38b4a87 message=event event.id=evt_29d636fba002WfKS885whMyDPK event.created=1797936869307 event.type=command.updated event.location.directory=/tmp/verify-vgAadp/u event.location.workspaceID=undefined event.data={} http.span=1537 role=server
+timestamp=2026-12-22T10:54:29.634Z level=INFO run=b38b4a87 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:54:29.634Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:54:29.638Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:54:29.671Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:54:29.671Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:54:29.674Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:54:29.743Z level=INFO run=b38b4a87 message="watcher stopped" path=/etc type=entries http.span=1973 role=server
+timestamp=2026-12-22T10:54:29.743Z level=INFO run=b38b4a87 message="watcher stopped" path=/ type=entries http.span=1973 role=server
+timestamp=2026-12-22T10:54:29.743Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp type=entries http.span=1973 role=server
+timestamp=2026-12-22T10:54:29.744Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp type=entries http.span=1974 role=server
+timestamp=2026-12-22T10:54:29.744Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u type=entries http.span=1974 role=server
+timestamp=2026-12-22T10:54:29.752Z level=INFO run=b38b4a87 message="watcher stopped" path=/tmp/verify-vgAadp/u/.config/opencode type=directory http.span=1982 role=server
