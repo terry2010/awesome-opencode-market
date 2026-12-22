@@ -1,0 +1,31 @@
+spec: usemycontext/opencode-plugin#e847f4866052a812f7fc96541d7efd73b791e98a
+apiNames: usemycontext/opencode-plugin, opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-RLprLU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45657
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.1s  layer @opencode/Worktree releasing
+  0.1s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer @opencode/LocationLifecycle releasing
+  0.0s  layer @opencode/Permission releasing
+  0.0s  layer @opencode/Config releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:13:12.443Z level=INFO run=8ab9a162 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"usemycontext/opencode-plugin#e847f4866052a812f7fc96541d7efd73b791e98a\"]" role=cli
+timestamp=2026-12-22T04:13:13.009Z level=INFO run=aedf939d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45657\"]" role=cli
+timestamp=2026-12-22T04:13:13.272Z level=INFO run=aedf939d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:13:13.297Z level=INFO run=aedf939d message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-22T04:13:13.611Z level=INFO run=aedf939d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=183 role=server
+timestamp=2026-12-22T04:13:13.611Z level=INFO run=aedf939d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=183 role=server
+timestamp=2026-12-22T04:13:13.612Z level=INFO run=aedf939d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=184 role=server
+timestamp=2026-12-22T04:13:13.615Z level=INFO run=aedf939d message="watcher started" path=/tmp/verify-RLprLU type=entries backend=node ignores=0 http.span=187 role=server
+timestamp=2026-12-22T04:13:13.616Z level=INFO run=aedf939d message="watcher started" path=/tmp/verify-RLprLU/u type=entries backend=node ignores=0 http.span=188 role=server
+timestamp=2026-12-22T04:13:13.664Z level=INFO run=aedf939d message="watcher started" path=/tmp/verify-RLprLU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=236 role=server
+timestamp=2026-12-22T04:13:13.685Z level=INFO run=aedf939d message="location services booted" directory=/tmp/verify-RLprLU/u workspaceID=undefined durationMs=166 http.span=257 role=server
+timestamp=2026-12-22T04:13:13.716Z level=INFO run=aedf939d msg="loading plugin" id=usemycontext/opencode-plugin#e847f4866052a812f7fc96541d7efd73b791e98a entrypoint=file:///tmp/verify-RLprLU/u/cache/opencode/npm/git-opencode-plugin-09e6d50f56bd/1797912792745/node_modules/opencode-usemycontext/index.js http.span=288 role=server
+timestamp=2026-12-22T04:13:13.724Z level=WARN run=aedf939d message="failed to load plugin" target=usemycontext/opencode-plugin#e847f4866052a812f7fc96541d7efd73b791e98a ref=err_0c6f8b05 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=296 role=server

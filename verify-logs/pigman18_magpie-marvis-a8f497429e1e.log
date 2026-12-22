@@ -1,0 +1,23 @@
+spec: pigman18/magpie-marvis#a8f497429e1e37895c8c905282f81aef30832573
+apiNames: pigman18/magpie-marvis, magpie-marvis
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-VNoTSf/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36135
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:12:25.496Z level=INFO run=eb75f5ad message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"pigman18/magpie-marvis#a8f497429e1e37895c8c905282f81aef30832573\"]" role=cli
+timestamp=2026-12-22T04:12:26.894Z level=INFO run=78f4255d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36135\"]" role=cli
+timestamp=2026-12-22T04:12:27.406Z level=INFO run=78f4255d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:12:27.678Z level=INFO run=78f4255d message="database schema bootstrap completed" migrations=79 durationMs=272 role=server
+timestamp=2026-12-22T04:12:27.867Z level=INFO run=78f4255d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2026-12-22T04:12:27.868Z level=INFO run=78f4255d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T04:12:27.869Z level=INFO run=78f4255d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T04:12:27.869Z level=INFO run=78f4255d message="watcher started" path=/tmp/verify-VNoTSf type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T04:12:27.870Z level=INFO run=78f4255d message="watcher started" path=/tmp/verify-VNoTSf/u type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T04:12:27.898Z level=INFO run=78f4255d message="watcher started" path=/tmp/verify-VNoTSf/u/.config/opencode type=directory backend=inotify ignores=6 http.span=147 role=server
+timestamp=2026-12-22T04:12:27.904Z level=INFO run=78f4255d message="location services booted" directory=/tmp/verify-VNoTSf/u workspaceID=undefined durationMs=101 http.span=153 role=server
