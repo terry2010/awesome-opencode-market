@@ -1,0 +1,27 @@
+spec: @fencesandbox/opencode-fence@0.1.1
+apiNames: @fencesandbox/opencode-fence, opencode-fence
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-fSba4I/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44955
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:59:03.704Z level=INFO run=f006a338 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@fencesandbox/opencode-fence@0.1.1\"]" role=cli
+timestamp=2026-12-22T03:59:08.476Z level=INFO run=5ce4b480 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44955\"]" role=cli
+timestamp=2026-12-22T03:59:08.803Z level=INFO run=5ce4b480 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:59:08.844Z level=INFO run=5ce4b480 message="database schema bootstrap completed" migrations=79 durationMs=40 role=server
+timestamp=2026-12-22T03:59:09.077Z level=INFO run=5ce4b480 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:59:09.078Z level=INFO run=5ce4b480 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T03:59:09.078Z level=INFO run=5ce4b480 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T03:59:09.079Z level=INFO run=5ce4b480 message="watcher started" path=/tmp/verify-fSba4I type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T03:59:09.080Z level=INFO run=5ce4b480 message="watcher started" path=/tmp/verify-fSba4I/u type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T03:59:09.112Z level=INFO run=5ce4b480 message="watcher started" path=/tmp/verify-fSba4I/u/.config/opencode type=directory backend=inotify ignores=6 http.span=136 role=server
+timestamp=2026-12-22T03:59:09.128Z level=INFO run=5ce4b480 message="location services booted" directory=/tmp/verify-fSba4I/u workspaceID=undefined durationMs=94 http.span=152 role=server
+timestamp=2026-12-22T03:59:09.137Z level=INFO run=5ce4b480 msg="loading plugin" id=@fencesandbox/opencode-fence@0.1.1 entrypoint=file:///tmp/verify-fSba4I/u/cache/opencode/npm/@fencesandbox/opencode-fence@0.1.1/1797911948192/node_modules/@fencesandbox/opencode-fence/dist/index.js http.span=161 role=server
+timestamp=2026-12-22T03:59:09.139Z level=WARN run=5ce4b480 message="failed to load plugin" target=@fencesandbox/opencode-fence@0.1.1 ref=err_5849fe66 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=163 role=server

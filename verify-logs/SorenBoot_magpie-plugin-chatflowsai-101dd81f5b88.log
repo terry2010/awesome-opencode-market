@@ -1,0 +1,48 @@
+spec: SorenBoot/magpie-plugin-chatflowsai#101dd81f5b8861ecfe18141421bece7a4cfb11ad
+apiNames: SorenBoot/magpie-plugin-chatflowsai, magpie-plugin-chatflowsai, sorenboot/magpie-plugin-chatflowsai
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ERtxGZ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44577
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:58:41.913Z level=INFO run=fd903e91 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"SorenBoot/magpie-plugin-chatflowsai#101dd81f5b8861ecfe18141421bece7a4cfb11ad\"]" role=cli
+timestamp=2026-12-22T03:58:43.451Z level=INFO run=a4fd65e3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44577\"]" role=cli
+timestamp=2026-12-22T03:58:43.803Z level=INFO run=a4fd65e3 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:58:43.836Z level=INFO run=a4fd65e3 message="database schema bootstrap completed" migrations=79 durationMs=33 role=server
+timestamp=2026-12-22T03:58:43.857Z level=INFO run=a4fd65e3 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:58:44.307Z level=INFO run=a4fd65e3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=170 role=server
+timestamp=2026-12-22T03:58:44.307Z level=INFO run=a4fd65e3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=170 role=server
+timestamp=2026-12-22T03:58:44.308Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=171 role=server
+timestamp=2026-12-22T03:58:44.308Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ type=entries backend=node ignores=0 http.span=171 role=server
+timestamp=2026-12-22T03:58:44.309Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T03:58:44.360Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=223 role=server
+timestamp=2026-12-22T03:58:44.374Z level=INFO run=a4fd65e3 message="location services booted" directory=/tmp/verify-ERtxGZ/u workspaceID=undefined durationMs=170 http.span=237 role=server
+timestamp=2026-12-22T03:58:44.404Z level=INFO run=a4fd65e3 msg="loading plugin" id=SorenBoot/magpie-plugin-chatflowsai#101dd81f5b8861ecfe18141421bece7a4cfb11ad entrypoint=file:///tmp/verify-ERtxGZ/u/cache/opencode/npm/git-magpie-plugin-chatflowsai-e37738a80c60/1797911923018/node_modules/magpie-plugin-chatflowsai/index.mjs http.span=267 role=server
+timestamp=2026-12-22T03:58:44.411Z level=WARN run=a4fd65e3 message="failed to load plugin" target=SorenBoot/magpie-plugin-chatflowsai#101dd81f5b8861ecfe18141421bece7a4cfb11ad ref=err_a59f2d4e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=274 role=server
+timestamp=2026-12-22T03:58:45.188Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.194Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.194Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.201Z level=ERROR run=a4fd65e3 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1064 role=server
+timestamp=2026-12-22T03:58:45.231Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.232Z level=INFO run=a4fd65e3 message="watcher started" path=/tmp/verify-ERtxGZ/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.271Z level=INFO run=a4fd65e3 message=event event.id=evt_29be6d217001oHDmt7ImzcHLkm event.created=1797911925271 event.type=provider.updated event.location.directory=/tmp/verify-ERtxGZ/u event.location.workspaceID=undefined event.data={} http.span=1134 role=server
+timestamp=2026-12-22T03:58:45.306Z level=INFO run=a4fd65e3 message=event event.id=evt_29be6d23a001kX0vZ30GVx6LAj event.created=1797911925306 event.type=model.updated event.location.directory=/tmp/verify-ERtxGZ/u event.location.workspaceID=undefined event.data={} http.span=1169 role=server
+timestamp=2026-12-22T03:58:45.321Z level=INFO run=a4fd65e3 message=event event.id=evt_29be6d249001KaWoqpAtLqx1xa event.created=1797911925321 event.type=agent.updated event.location.directory=/tmp/verify-ERtxGZ/u event.location.workspaceID=undefined event.data={} http.span=1184 role=server
+timestamp=2026-12-22T03:58:45.322Z level=INFO run=a4fd65e3 message=event event.id=evt_29be6d24a001NjR00PDWOC5KIH event.created=1797911925322 event.type=command.updated event.location.directory=/tmp/verify-ERtxGZ/u event.location.workspaceID=undefined event.data={} http.span=1185 role=server
+timestamp=2026-12-22T03:58:45.648Z level=INFO run=a4fd65e3 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:58:45.648Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:58:45.648Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:58:45.651Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:58:45.651Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:58:45.651Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:58:45.715Z level=INFO run=a4fd65e3 message="watcher stopped" path=/etc type=entries http.span=1578 role=server
+timestamp=2026-12-22T03:58:45.715Z level=INFO run=a4fd65e3 message="watcher stopped" path=/ type=entries http.span=1578 role=server
+timestamp=2026-12-22T03:58:45.715Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp type=entries http.span=1578 role=server
+timestamp=2026-12-22T03:58:45.716Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ type=entries http.span=1579 role=server
+timestamp=2026-12-22T03:58:45.716Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u type=entries http.span=1579 role=server
+timestamp=2026-12-22T03:58:45.724Z level=INFO run=a4fd65e3 message="watcher stopped" path=/tmp/verify-ERtxGZ/u/.config/opencode type=directory http.span=1587 role=server

@@ -1,0 +1,48 @@
+spec: tastypear/magpie-gemini-keyguard#6da9b5a2389cbd0afce9698a6d79e363dcf00e10
+apiNames: tastypear/magpie-gemini-keyguard, magpie-gemini-keyguard
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-BaL6GA/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:35157
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:59:22.886Z level=INFO run=c78e4430 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"tastypear/magpie-gemini-keyguard#6da9b5a2389cbd0afce9698a6d79e363dcf00e10\"]" role=cli
+timestamp=2026-12-22T03:59:23.849Z level=INFO run=dfc19d8b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"35157\"]" role=cli
+timestamp=2026-12-22T03:59:24.162Z level=INFO run=dfc19d8b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:59:24.200Z level=INFO run=dfc19d8b message="database schema bootstrap completed" migrations=79 durationMs=38 role=server
+timestamp=2026-12-22T03:59:24.243Z level=INFO run=dfc19d8b message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:59:24.735Z level=INFO run=dfc19d8b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=214 role=server
+timestamp=2026-12-22T03:59:24.736Z level=INFO run=dfc19d8b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-22T03:59:24.736Z level=INFO run=dfc19d8b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-22T03:59:24.738Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA type=entries backend=node ignores=0 http.span=217 role=server
+timestamp=2026-12-22T03:59:24.738Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u type=entries backend=node ignores=0 http.span=217 role=server
+timestamp=2026-12-22T03:59:24.801Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/.config/opencode type=directory backend=inotify ignores=6 http.span=280 role=server
+timestamp=2026-12-22T03:59:24.817Z level=INFO run=dfc19d8b message="location services booted" directory=/tmp/verify-BaL6GA/u workspaceID=undefined durationMs=195 http.span=296 role=server
+timestamp=2026-12-22T03:59:24.884Z level=INFO run=dfc19d8b msg="loading plugin" id=tastypear/magpie-gemini-keyguard#6da9b5a2389cbd0afce9698a6d79e363dcf00e10 entrypoint=file:///tmp/verify-BaL6GA/u/cache/opencode/npm/git-magpie-gemini-keyguard-ac97e776d75e/1797911963480/node_modules/magpie-gemini-keyguard/index.mjs http.span=363 role=server
+timestamp=2026-12-22T03:59:24.898Z level=WARN run=dfc19d8b message="failed to load plugin" target=tastypear/magpie-gemini-keyguard#6da9b5a2389cbd0afce9698a6d79e363dcf00e10 ref=err_5060eb83 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=377 role=server
+timestamp=2026-12-22T03:59:25.768Z level=ERROR run=dfc19d8b message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1247 role=server
+timestamp=2026-12-22T03:59:26.012Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:26.014Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:26.014Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:26.064Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:26.065Z level=INFO run=dfc19d8b message="watcher started" path=/tmp/verify-BaL6GA/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:26.107Z level=INFO run=dfc19d8b message=event event.id=evt_29be7719a0016XkcpwHUuB05RW event.created=1797911966106 event.type=provider.updated event.location.directory=/tmp/verify-BaL6GA/u event.location.workspaceID=undefined event.data={} http.span=1586 role=server
+timestamp=2026-12-22T03:59:26.139Z level=INFO run=dfc19d8b message=event event.id=evt_29be771bb001H1aCemflishhjM event.created=1797911966139 event.type=model.updated event.location.directory=/tmp/verify-BaL6GA/u event.location.workspaceID=undefined event.data={} http.span=1618 role=server
+timestamp=2026-12-22T03:59:26.158Z level=INFO run=dfc19d8b message=event event.id=evt_29be771cd001Tln5809IAC2ulW event.created=1797911966157 event.type=agent.updated event.location.directory=/tmp/verify-BaL6GA/u event.location.workspaceID=undefined event.data={} http.span=1637 role=server
+timestamp=2026-12-22T03:59:26.158Z level=INFO run=dfc19d8b message=event event.id=evt_29be771ce001s5jkRyHwJlknSH event.created=1797911966158 event.type=command.updated event.location.directory=/tmp/verify-BaL6GA/u event.location.workspaceID=undefined event.data={} http.span=1637 role=server
+timestamp=2026-12-22T03:59:26.378Z level=INFO run=dfc19d8b message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:59:26.378Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:59:26.378Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:59:26.389Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:59:26.390Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:59:26.391Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:59:26.463Z level=INFO run=dfc19d8b message="watcher stopped" path=/etc type=entries http.span=1942 role=server
+timestamp=2026-12-22T03:59:26.463Z level=INFO run=dfc19d8b message="watcher stopped" path=/ type=entries http.span=1942 role=server
+timestamp=2026-12-22T03:59:26.463Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp type=entries http.span=1942 role=server
+timestamp=2026-12-22T03:59:26.463Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA type=entries http.span=1942 role=server
+timestamp=2026-12-22T03:59:26.463Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u type=entries http.span=1942 role=server
+timestamp=2026-12-22T03:59:26.471Z level=INFO run=dfc19d8b message="watcher stopped" path=/tmp/verify-BaL6GA/u/.config/opencode type=directory http.span=1950 role=server

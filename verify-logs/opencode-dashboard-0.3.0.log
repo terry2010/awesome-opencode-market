@@ -1,0 +1,43 @@
+spec: opencode-dashboard@0.3.0
+apiNames: opencode-dashboard
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-z2d5hZ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36353
+[dashboard-server] Running on http://localhost:3333
+[dashboard-server] PID: 3790
+[dashboard-server] Idle auto-shutdown timeout: 300000ms
+[dashboard-server] Build hash: 3cfaf3d5dc82
+[dashboard-server] Endpoints:
+  POST   /api/plugin/register
+  POST   /api/plugin/event
+  POST   /api/plugin/heartbeat
+  DELETE /api/plugin/:id
+  GET    /api/state
+  GET    /api/events
+  GET    /api/health
+[server] No plugins or clients connected. Auto-shutdown in 300s...
+
+[dashboard-server] Shutting down...
+[dashboard-server] Server stopped.
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:59:00.606Z level=INFO run=315f7a7f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-dashboard@0.3.0\"]" role=cli
+timestamp=2026-12-22T03:59:07.765Z level=INFO run=2582449b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36353\"]" role=cli
+timestamp=2026-12-22T03:59:08.143Z level=INFO run=2582449b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:59:08.171Z level=INFO run=2582449b message="database schema bootstrap completed" migrations=79 durationMs=28 role=server
+timestamp=2026-12-22T03:59:08.205Z level=INFO run=2582449b message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:59:08.751Z level=INFO run=2582449b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=271 role=server
+timestamp=2026-12-22T03:59:08.754Z level=INFO run=2582449b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=274 role=server
+timestamp=2026-12-22T03:59:08.756Z level=INFO run=2582449b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=276 role=server
+timestamp=2026-12-22T03:59:08.757Z level=INFO run=2582449b message="watcher started" path=/tmp/verify-z2d5hZ type=entries backend=node ignores=0 http.span=277 role=server
+timestamp=2026-12-22T03:59:08.758Z level=INFO run=2582449b message="watcher started" path=/tmp/verify-z2d5hZ/u type=entries backend=node ignores=0 http.span=278 role=server
+timestamp=2026-12-22T03:59:08.795Z level=INFO run=2582449b message="watcher started" path=/tmp/verify-z2d5hZ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=315 role=server
+timestamp=2026-12-22T03:59:08.815Z level=INFO run=2582449b message="location services booted" directory=/tmp/verify-z2d5hZ/u workspaceID=undefined durationMs=194 http.span=335 role=server
+timestamp=2026-12-22T03:59:08.837Z level=INFO run=2582449b msg="loading plugin" id=opencode-dashboard@0.3.0 entrypoint=file:///tmp/verify-z2d5hZ/u/cache/opencode/npm/opencode-dashboard@0.3.0/1797911947369/node_modules/opencode-dashboard/server/index.ts http.span=357 role=server
+timestamp=2026-12-22T03:59:08.862Z level=WARN run=2582449b message="failed to load plugin" target=opencode-dashboard@0.3.0 ref=err_cf58a902 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=382 role=server
+timestamp=2026-12-22T03:59:09.684Z level=ERROR run=2582449b message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1204 role=server

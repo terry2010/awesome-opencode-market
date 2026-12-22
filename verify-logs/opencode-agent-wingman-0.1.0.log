@@ -1,0 +1,25 @@
+spec: opencode-agent-wingman@0.1.0
+apiNames: opencode-agent-wingman
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-FxJBu0/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38985
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:58:59.854Z level=INFO run=a4c4fc53 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-agent-wingman@0.1.0\"]" role=cli
+timestamp=2026-12-22T03:59:00.282Z level=INFO run=8bc46ec9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38985\"]" role=cli
+timestamp=2026-12-22T03:59:00.534Z level=INFO run=8bc46ec9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:59:00.566Z level=INFO run=8bc46ec9 message="database schema bootstrap completed" migrations=79 durationMs=32 role=server
+timestamp=2026-12-22T03:59:00.795Z level=INFO run=8bc46ec9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T03:59:00.796Z level=INFO run=8bc46ec9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T03:59:00.797Z level=INFO run=8bc46ec9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:59:00.799Z level=INFO run=8bc46ec9 message="watcher started" path=/tmp/verify-FxJBu0 type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:59:00.800Z level=INFO run=8bc46ec9 message="watcher started" path=/tmp/verify-FxJBu0/u type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T03:59:00.832Z level=INFO run=8bc46ec9 message="watcher started" path=/tmp/verify-FxJBu0/u/.config/opencode type=directory backend=inotify ignores=6 http.span=115 role=server
+timestamp=2026-12-22T03:59:00.845Z level=INFO run=8bc46ec9 message="location services booted" directory=/tmp/verify-FxJBu0/u workspaceID=undefined durationMs=95 http.span=128 role=server
+timestamp=2026-12-22T03:59:00.864Z level=INFO run=8bc46ec9 msg="loading plugin" id=opencode-agent-wingman@0.1.0 entrypoint=file:///tmp/verify-FxJBu0/u/cache/opencode/npm/opencode-agent-wingman@0.1.0/1797911940019/node_modules/opencode-agent-wingman/dist/src/index.js http.span=147 role=server
+timestamp=2026-12-22T03:59:00.875Z level=WARN run=8bc46ec9 message="failed to load plugin" target=opencode-agent-wingman@0.1.0 ref=err_fda07b8f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=158 role=server

@@ -1,0 +1,47 @@
+spec: @klocus/opencode-path-instructions@1.2.1
+apiNames: @klocus/opencode-path-instructions, opencode-path-instructions
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-OAtoJ0/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:32773
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:59:11.943Z level=INFO run=72dbdcf5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@klocus/opencode-path-instructions@1.2.1\"]" role=cli
+timestamp=2026-12-22T03:59:16.681Z level=INFO run=fbeb4991 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"32773\"]" role=cli
+timestamp=2026-12-22T03:59:16.909Z level=INFO run=fbeb4991 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:59:16.935Z level=INFO run=fbeb4991 message="database schema bootstrap completed" migrations=79 durationMs=26 role=server
+timestamp=2026-12-22T03:59:17.142Z level=INFO run=fbeb4991 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:59:17.143Z level=INFO run=fbeb4991 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T03:59:17.144Z level=INFO run=fbeb4991 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T03:59:17.144Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0 type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T03:59:17.144Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T03:59:17.177Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/.config/opencode type=directory backend=inotify ignores=6 http.span=136 role=server
+timestamp=2026-12-22T03:59:17.185Z level=INFO run=fbeb4991 message="location services booted" directory=/tmp/verify-OAtoJ0/u workspaceID=undefined durationMs=81 http.span=144 role=server
+timestamp=2026-12-22T03:59:17.205Z level=INFO run=fbeb4991 msg="loading plugin" id=@klocus/opencode-path-instructions@1.2.1 entrypoint=file:///tmp/verify-OAtoJ0/u/cache/opencode/npm/@klocus/opencode-path-instructions@1.2.1/1797911956345/node_modules/@klocus/opencode-path-instructions/dist/path-instructions.js http.span=164 role=server
+timestamp=2026-12-22T03:59:17.207Z level=WARN run=fbeb4991 message="failed to load plugin" target=@klocus/opencode-path-instructions@1.2.1 ref=err_46fb64dc cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=166 role=server
+timestamp=2026-12-22T03:59:17.988Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:17.990Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:17.991Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:18.024Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:18.026Z level=INFO run=fbeb4991 message="watcher started" path=/tmp/verify-OAtoJ0/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:59:18.066Z level=INFO run=fbeb4991 message=event event.id=evt_29be75232001MpLWnl7ew08Sx7 event.created=1797911958066 event.type=provider.updated event.location.directory=/tmp/verify-OAtoJ0/u event.location.workspaceID=undefined event.data={} http.span=1025 role=server
+timestamp=2026-12-22T03:59:18.095Z level=INFO run=fbeb4991 message=event event.id=evt_29be7524e001qyK8KA2UWPZGZX event.created=1797911958094 event.type=model.updated event.location.directory=/tmp/verify-OAtoJ0/u event.location.workspaceID=undefined event.data={} http.span=1054 role=server
+timestamp=2026-12-22T03:59:18.105Z level=INFO run=fbeb4991 message=event event.id=evt_29be75259001TCxDxVnabmeaNk event.created=1797911958105 event.type=agent.updated event.location.directory=/tmp/verify-OAtoJ0/u event.location.workspaceID=undefined event.data={} http.span=1064 role=server
+timestamp=2026-12-22T03:59:18.106Z level=INFO run=fbeb4991 message=event event.id=evt_29be7525a001tiqz2GRgOdolde event.created=1797911958106 event.type=command.updated event.location.directory=/tmp/verify-OAtoJ0/u event.location.workspaceID=undefined event.data={} http.span=1065 role=server
+timestamp=2026-12-22T03:59:18.300Z level=ERROR run=fbeb4991 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1259 role=server
+timestamp=2026-12-22T03:59:18.637Z level=INFO run=fbeb4991 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:59:18.637Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:59:18.637Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:59:18.644Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:59:18.644Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:59:18.645Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:59:18.683Z level=INFO run=fbeb4991 message="watcher stopped" path=/etc type=entries http.span=1642 role=server
+timestamp=2026-12-22T03:59:18.683Z level=INFO run=fbeb4991 message="watcher stopped" path=/ type=entries http.span=1642 role=server
+timestamp=2026-12-22T03:59:18.683Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp type=entries http.span=1642 role=server
+timestamp=2026-12-22T03:59:18.683Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0 type=entries http.span=1642 role=server
+timestamp=2026-12-22T03:59:18.683Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u type=entries http.span=1642 role=server
+timestamp=2026-12-22T03:59:18.693Z level=INFO run=fbeb4991 message="watcher stopped" path=/tmp/verify-OAtoJ0/u/.config/opencode type=directory http.span=1652 role=server

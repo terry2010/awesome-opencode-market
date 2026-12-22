@@ -1,0 +1,26 @@
+spec: @erzhtor/opencode-tmux-notify@0.1.1
+apiNames: @erzhtor/opencode-tmux-notify, opencode-tmux-notify
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-miNOlD/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43817
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:58:45.367Z level=INFO run=5d9c282a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@erzhtor/opencode-tmux-notify@0.1.1\"]" role=cli
+timestamp=2026-12-22T03:58:45.880Z level=INFO run=bc70fd43 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43817\"]" role=cli
+timestamp=2026-12-22T03:58:46.068Z level=INFO run=bc70fd43 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:58:46.087Z level=INFO run=bc70fd43 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:58:46.093Z level=INFO run=bc70fd43 message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-22T03:58:46.445Z level=INFO run=bc70fd43 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-22T03:58:46.445Z level=INFO run=bc70fd43 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-22T03:58:46.446Z level=INFO run=bc70fd43 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:58:46.446Z level=INFO run=bc70fd43 message="watcher started" path=/tmp/verify-miNOlD type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:58:46.446Z level=INFO run=bc70fd43 message="watcher started" path=/tmp/verify-miNOlD/u type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:58:46.472Z level=INFO run=bc70fd43 message="watcher started" path=/tmp/verify-miNOlD/u/.config/opencode type=directory backend=inotify ignores=6 http.span=120 role=server
+timestamp=2026-12-22T03:58:46.483Z level=INFO run=bc70fd43 message="location services booted" directory=/tmp/verify-miNOlD/u workspaceID=undefined durationMs=80 http.span=131 role=server
+timestamp=2026-12-22T03:58:46.487Z level=INFO run=bc70fd43 msg="loading plugin" id=@erzhtor/opencode-tmux-notify@0.1.1 entrypoint=file:///tmp/verify-miNOlD/u/cache/opencode/npm/@erzhtor/opencode-tmux-notify@0.1.1/1797911925608/node_modules/@erzhtor/opencode-tmux-notify/tmux-notify.ts http.span=135 role=server
+timestamp=2026-12-22T03:58:46.489Z level=WARN run=bc70fd43 message="failed to load plugin" target=@erzhtor/opencode-tmux-notify@0.1.1 ref=err_ead20431 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=137 role=server

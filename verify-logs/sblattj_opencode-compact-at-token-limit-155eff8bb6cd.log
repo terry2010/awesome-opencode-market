@@ -1,0 +1,48 @@
+spec: sblattj/opencode-compact-at-token-limit#155eff8bb6cde9f6deef5bbead01f6e0ad84841b
+apiNames: sblattj/opencode-compact-at-token-limit, opencode-compact-at-token-limit
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-C6T6IV/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45455
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:58:42.998Z level=INFO run=899eb1f9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"sblattj/opencode-compact-at-token-limit#155eff8bb6cde9f6deef5bbead01f6e0ad84841b\"]" role=cli
+timestamp=2026-12-22T03:58:43.785Z level=INFO run=aa36176d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45455\"]" role=cli
+timestamp=2026-12-22T03:58:44.367Z level=INFO run=aa36176d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:58:44.584Z level=INFO run=aa36176d message="database schema bootstrap completed" migrations=79 durationMs=217 role=server
+timestamp=2026-12-22T03:58:44.597Z level=INFO run=aa36176d message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:58:45.003Z level=INFO run=aa36176d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-22T03:58:45.004Z level=INFO run=aa36176d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=141 role=server
+timestamp=2026-12-22T03:58:45.005Z level=INFO run=aa36176d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=142 role=server
+timestamp=2026-12-22T03:58:45.006Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T03:58:45.008Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T03:58:45.042Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/.config/opencode type=directory backend=inotify ignores=6 http.span=179 role=server
+timestamp=2026-12-22T03:58:45.050Z level=INFO run=aa36176d message="location services booted" directory=/tmp/verify-C6T6IV/u workspaceID=undefined durationMs=99 http.span=187 role=server
+timestamp=2026-12-22T03:58:45.069Z level=INFO run=aa36176d msg="loading plugin" id=sblattj/opencode-compact-at-token-limit#155eff8bb6cde9f6deef5bbead01f6e0ad84841b entrypoint=file:///tmp/verify-C6T6IV/u/cache/opencode/npm/git-opencode-compact-at-token-limit-a90943c14903/1797911923504/node_modules/opencode-compact-at-token-limit/src/index.js http.span=206 role=server
+timestamp=2026-12-22T03:58:45.072Z level=WARN run=aa36176d message="failed to load plugin" target=sblattj/opencode-compact-at-token-limit#155eff8bb6cde9f6deef5bbead01f6e0ad84841b ref=err_7211da82 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=209 role=server
+timestamp=2026-12-22T03:58:45.628Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.629Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.629Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.643Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.644Z level=INFO run=aa36176d message="watcher started" path=/tmp/verify-C6T6IV/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:58:45.693Z level=INFO run=aa36176d message=event event.id=evt_29be6d3bb001osf264IA679Qf8 event.created=1797911925691 event.type=provider.updated event.location.directory=/tmp/verify-C6T6IV/u event.location.workspaceID=undefined event.data={} http.span=830 role=server
+timestamp=2026-12-22T03:58:45.730Z level=INFO run=aa36176d message=event event.id=evt_29be6d3e1001V0S0smrIqVn66r event.created=1797911925730 event.type=model.updated event.location.directory=/tmp/verify-C6T6IV/u event.location.workspaceID=undefined event.data={} http.span=867 role=server
+timestamp=2026-12-22T03:58:45.755Z level=INFO run=aa36176d message=event event.id=evt_29be6d3fb001EG932X6zGrJi4F event.created=1797911925755 event.type=agent.updated event.location.directory=/tmp/verify-C6T6IV/u event.location.workspaceID=undefined event.data={} http.span=892 role=server
+timestamp=2026-12-22T03:58:45.756Z level=INFO run=aa36176d message=event event.id=evt_29be6d3fc0017467J4nC5MxcIs event.created=1797911925756 event.type=command.updated event.location.directory=/tmp/verify-C6T6IV/u event.location.workspaceID=undefined event.data={} http.span=893 role=server
+timestamp=2026-12-22T03:58:45.859Z level=ERROR run=aa36176d message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=996 role=server
+timestamp=2026-12-22T03:58:46.057Z level=INFO run=aa36176d message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:58:46.057Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:58:46.057Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:58:46.062Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:58:46.062Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:58:46.062Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:58:46.083Z level=INFO run=aa36176d message="watcher stopped" path=/etc type=entries http.span=1220 role=server
+timestamp=2026-12-22T03:58:46.083Z level=INFO run=aa36176d message="watcher stopped" path=/ type=entries http.span=1220 role=server
+timestamp=2026-12-22T03:58:46.083Z level=INFO run=aa36176d message="watcher stopped" path=/tmp type=entries http.span=1220 role=server
+timestamp=2026-12-22T03:58:46.083Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV type=entries http.span=1220 role=server
+timestamp=2026-12-22T03:58:46.083Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u type=entries http.span=1220 role=server
+timestamp=2026-12-22T03:58:46.092Z level=INFO run=aa36176d message="watcher stopped" path=/tmp/verify-C6T6IV/u/.config/opencode type=directory http.span=1229 role=server
