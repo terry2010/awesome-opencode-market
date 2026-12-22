@@ -1,0 +1,47 @@
+spec: @fish-under-sea/magpie-neartoken@1.3.0
+apiNames: @fish-under-sea/magpie-neartoken, magpie-neartoken
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vniE7a/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41879
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:02:17.788Z level=INFO run=437f0fe2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@fish-under-sea/magpie-neartoken@1.3.0\"]" role=cli
+timestamp=2026-12-22T11:02:18.581Z level=INFO run=e3d5732e message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41879\"]" role=cli
+timestamp=2026-12-22T11:02:19.035Z level=INFO run=e3d5732e message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:02:19.085Z level=INFO run=e3d5732e message="database schema bootstrap completed" migrations=79 durationMs=50 role=server
+timestamp=2026-12-22T11:02:19.419Z level=INFO run=e3d5732e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=146 role=server
+timestamp=2026-12-22T11:02:19.420Z level=INFO run=e3d5732e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=147 role=server
+timestamp=2026-12-22T11:02:19.420Z level=INFO run=e3d5732e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=147 role=server
+timestamp=2026-12-22T11:02:19.421Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a type=entries backend=node ignores=0 http.span=148 role=server
+timestamp=2026-12-22T11:02:19.421Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u type=entries backend=node ignores=0 http.span=148 role=server
+timestamp=2026-12-22T11:02:19.449Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/.config/opencode type=directory backend=inotify ignores=6 http.span=176 role=server
+timestamp=2026-12-22T11:02:19.458Z level=INFO run=e3d5732e message="location services booted" directory=/tmp/verify-vniE7a/u workspaceID=undefined durationMs=104 http.span=185 role=server
+timestamp=2026-12-22T11:02:19.470Z level=INFO run=e3d5732e msg="loading plugin" id=@fish-under-sea/magpie-neartoken@1.3.0 entrypoint=file:///tmp/verify-vniE7a/u/cache/opencode/npm/@fish-under-sea/magpie-neartoken@1.3.0/1797937338154/node_modules/@fish-under-sea/magpie-neartoken/index.mjs http.span=197 role=server
+timestamp=2026-12-22T11:02:19.479Z level=WARN run=e3d5732e message="failed to load plugin" target=@fish-under-sea/magpie-neartoken@1.3.0 ref=err_cd0af399 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=206 role=server
+timestamp=2026-12-22T11:02:20.291Z level=ERROR run=e3d5732e message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1018 role=server
+timestamp=2026-12-22T11:02:20.297Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:02:20.298Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:02:20.299Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:02:20.320Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:02:20.322Z level=INFO run=e3d5732e message="watcher started" path=/tmp/verify-vniE7a/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:02:20.369Z level=INFO run=e3d5732e message=event event.id=evt_29d6a9fd1001bZZTMCkXP830yu event.created=1797937340369 event.type=provider.updated event.location.directory=/tmp/verify-vniE7a/u event.location.workspaceID=undefined event.data={} http.span=1096 role=server
+timestamp=2026-12-22T11:02:20.405Z level=INFO run=e3d5732e message=event event.id=evt_29d6a9ff4001VM2DhA7U0A01Ph event.created=1797937340404 event.type=model.updated event.location.directory=/tmp/verify-vniE7a/u event.location.workspaceID=undefined event.data={} http.span=1132 role=server
+timestamp=2026-12-22T11:02:20.424Z level=INFO run=e3d5732e message=event event.id=evt_29d6aa008001KkjYAtc3FOjA6a event.created=1797937340424 event.type=agent.updated event.location.directory=/tmp/verify-vniE7a/u event.location.workspaceID=undefined event.data={} http.span=1151 role=server
+timestamp=2026-12-22T11:02:20.424Z level=INFO run=e3d5732e message=event event.id=evt_29d6aa008002juwh1kym12dbFl event.created=1797937340424 event.type=command.updated event.location.directory=/tmp/verify-vniE7a/u event.location.workspaceID=undefined event.data={} http.span=1151 role=server
+timestamp=2026-12-22T11:02:20.753Z level=INFO run=e3d5732e message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:02:20.754Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:02:20.755Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:02:20.763Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:02:20.764Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:02:20.765Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:02:20.809Z level=INFO run=e3d5732e message="watcher stopped" path=/etc type=entries http.span=1536 role=server
+timestamp=2026-12-22T11:02:20.810Z level=INFO run=e3d5732e message="watcher stopped" path=/ type=entries http.span=1537 role=server
+timestamp=2026-12-22T11:02:20.810Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp type=entries http.span=1537 role=server
+timestamp=2026-12-22T11:02:20.810Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a type=entries http.span=1537 role=server
+timestamp=2026-12-22T11:02:20.813Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u type=entries http.span=1540 role=server
+timestamp=2026-12-22T11:02:20.818Z level=INFO run=e3d5732e message="watcher stopped" path=/tmp/verify-vniE7a/u/.config/opencode type=directory http.span=1545 role=server
