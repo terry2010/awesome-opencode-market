@@ -1,0 +1,27 @@
+spec: minimax-reasoning@0.1.0
+apiNames: minimax-reasoning
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-7dB8RH/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37027
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:25.469Z level=INFO run=e72ca523 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"minimax-reasoning@0.1.0\"]" role=cli
+timestamp=2026-12-22T03:48:29.769Z level=INFO run=89fdab48 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37027\"]" role=cli
+timestamp=2026-12-22T03:48:30.094Z level=INFO run=89fdab48 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:30.114Z level=INFO run=89fdab48 message="database schema bootstrap completed" migrations=79 durationMs=20 role=server
+timestamp=2026-12-22T03:48:30.320Z level=INFO run=89fdab48 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=100 role=server
+timestamp=2026-12-22T03:48:30.321Z level=INFO run=89fdab48 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:48:30.321Z level=INFO run=89fdab48 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:48:30.322Z level=INFO run=89fdab48 message="watcher started" path=/tmp/verify-7dB8RH type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T03:48:30.322Z level=INFO run=89fdab48 message="watcher started" path=/tmp/verify-7dB8RH/u type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-22T03:48:30.348Z level=INFO run=89fdab48 message="watcher started" path=/tmp/verify-7dB8RH/u/.config/opencode type=directory backend=inotify ignores=6 http.span=128 role=server
+timestamp=2026-12-22T03:48:30.363Z level=INFO run=89fdab48 message="location services booted" directory=/tmp/verify-7dB8RH/u workspaceID=undefined durationMs=87 http.span=143 role=server
+timestamp=2026-12-22T03:48:30.382Z level=INFO run=89fdab48 msg="loading plugin" id=minimax-reasoning@0.1.0 entrypoint=file:///tmp/verify-7dB8RH/u/cache/opencode/npm/minimax-reasoning@0.1.0/1797911309582/node_modules/minimax-reasoning/dist/index.js http.span=162 role=server
+timestamp=2026-12-22T03:48:30.383Z level=WARN run=89fdab48 message="failed to load plugin" target=minimax-reasoning@0.1.0 ref=err_38a2fc86 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=163 role=server

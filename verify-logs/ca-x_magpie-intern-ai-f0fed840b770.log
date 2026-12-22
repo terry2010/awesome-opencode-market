@@ -1,0 +1,46 @@
+spec: ca-x/magpie-intern-ai#f0fed840b77056f9a6799e8936b33745e3b8bed1
+apiNames: ca-x/magpie-intern-ai, magpie-intern-ai
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-WM5bbQ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39997
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:53.318Z level=INFO run=b0adfefb message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"ca-x/magpie-intern-ai#f0fed840b77056f9a6799e8936b33745e3b8bed1\"]" role=cli
+timestamp=2026-12-22T03:48:54.064Z level=INFO run=1d40393c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39997\"]" role=cli
+timestamp=2026-12-22T03:48:54.187Z level=INFO run=1d40393c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:54.198Z level=INFO run=1d40393c message="database schema bootstrap completed" migrations=79 durationMs=11 role=server
+timestamp=2026-12-22T03:48:54.303Z level=INFO run=1d40393c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2026-12-22T03:48:54.304Z level=INFO run=1d40393c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2026-12-22T03:48:54.304Z level=INFO run=1d40393c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2026-12-22T03:48:54.304Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2026-12-22T03:48:54.305Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u type=entries backend=node ignores=0 http.span=63 role=server
+timestamp=2026-12-22T03:48:54.319Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=77 role=server
+timestamp=2026-12-22T03:48:54.324Z level=INFO run=1d40393c message="location services booted" directory=/tmp/verify-WM5bbQ/u workspaceID=undefined durationMs=42 http.span=82 role=server
+timestamp=2026-12-22T03:48:54.332Z level=INFO run=1d40393c msg="loading plugin" id=ca-x/magpie-intern-ai#f0fed840b77056f9a6799e8936b33745e3b8bed1 entrypoint=file:///tmp/verify-WM5bbQ/u/cache/opencode/npm/git-magpie-intern-ai-e2d03fc1d2cc/1797911333856/node_modules/magpie-intern-ai/index.mjs http.span=90 role=server
+timestamp=2026-12-22T03:48:54.334Z level=WARN run=1d40393c message="failed to load plugin" target=ca-x/magpie-intern-ai#f0fed840b77056f9a6799e8936b33745e3b8bed1 ref=err_6d6c52c1 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=92 role=server
+timestamp=2026-12-22T03:48:54.640Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:54.641Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:54.641Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:54.655Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:54.656Z level=INFO run=1d40393c message="watcher started" path=/tmp/verify-WM5bbQ/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:54.669Z level=INFO run=1d40393c message=event event.id=evt_29bddcf0d001UPOppwUPpDQF7X event.created=1797911334669 event.type=provider.updated event.location.directory=/tmp/verify-WM5bbQ/u event.location.workspaceID=undefined event.data={} http.span=427 role=server
+timestamp=2026-12-22T03:48:54.683Z level=INFO run=1d40393c message=event event.id=evt_29bddcf1b001NEyf0HPEW26xib event.created=1797911334683 event.type=model.updated event.location.directory=/tmp/verify-WM5bbQ/u event.location.workspaceID=undefined event.data={} http.span=441 role=server
+timestamp=2026-12-22T03:48:54.689Z level=INFO run=1d40393c message=event event.id=evt_29bddcf21001vU0P7TrXOYaCBE event.created=1797911334689 event.type=agent.updated event.location.directory=/tmp/verify-WM5bbQ/u event.location.workspaceID=undefined event.data={} http.span=447 role=server
+timestamp=2026-12-22T03:48:54.689Z level=INFO run=1d40393c message=event event.id=evt_29bddcf21002Z3hjWvt375morq event.created=1797911334689 event.type=command.updated event.location.directory=/tmp/verify-WM5bbQ/u event.location.workspaceID=undefined event.data={} http.span=447 role=server
+timestamp=2026-12-22T03:48:54.923Z level=INFO run=1d40393c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:48:54.923Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:48:54.923Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:48:54.926Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:48:54.926Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:54.927Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:54.940Z level=INFO run=1d40393c message="watcher stopped" path=/etc type=entries http.span=698 role=server
+timestamp=2026-12-22T03:48:54.940Z level=INFO run=1d40393c message="watcher stopped" path=/ type=entries http.span=698 role=server
+timestamp=2026-12-22T03:48:54.940Z level=INFO run=1d40393c message="watcher stopped" path=/tmp type=entries http.span=698 role=server
+timestamp=2026-12-22T03:48:54.940Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ type=entries http.span=698 role=server
+timestamp=2026-12-22T03:48:54.940Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u type=entries http.span=698 role=server
+timestamp=2026-12-22T03:48:54.943Z level=INFO run=1d40393c message="watcher stopped" path=/tmp/verify-WM5bbQ/u/.config/opencode type=directory http.span=701 role=server

@@ -1,0 +1,46 @@
+spec: opencode-conventional-commits@0.0.1
+apiNames: opencode-conventional-commits
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-DBkuM2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36539
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:41.309Z level=INFO run=85b8468f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-conventional-commits@0.0.1\"]" role=cli
+timestamp=2026-12-22T03:48:47.557Z level=INFO run=0ee7aa26 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36539\"]" role=cli
+timestamp=2026-12-22T03:48:47.759Z level=INFO run=0ee7aa26 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:47.781Z level=INFO run=0ee7aa26 message="database schema bootstrap completed" migrations=79 durationMs=22 role=server
+timestamp=2026-12-22T03:48:48.001Z level=INFO run=0ee7aa26 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:48:48.001Z level=INFO run=0ee7aa26 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:48:48.002Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T03:48:48.003Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2 type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:48:48.003Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:48:48.026Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=105 role=server
+timestamp=2026-12-22T03:48:48.033Z level=INFO run=0ee7aa26 message="location services booted" directory=/tmp/verify-DBkuM2/u workspaceID=undefined durationMs=71 http.span=112 role=server
+timestamp=2026-12-22T03:48:48.043Z level=INFO run=0ee7aa26 msg="loading plugin" id=opencode-conventional-commits@0.0.1 entrypoint=file:///tmp/verify-DBkuM2/u/cache/opencode/npm/opencode-conventional-commits@0.0.1/1797911327246/node_modules/opencode-conventional-commits/dist/commits.js http.span=122 role=server
+timestamp=2026-12-22T03:48:48.094Z level=WARN run=0ee7aa26 message="failed to load plugin" target=opencode-conventional-commits@0.0.1 ref=err_4c46ee77 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=173 role=server
+timestamp=2026-12-22T03:48:48.689Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:48.690Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:48.690Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:48.721Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:48.722Z level=INFO run=0ee7aa26 message="watcher started" path=/tmp/verify-DBkuM2/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:48.750Z level=INFO run=0ee7aa26 message=event event.id=evt_29bddb7ee001I5oO053xnCDkMX event.created=1797911328750 event.type=provider.updated event.location.directory=/tmp/verify-DBkuM2/u event.location.workspaceID=undefined event.data={} http.span=829 role=server
+timestamp=2026-12-22T03:48:48.773Z level=INFO run=0ee7aa26 message=event event.id=evt_29bddb805001uO3WEo5VaYAadh event.created=1797911328773 event.type=model.updated event.location.directory=/tmp/verify-DBkuM2/u event.location.workspaceID=undefined event.data={} http.span=852 role=server
+timestamp=2026-12-22T03:48:48.783Z level=INFO run=0ee7aa26 message=event event.id=evt_29bddb80f001jYnOiinfqqN1YW event.created=1797911328783 event.type=agent.updated event.location.directory=/tmp/verify-DBkuM2/u event.location.workspaceID=undefined event.data={} http.span=862 role=server
+timestamp=2026-12-22T03:48:48.783Z level=INFO run=0ee7aa26 message=event event.id=evt_29bddb80f002Wx2U66jTprnA5L event.created=1797911328783 event.type=command.updated event.location.directory=/tmp/verify-DBkuM2/u event.location.workspaceID=undefined event.data={} http.span=862 role=server
+timestamp=2026-12-22T03:48:48.891Z level=INFO run=0ee7aa26 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:48:48.891Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:48:48.891Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:48:48.895Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:48:48.896Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:48.896Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:48.918Z level=INFO run=0ee7aa26 message="watcher stopped" path=/etc type=entries http.span=997 role=server
+timestamp=2026-12-22T03:48:48.918Z level=INFO run=0ee7aa26 message="watcher stopped" path=/ type=entries http.span=997 role=server
+timestamp=2026-12-22T03:48:48.918Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp type=entries http.span=997 role=server
+timestamp=2026-12-22T03:48:48.918Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2 type=entries http.span=997 role=server
+timestamp=2026-12-22T03:48:48.919Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u type=entries http.span=998 role=server
+timestamp=2026-12-22T03:48:48.920Z level=INFO run=0ee7aa26 message="watcher stopped" path=/tmp/verify-DBkuM2/u/.config/opencode type=directory http.span=999 role=server

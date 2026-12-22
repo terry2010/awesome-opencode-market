@@ -1,0 +1,25 @@
+spec: opencode-auto-models@1.0.0
+apiNames: opencode-auto-models
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Im4WFr/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38919
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:22.263Z level=INFO run=7d249592 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-auto-models@1.0.0\"]" role=cli
+timestamp=2026-12-22T03:48:24.299Z level=INFO run=eb6d8aca message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38919\"]" role=cli
+timestamp=2026-12-22T03:48:24.544Z level=INFO run=eb6d8aca message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:24.577Z level=INFO run=eb6d8aca message="database schema bootstrap completed" migrations=79 durationMs=33 role=server
+timestamp=2026-12-22T03:48:24.755Z level=INFO run=eb6d8aca message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:48:24.755Z level=INFO run=eb6d8aca message="watcher started" path=/ type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:48:24.756Z level=INFO run=eb6d8aca message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T03:48:24.756Z level=INFO run=eb6d8aca message="watcher started" path=/tmp/verify-Im4WFr type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T03:48:24.757Z level=INFO run=eb6d8aca message="watcher started" path=/tmp/verify-Im4WFr/u type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:48:24.784Z level=INFO run=eb6d8aca message="watcher started" path=/tmp/verify-Im4WFr/u/.config/opencode type=directory backend=inotify ignores=6 http.span=109 role=server
+timestamp=2026-12-22T03:48:24.792Z level=INFO run=eb6d8aca message="location services booted" directory=/tmp/verify-Im4WFr/u workspaceID=undefined durationMs=73 http.span=117 role=server
+timestamp=2026-12-22T03:48:24.809Z level=INFO run=eb6d8aca msg="loading plugin" id=opencode-auto-models@1.0.0 entrypoint=file:///tmp/verify-Im4WFr/u/cache/opencode/npm/opencode-auto-models@1.0.0/1797911304040/node_modules/opencode-auto-models/index.ts http.span=134 role=server
+timestamp=2026-12-22T03:48:24.812Z level=WARN run=eb6d8aca message="failed to load plugin" target=opencode-auto-models@1.0.0 ref=err_899ea399 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=137 role=server

@@ -1,0 +1,26 @@
+spec: @nano-step/opencode-worktree-plugin@4.0.8
+apiNames: @nano-step/opencode-worktree-plugin, opencode-worktree-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-pqjCD5/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34815
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:27.571Z level=INFO run=56d87f34 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@nano-step/opencode-worktree-plugin@4.0.8\"]" role=cli
+timestamp=2026-12-22T03:48:30.246Z level=INFO run=1b16572d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34815\"]" role=cli
+timestamp=2026-12-22T03:48:30.507Z level=INFO run=1b16572d message="Sent HTTP response" http.span=8 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:48:30.605Z level=INFO run=1b16572d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:30.647Z level=INFO run=1b16572d message="database schema bootstrap completed" migrations=79 durationMs=42 role=server
+timestamp=2026-12-22T03:48:30.871Z level=INFO run=1b16572d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2026-12-22T03:48:30.873Z level=INFO run=1b16572d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=100 role=server
+timestamp=2026-12-22T03:48:30.874Z level=INFO run=1b16572d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:48:30.874Z level=INFO run=1b16572d message="watcher started" path=/tmp/verify-pqjCD5 type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:48:30.874Z level=INFO run=1b16572d message="watcher started" path=/tmp/verify-pqjCD5/u type=entries backend=node ignores=0 http.span=101 role=server
+timestamp=2026-12-22T03:48:30.902Z level=INFO run=1b16572d message="watcher started" path=/tmp/verify-pqjCD5/u/.config/opencode type=directory backend=inotify ignores=6 http.span=129 role=server
+timestamp=2026-12-22T03:48:30.915Z level=INFO run=1b16572d msg="loading plugin" id=@nano-step/opencode-worktree-plugin@4.0.8 entrypoint=file:///tmp/verify-pqjCD5/u/cache/opencode/npm/@nano-step/opencode-worktree-plugin@4.0.8/1797911309813/node_modules/@nano-step/opencode-worktree-plugin/plugins/worktree-plugin.js http.span=142 role=server
+timestamp=2026-12-22T03:48:30.918Z level=WARN run=1b16572d message="failed to load plugin" target=@nano-step/opencode-worktree-plugin@4.0.8 ref=err_ccda6ac7 cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-pqjCD5/u/cache/opencode/npm/@nano-step/opencode-worktree-plugin@4.0.8/1797911309813/node_modules/@nano-step/opencode-worktree-plugin/plugins/worktree-plugin.js)])" http.span=145 role=server
+timestamp=2026-12-22T03:48:30.941Z level=INFO run=1b16572d message="location services booted" directory=/tmp/verify-pqjCD5/u workspaceID=undefined durationMs=105 http.span=168 role=server

@@ -1,0 +1,47 @@
+spec: @nicolas2601/omnicoder-core@5.0.0-alpha.51
+apiNames: @nicolas2601/omnicoder-core, omnicoder-core
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-HNiTIl/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45167
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:16.492Z level=INFO run=f43f5fe2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@nicolas2601/omnicoder-core@5.0.0-alpha.51\"]" role=cli
+timestamp=2026-12-22T03:48:29.904Z level=INFO run=aeecd0b9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45167\"]" role=cli
+timestamp=2026-12-22T03:48:30.237Z level=INFO run=aeecd0b9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:30.297Z level=INFO run=aeecd0b9 message="database schema bootstrap completed" migrations=79 durationMs=60 role=server
+timestamp=2026-12-22T03:48:30.663Z level=INFO run=aeecd0b9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=258 role=server
+timestamp=2026-12-22T03:48:30.664Z level=INFO run=aeecd0b9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=259 role=server
+timestamp=2026-12-22T03:48:30.667Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=262 role=server
+timestamp=2026-12-22T03:48:30.669Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl type=entries backend=node ignores=0 http.span=264 role=server
+timestamp=2026-12-22T03:48:30.674Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u type=entries backend=node ignores=0 http.span=269 role=server
+timestamp=2026-12-22T03:48:30.726Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/.config/opencode type=directory backend=inotify ignores=6 http.span=321 role=server
+timestamp=2026-12-22T03:48:30.757Z level=INFO run=aeecd0b9 message="location services booted" directory=/tmp/verify-HNiTIl/u workspaceID=undefined durationMs=177 http.span=352 role=server
+timestamp=2026-12-22T03:48:30.823Z level=INFO run=aeecd0b9 msg="loading plugin" id=@nicolas2601/omnicoder-core@5.0.0-alpha.51 entrypoint=file:///tmp/verify-HNiTIl/u/cache/opencode/npm/@nicolas2601/omnicoder-core@5.0.0-alpha.51/1797911309506/node_modules/@nicolas2601/omnicoder-core/dist/index.js http.span=418 role=server
+timestamp=2026-12-22T03:48:30.882Z level=WARN run=aeecd0b9 message="failed to load plugin" target=@nicolas2601/omnicoder-core@5.0.0-alpha.51 ref=err_14b37519 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=477 role=server
+timestamp=2026-12-22T03:48:31.723Z level=ERROR run=aeecd0b9 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1318 role=server
+timestamp=2026-12-22T03:48:32.060Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:32.068Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:32.068Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:32.112Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:32.114Z level=INFO run=aeecd0b9 message="watcher started" path=/tmp/verify-HNiTIl/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:32.167Z level=INFO run=aeecd0b9 message=event event.id=evt_29bdd7727001auW7HcjtiQiyGW event.created=1797911312167 event.type=provider.updated event.location.directory=/tmp/verify-HNiTIl/u event.location.workspaceID=undefined event.data={} http.span=1762 role=server
+timestamp=2026-12-22T03:48:32.210Z level=INFO run=aeecd0b9 message=event event.id=evt_29bdd7751001nk86FsRcIWlRzF event.created=1797911312210 event.type=model.updated event.location.directory=/tmp/verify-HNiTIl/u event.location.workspaceID=undefined event.data={} http.span=1805 role=server
+timestamp=2026-12-22T03:48:32.238Z level=INFO run=aeecd0b9 message=event event.id=evt_29bdd776e001dL52gpF7AZiBWr event.created=1797911312238 event.type=agent.updated event.location.directory=/tmp/verify-HNiTIl/u event.location.workspaceID=undefined event.data={} http.span=1833 role=server
+timestamp=2026-12-22T03:48:32.238Z level=INFO run=aeecd0b9 message=event event.id=evt_29bdd776e002kLaMng0SGj3Cej event.created=1797911312238 event.type=command.updated event.location.directory=/tmp/verify-HNiTIl/u event.location.workspaceID=undefined event.data={} http.span=1833 role=server
+timestamp=2026-12-22T03:48:32.677Z level=INFO run=aeecd0b9 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:48:32.677Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:48:32.678Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:48:32.693Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:48:32.694Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:32.694Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:32.749Z level=INFO run=aeecd0b9 message="watcher stopped" path=/etc type=entries http.span=2344 role=server
+timestamp=2026-12-22T03:48:32.749Z level=INFO run=aeecd0b9 message="watcher stopped" path=/ type=entries http.span=2344 role=server
+timestamp=2026-12-22T03:48:32.749Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp type=entries http.span=2344 role=server
+timestamp=2026-12-22T03:48:32.751Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl type=entries http.span=2346 role=server
+timestamp=2026-12-22T03:48:32.751Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u type=entries http.span=2346 role=server
+timestamp=2026-12-22T03:48:32.763Z level=INFO run=aeecd0b9 message="watcher stopped" path=/tmp/verify-HNiTIl/u/.config/opencode type=directory http.span=2358 role=server

@@ -1,0 +1,47 @@
+spec: nanogpt-nanoproxy@2.0.6
+apiNames: nanogpt-nanoproxy
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-evt7Td/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40813
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:48:35.183Z level=INFO run=d0afe430 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"nanogpt-nanoproxy@2.0.6\"]" role=cli
+timestamp=2026-12-22T03:48:35.669Z level=INFO run=07cbcdeb message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40813\"]" role=cli
+timestamp=2026-12-22T03:48:35.878Z level=INFO run=07cbcdeb message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:48:35.926Z level=INFO run=07cbcdeb message="database schema bootstrap completed" migrations=79 durationMs=48 role=server
+timestamp=2026-12-22T03:48:36.202Z level=INFO run=07cbcdeb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=134 role=server
+timestamp=2026-12-22T03:48:36.203Z level=INFO run=07cbcdeb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-22T03:48:36.203Z level=INFO run=07cbcdeb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-22T03:48:36.204Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T03:48:36.204Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T03:48:36.223Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/.config/opencode type=directory backend=inotify ignores=6 http.span=155 role=server
+timestamp=2026-12-22T03:48:36.231Z level=INFO run=07cbcdeb message="location services booted" directory=/tmp/verify-evt7Td/u workspaceID=undefined durationMs=84 http.span=163 role=server
+timestamp=2026-12-22T03:48:36.247Z level=INFO run=07cbcdeb msg="loading plugin" id=nanogpt-nanoproxy@2.0.6 entrypoint=file:///tmp/verify-evt7Td/u/cache/opencode/npm/nanogpt-nanoproxy@2.0.6/1797911315350/node_modules/nanogpt-nanoproxy/index.mjs http.span=179 role=server
+timestamp=2026-12-22T03:48:36.260Z level=WARN run=07cbcdeb message="failed to load plugin" target=nanogpt-nanoproxy@2.0.6 ref=err_9e5b15d4 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=192 role=server
+timestamp=2026-12-22T03:48:37.111Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:37.112Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:37.113Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:37.152Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:37.153Z level=INFO run=07cbcdeb message="watcher started" path=/tmp/verify-evt7Td/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:48:37.190Z level=INFO run=07cbcdeb message=event event.id=evt_29bdd8ac5001ekPymD2NSXwOvl event.created=1797911317189 event.type=provider.updated event.location.directory=/tmp/verify-evt7Td/u event.location.workspaceID=undefined event.data={} http.span=1122 role=server
+timestamp=2026-12-22T03:48:37.232Z level=INFO run=07cbcdeb message=event event.id=evt_29bdd8af0001dCGA0tammXaFFU event.created=1797911317232 event.type=model.updated event.location.directory=/tmp/verify-evt7Td/u event.location.workspaceID=undefined event.data={} http.span=1164 role=server
+timestamp=2026-12-22T03:48:37.246Z level=INFO run=07cbcdeb message=event event.id=evt_29bdd8afe001klY3cuEDFCcSFn event.created=1797911317246 event.type=agent.updated event.location.directory=/tmp/verify-evt7Td/u event.location.workspaceID=undefined event.data={} http.span=1178 role=server
+timestamp=2026-12-22T03:48:37.246Z level=INFO run=07cbcdeb message=event event.id=evt_29bdd8afe002Arom9dK6B8ExdL event.created=1797911317246 event.type=command.updated event.location.directory=/tmp/verify-evt7Td/u event.location.workspaceID=undefined event.data={} http.span=1178 role=server
+timestamp=2026-12-22T03:48:37.425Z level=ERROR run=07cbcdeb message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1357 role=server
+timestamp=2026-12-22T03:48:37.456Z level=INFO run=07cbcdeb message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:48:37.456Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:48:37.456Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:48:37.467Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:48:37.468Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:37.468Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:48:37.483Z level=INFO run=07cbcdeb message="watcher stopped" path=/etc type=entries http.span=1415 role=server
+timestamp=2026-12-22T03:48:37.483Z level=INFO run=07cbcdeb message="watcher stopped" path=/ type=entries http.span=1415 role=server
+timestamp=2026-12-22T03:48:37.483Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp type=entries http.span=1415 role=server
+timestamp=2026-12-22T03:48:37.483Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td type=entries http.span=1415 role=server
+timestamp=2026-12-22T03:48:37.483Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u type=entries http.span=1415 role=server
+timestamp=2026-12-22T03:48:37.489Z level=INFO run=07cbcdeb message="watcher stopped" path=/tmp/verify-evt7Td/u/.config/opencode type=directory http.span=1421 role=server
