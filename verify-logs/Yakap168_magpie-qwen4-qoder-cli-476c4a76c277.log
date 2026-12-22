@@ -1,0 +1,47 @@
+spec: Yakap168/magpie-qwen4-qoder-cli#476c4a76c2771856dbdd7dc756f182b80e924467
+apiNames: Yakap168/magpie-qwen4-qoder-cli, magpie-qwen4-qoder-cli, yakap168/magpie-qwen4-qoder-cli
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-NSfSUR/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39025
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:44:55.539Z level=INFO run=68a601c5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Yakap168/magpie-qwen4-qoder-cli#476c4a76c2771856dbdd7dc756f182b80e924467\"]" role=cli
+timestamp=2026-12-22T03:44:56.299Z level=INFO run=80629de2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39025\"]" role=cli
+timestamp=2026-12-22T03:44:56.559Z level=INFO run=80629de2 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:44:56.580Z level=INFO run=80629de2 message="database schema bootstrap completed" migrations=79 durationMs=21 role=server
+timestamp=2026-12-22T03:44:56.790Z level=INFO run=80629de2 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T03:44:56.791Z level=INFO run=80629de2 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T03:44:56.791Z level=INFO run=80629de2 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T03:44:56.792Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T03:44:56.792Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T03:44:56.810Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/.config/opencode type=directory backend=inotify ignores=6 http.span=97 role=server
+timestamp=2026-12-22T03:44:56.816Z level=INFO run=80629de2 message="location services booted" directory=/tmp/verify-NSfSUR/u workspaceID=undefined durationMs=62 http.span=103 role=server
+timestamp=2026-12-22T03:44:56.825Z level=INFO run=80629de2 msg="loading plugin" id=Yakap168/magpie-qwen4-qoder-cli#476c4a76c2771856dbdd7dc756f182b80e924467 entrypoint=file:///tmp/verify-NSfSUR/u/cache/opencode/npm/git-magpie-qwen4-qoder-cli-98142de38f98/1797911096093/node_modules/magpie-qwen4-qoder-cli/index.mjs http.span=112 role=server
+timestamp=2026-12-22T03:44:56.832Z level=WARN run=80629de2 message="failed to load plugin" target=Yakap168/magpie-qwen4-qoder-cli#476c4a76c2771856dbdd7dc756f182b80e924467 ref=err_d984c3f6 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=119 role=server
+timestamp=2026-12-22T03:44:57.390Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:57.391Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:57.392Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:57.416Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:57.420Z level=INFO run=80629de2 message="watcher started" path=/tmp/verify-NSfSUR/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:57.441Z level=INFO run=80629de2 message=event event.id=evt_29bda3061001Q7XxixDwF84ZBo event.created=1797911097441 event.type=provider.updated event.location.directory=/tmp/verify-NSfSUR/u event.location.workspaceID=undefined event.data={} http.span=728 role=server
+timestamp=2026-12-22T03:44:57.465Z level=INFO run=80629de2 message=event event.id=evt_29bda3076001Y7I1kF0WaR3U0w event.created=1797911097465 event.type=model.updated event.location.directory=/tmp/verify-NSfSUR/u event.location.workspaceID=undefined event.data={} http.span=752 role=server
+timestamp=2026-12-22T03:44:57.498Z level=INFO run=80629de2 message=event event.id=evt_29bda309a001VlJUF8AoE9IrPH event.created=1797911097498 event.type=agent.updated event.location.directory=/tmp/verify-NSfSUR/u event.location.workspaceID=undefined event.data={} http.span=785 role=server
+timestamp=2026-12-22T03:44:57.498Z level=INFO run=80629de2 message=event event.id=evt_29bda309a002I601CBX1qa8V6N event.created=1797911097498 event.type=command.updated event.location.directory=/tmp/verify-NSfSUR/u event.location.workspaceID=undefined event.data={} http.span=785 role=server
+timestamp=2026-12-22T03:44:57.630Z level=INFO run=80629de2 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:44:57.630Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:44:57.630Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:44:57.633Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:44:57.633Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:57.633Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:57.641Z level=ERROR run=80629de2 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=928 role=server
+timestamp=2026-12-22T03:44:57.650Z level=INFO run=80629de2 message="watcher stopped" path=/etc type=entries http.span=937 role=server
+timestamp=2026-12-22T03:44:57.650Z level=INFO run=80629de2 message="watcher stopped" path=/ type=entries http.span=937 role=server
+timestamp=2026-12-22T03:44:57.650Z level=INFO run=80629de2 message="watcher stopped" path=/tmp type=entries http.span=937 role=server
+timestamp=2026-12-22T03:44:57.650Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR type=entries http.span=937 role=server
+timestamp=2026-12-22T03:44:57.650Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u type=entries http.span=937 role=server
+timestamp=2026-12-22T03:44:57.651Z level=INFO run=80629de2 message="watcher stopped" path=/tmp/verify-NSfSUR/u/.config/opencode type=directory http.span=938 role=server

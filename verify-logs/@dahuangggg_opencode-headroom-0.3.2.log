@@ -1,0 +1,25 @@
+spec: @dahuangggg/opencode-headroom@0.3.2
+apiNames: @dahuangggg/opencode-headroom, opencode-headroom
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LX3uqq/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44191
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:45:04.568Z level=INFO run=bb82a22c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@dahuangggg/opencode-headroom@0.3.2\"]" role=cli
+timestamp=2026-12-22T03:45:08.980Z level=INFO run=e2ef61da message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44191\"]" role=cli
+timestamp=2026-12-22T03:45:09.246Z level=INFO run=e2ef61da message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:45:09.271Z level=INFO run=e2ef61da message="database schema bootstrap completed" migrations=79 durationMs=25 role=server
+timestamp=2026-12-22T03:45:09.552Z level=INFO run=e2ef61da message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T03:45:09.552Z level=INFO run=e2ef61da message="watcher started" path=/ type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T03:45:09.553Z level=INFO run=e2ef61da message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T03:45:09.553Z level=INFO run=e2ef61da message="watcher started" path=/tmp/verify-LX3uqq type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T03:45:09.554Z level=INFO run=e2ef61da message="watcher started" path=/tmp/verify-LX3uqq/u type=entries backend=node ignores=0 http.span=145 role=server
+timestamp=2026-12-22T03:45:09.570Z level=INFO run=e2ef61da message="watcher started" path=/tmp/verify-LX3uqq/u/.config/opencode type=directory backend=inotify ignores=6 http.span=161 role=server
+timestamp=2026-12-22T03:45:09.580Z level=INFO run=e2ef61da msg="loading plugin" id=@dahuangggg/opencode-headroom@0.3.2 entrypoint=file:///tmp/verify-LX3uqq/u/cache/opencode/npm/@dahuangggg/opencode-headroom@0.3.2/1797911108634/node_modules/@dahuangggg/opencode-headroom/dist/index.js http.span=171 role=server
+timestamp=2026-12-22T03:45:09.709Z level=WARN run=e2ef61da message="failed to load plugin" target=@dahuangggg/opencode-headroom@0.3.2 ref=err_b1f2c58d cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=300 role=server
+timestamp=2026-12-22T03:45:09.719Z level=INFO run=e2ef61da message="location services booted" directory=/tmp/verify-LX3uqq/u workspaceID=undefined durationMs=243 http.span=310 role=server

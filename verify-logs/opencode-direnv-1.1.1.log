@@ -1,0 +1,25 @@
+spec: opencode-direnv@1.1.1
+apiNames: opencode-direnv
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-0w6v6z/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:35749
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:44:50.177Z level=INFO run=c42c8b72 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-direnv@1.1.1\"]" role=cli
+timestamp=2026-12-22T03:44:55.131Z level=INFO run=13fe2a52 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"35749\"]" role=cli
+timestamp=2026-12-22T03:44:55.595Z level=INFO run=13fe2a52 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:44:55.644Z level=INFO run=13fe2a52 message="database schema bootstrap completed" migrations=79 durationMs=49 role=server
+timestamp=2026-12-22T03:44:55.828Z level=INFO run=13fe2a52 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=88 role=server
+timestamp=2026-12-22T03:44:55.829Z level=INFO run=13fe2a52 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-22T03:44:55.829Z level=INFO run=13fe2a52 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-22T03:44:55.829Z level=INFO run=13fe2a52 message="watcher started" path=/tmp/verify-0w6v6z type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-22T03:44:55.830Z level=INFO run=13fe2a52 message="watcher started" path=/tmp/verify-0w6v6z/u type=entries backend=node ignores=0 http.span=90 role=server
+timestamp=2026-12-22T03:44:55.861Z level=INFO run=13fe2a52 message="watcher started" path=/tmp/verify-0w6v6z/u/.config/opencode type=directory backend=inotify ignores=6 http.span=121 role=server
+timestamp=2026-12-22T03:44:55.880Z level=INFO run=13fe2a52 message="location services booted" directory=/tmp/verify-0w6v6z/u workspaceID=undefined durationMs=97 http.span=140 role=server
+timestamp=2026-12-22T03:44:55.895Z level=INFO run=13fe2a52 msg="loading plugin" id=opencode-direnv@1.1.1 entrypoint=file:///tmp/verify-0w6v6z/u/cache/opencode/npm/opencode-direnv@1.1.1/1797911094835/node_modules/opencode-direnv/src/index.ts http.span=155 role=server
+timestamp=2026-12-22T03:44:55.945Z level=WARN run=13fe2a52 message="failed to load plugin" target=opencode-direnv@1.1.1 ref=err_1b7e4eec cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=205 role=server

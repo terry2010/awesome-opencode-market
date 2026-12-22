@@ -1,0 +1,47 @@
+spec: xiaoqi0102/opencode-agentrouter-shim#5b62be1c3798f8ae12dea07f11f366eb46263137
+apiNames: xiaoqi0102/opencode-agentrouter-shim, opencode-agentrouter-shim
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-SP2UJW/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33933
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:44:32.911Z level=INFO run=c0e6d6c7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"xiaoqi0102/opencode-agentrouter-shim#5b62be1c3798f8ae12dea07f11f366eb46263137\"]" role=cli
+timestamp=2026-12-22T03:44:34.899Z level=INFO run=a7c86948 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33933\"]" role=cli
+timestamp=2026-12-22T03:44:35.544Z level=INFO run=a7c86948 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:44:35.771Z level=INFO run=a7c86948 message="database schema bootstrap completed" migrations=79 durationMs=227 role=server
+timestamp=2026-12-22T03:44:35.913Z level=INFO run=a7c86948 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T03:44:35.913Z level=INFO run=a7c86948 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T03:44:35.914Z level=INFO run=a7c86948 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:44:35.914Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:44:35.914Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T03:44:35.929Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/.config/opencode type=directory backend=inotify ignores=6 http.span=97 role=server
+timestamp=2026-12-22T03:44:35.939Z level=INFO run=a7c86948 message="location services booted" directory=/tmp/verify-SP2UJW/u workspaceID=undefined durationMs=56 http.span=107 role=server
+timestamp=2026-12-22T03:44:35.942Z level=INFO run=a7c86948 msg="loading plugin" id=xiaoqi0102/opencode-agentrouter-shim#5b62be1c3798f8ae12dea07f11f366eb46263137 entrypoint=file:///tmp/verify-SP2UJW/u/cache/opencode/npm/git-opencode-agentrouter-shim-3148a208374b/1797911074636/node_modules/opencode-agentrouter-shim/index.mjs http.span=110 role=server
+timestamp=2026-12-22T03:44:35.946Z level=WARN run=a7c86948 message="failed to load plugin" target=xiaoqi0102/opencode-agentrouter-shim#5b62be1c3798f8ae12dea07f11f366eb46263137 ref=err_32d3a830 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=114 role=server
+timestamp=2026-12-22T03:44:36.382Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:36.383Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:36.383Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:36.393Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:36.394Z level=INFO run=a7c86948 message="watcher started" path=/tmp/verify-SP2UJW/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:36.411Z level=INFO run=a7c86948 message=event event.id=evt_29bd9de3b001ZTkLpk4nrL8O3J event.created=1797911076411 event.type=provider.updated event.location.directory=/tmp/verify-SP2UJW/u event.location.workspaceID=undefined event.data={} http.span=579 role=server
+timestamp=2026-12-22T03:44:36.428Z level=INFO run=a7c86948 message=event event.id=evt_29bd9de4b001KZkjJMz6OK6l7V event.created=1797911076427 event.type=model.updated event.location.directory=/tmp/verify-SP2UJW/u event.location.workspaceID=undefined event.data={} http.span=596 role=server
+timestamp=2026-12-22T03:44:36.434Z level=INFO run=a7c86948 message=event event.id=evt_29bd9de520011b0coFjrLf2uM3 event.created=1797911076434 event.type=agent.updated event.location.directory=/tmp/verify-SP2UJW/u event.location.workspaceID=undefined event.data={} http.span=602 role=server
+timestamp=2026-12-22T03:44:36.435Z level=INFO run=a7c86948 message=event event.id=evt_29bd9de52002OjKw5J9Dz8n9xj event.created=1797911076435 event.type=command.updated event.location.directory=/tmp/verify-SP2UJW/u event.location.workspaceID=undefined event.data={} http.span=603 role=server
+timestamp=2026-12-22T03:44:36.706Z level=ERROR run=a7c86948 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=874 role=server
+timestamp=2026-12-22T03:44:36.864Z level=INFO run=a7c86948 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:44:36.864Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:44:36.865Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:44:36.868Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:44:36.868Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:36.868Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:36.882Z level=INFO run=a7c86948 message="watcher stopped" path=/etc type=entries http.span=1050 role=server
+timestamp=2026-12-22T03:44:36.883Z level=INFO run=a7c86948 message="watcher stopped" path=/ type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:44:36.883Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:44:36.883Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:44:36.883Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:44:36.912Z level=INFO run=a7c86948 message="watcher stopped" path=/tmp/verify-SP2UJW/u/.config/opencode type=directory http.span=1080 role=server

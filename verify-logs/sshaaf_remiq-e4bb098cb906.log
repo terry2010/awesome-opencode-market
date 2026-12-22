@@ -1,0 +1,61 @@
+spec: sshaaf/remiq#e4bb098cb906895a02f999a61f4eb9a19504fbcc
+apiNames: sshaaf/remiq, remiq
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Wwp41A/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36471
+remIQ 0.1.0 — CVE remediation skills for rgctl
+Installing to /tmp/verify-Wwp41A/u/serve/.claude/skills ...
+
+  ✓ cve-impact
+  ✓ vuln-remediate-dep
+  ✓ vuln-remediate
+  ✓ vuln-remediate-sqli
+  ✓ vuln-wave-planner
+  ✓ openspec-sec-patch
+  ✓ remediation-orchestrate
+
+Done.
+Run "rgctl vuln fetch" to hydrate advisories before using the skills.
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:44:59.916Z level=INFO run=ed9de895 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"sshaaf/remiq#e4bb098cb906895a02f999a61f4eb9a19504fbcc\"]" role=cli
+timestamp=2026-12-22T03:45:01.288Z level=INFO run=04369883 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36471\"]" role=cli
+timestamp=2026-12-22T03:45:01.574Z level=INFO run=04369883 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:45:01.691Z level=INFO run=04369883 message="database schema bootstrap completed" migrations=79 durationMs=116 role=server
+timestamp=2026-12-22T03:45:01.748Z level=INFO run=04369883 message="Sent HTTP response" http.span=20 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:45:02.134Z level=INFO run=04369883 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=123 role=server
+timestamp=2026-12-22T03:45:02.135Z level=INFO run=04369883 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-22T03:45:02.135Z level=INFO run=04369883 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-22T03:45:02.135Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-22T03:45:02.136Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u type=entries backend=node ignores=0 http.span=125 role=server
+timestamp=2026-12-22T03:45:02.168Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/.config/opencode type=directory backend=inotify ignores=6 http.span=157 role=server
+timestamp=2026-12-22T03:45:02.180Z level=INFO run=04369883 message="location services booted" directory=/tmp/verify-Wwp41A/u workspaceID=undefined durationMs=112 http.span=169 role=server
+timestamp=2026-12-22T03:45:02.184Z level=INFO run=04369883 msg="loading plugin" id=sshaaf/remiq#e4bb098cb906895a02f999a61f4eb9a19504fbcc entrypoint=file:///tmp/verify-Wwp41A/u/cache/opencode/npm/git-remiq-978ca7f2c930/1797911100945/node_modules/remiq/bin/install.js http.span=173 role=server
+timestamp=2026-12-22T03:45:02.187Z level=WARN run=04369883 message="failed to load plugin" target=sshaaf/remiq#e4bb098cb906895a02f999a61f4eb9a19504fbcc ref=err_8f40c289 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=176 role=server
+timestamp=2026-12-22T03:45:02.705Z level=ERROR run=04369883 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=694 role=server
+timestamp=2026-12-22T03:45:02.881Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:02.883Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:02.883Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:02.914Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:02.916Z level=INFO run=04369883 message="watcher started" path=/tmp/verify-Wwp41A/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:02.949Z level=INFO run=04369883 message=event event.id=evt_29bda45e5001dMOa58oNi1p6jO event.created=1797911102949 event.type=provider.updated event.location.directory=/tmp/verify-Wwp41A/u event.location.workspaceID=undefined event.data={} http.span=938 role=server
+timestamp=2026-12-22T03:45:02.998Z level=INFO run=04369883 message=event event.id=evt_29bda4615001ENZVZDNz7My7dd event.created=1797911102997 event.type=model.updated event.location.directory=/tmp/verify-Wwp41A/u event.location.workspaceID=undefined event.data={} http.span=987 role=server
+timestamp=2026-12-22T03:45:03.035Z level=INFO run=04369883 message=event event.id=evt_29bda463a001B6oIqHtbrRILUa event.created=1797911103034 event.type=agent.updated event.location.directory=/tmp/verify-Wwp41A/u event.location.workspaceID=undefined event.data={} http.span=1024 role=server
+timestamp=2026-12-22T03:45:03.035Z level=INFO run=04369883 message=event event.id=evt_29bda463b001NU7mlLiXs92aWu event.created=1797911103035 event.type=command.updated event.location.directory=/tmp/verify-Wwp41A/u event.location.workspaceID=undefined event.data={} http.span=1024 role=server
+timestamp=2026-12-22T03:45:03.292Z level=INFO run=04369883 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:45:03.292Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:45:03.293Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:45:03.300Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:45:03.300Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:45:03.302Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:45:03.340Z level=INFO run=04369883 message="watcher stopped" path=/etc type=entries http.span=1329 role=server
+timestamp=2026-12-22T03:45:03.340Z level=INFO run=04369883 message="watcher stopped" path=/ type=entries http.span=1329 role=server
+timestamp=2026-12-22T03:45:03.340Z level=INFO run=04369883 message="watcher stopped" path=/tmp type=entries http.span=1329 role=server
+timestamp=2026-12-22T03:45:03.341Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A type=entries http.span=1330 role=server
+timestamp=2026-12-22T03:45:03.342Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u type=entries http.span=1331 role=server
+timestamp=2026-12-22T03:45:03.342Z level=INFO run=04369883 message="watcher stopped" path=/tmp/verify-Wwp41A/u/.config/opencode type=directory http.span=1331 role=server

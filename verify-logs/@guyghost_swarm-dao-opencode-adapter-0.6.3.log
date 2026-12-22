@@ -1,0 +1,47 @@
+spec: @guyghost/swarm-dao-opencode-adapter@0.6.3
+apiNames: @guyghost/swarm-dao-opencode-adapter, swarm-dao-opencode-adapter
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-j6kxyN/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33391
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:45:18.362Z level=INFO run=432cf1a1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@guyghost/swarm-dao-opencode-adapter@0.6.3\"]" role=cli
+timestamp=2026-12-22T03:45:21.324Z level=INFO run=bf91f955 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33391\"]" role=cli
+timestamp=2026-12-22T03:45:21.505Z level=INFO run=bf91f955 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:45:21.531Z level=INFO run=bf91f955 message="database schema bootstrap completed" migrations=79 durationMs=26 role=server
+timestamp=2026-12-22T03:45:21.763Z level=INFO run=bf91f955 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-22T03:45:21.763Z level=INFO run=bf91f955 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-22T03:45:21.764Z level=INFO run=bf91f955 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T03:45:21.764Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T03:45:21.764Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T03:45:21.779Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/.config/opencode type=directory backend=inotify ignores=6 http.span=88 role=server
+timestamp=2026-12-22T03:45:21.787Z level=INFO run=bf91f955 message="location services booted" directory=/tmp/verify-j6kxyN/u workspaceID=undefined durationMs=48 http.span=96 role=server
+timestamp=2026-12-22T03:45:21.795Z level=INFO run=bf91f955 msg="loading plugin" id=@guyghost/swarm-dao-opencode-adapter@0.6.3 entrypoint=file:///tmp/verify-j6kxyN/u/cache/opencode/npm/@guyghost/swarm-dao-opencode-adapter@0.6.3/1797911121016/node_modules/@guyghost/swarm-dao-opencode-adapter/dist/index.js http.span=104 role=server
+timestamp=2026-12-22T03:45:21.828Z level=WARN run=bf91f955 message="failed to load plugin" target=@guyghost/swarm-dao-opencode-adapter@0.6.3 ref=err_8e0f2a76 cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-j6kxyN/u/cache/opencode/npm/@guyghost/swarm-dao-opencode-adapter@0.6.3/1797911121016/node_modules/@guyghost/swarm-dao-opencode-adapter/dist/index.js)])" http.span=137 role=server
+timestamp=2026-12-22T03:45:22.320Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:22.321Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:22.321Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:22.337Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:22.338Z level=INFO run=bf91f955 message="watcher started" path=/tmp/verify-j6kxyN/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:45:22.355Z level=INFO run=bf91f955 message=event event.id=evt_29bda91b3001Tr4sXy9FRG6uZ1 event.created=1797911122355 event.type=provider.updated event.location.directory=/tmp/verify-j6kxyN/u event.location.workspaceID=undefined event.data={} http.span=664 role=server
+timestamp=2026-12-22T03:45:22.371Z level=INFO run=bf91f955 message=event event.id=evt_29bda91c3001h2S8xhNy9rzz15 event.created=1797911122371 event.type=model.updated event.location.directory=/tmp/verify-j6kxyN/u event.location.workspaceID=undefined event.data={} http.span=680 role=server
+timestamp=2026-12-22T03:45:22.379Z level=INFO run=bf91f955 message=event event.id=evt_29bda91cb0017U7KyD0hSWGh5u event.created=1797911122379 event.type=agent.updated event.location.directory=/tmp/verify-j6kxyN/u event.location.workspaceID=undefined event.data={} http.span=688 role=server
+timestamp=2026-12-22T03:45:22.379Z level=INFO run=bf91f955 message=event event.id=evt_29bda91cb002IoYLIP24Sk6wi7 event.created=1797911122379 event.type=command.updated event.location.directory=/tmp/verify-j6kxyN/u event.location.workspaceID=undefined event.data={} http.span=688 role=server
+timestamp=2026-12-22T03:45:22.435Z level=ERROR run=bf91f955 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=744 role=server
+timestamp=2026-12-22T03:45:22.557Z level=INFO run=bf91f955 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:45:22.557Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:45:22.557Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:45:22.561Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:45:22.561Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:45:22.563Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:45:22.582Z level=INFO run=bf91f955 message="watcher stopped" path=/etc type=entries http.span=891 role=server
+timestamp=2026-12-22T03:45:22.582Z level=INFO run=bf91f955 message="watcher stopped" path=/ type=entries http.span=891 role=server
+timestamp=2026-12-22T03:45:22.582Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp type=entries http.span=891 role=server
+timestamp=2026-12-22T03:45:22.582Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN type=entries http.span=891 role=server
+timestamp=2026-12-22T03:45:22.582Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u type=entries http.span=891 role=server
+timestamp=2026-12-22T03:45:22.583Z level=INFO run=bf91f955 message="watcher stopped" path=/tmp/verify-j6kxyN/u/.config/opencode type=directory http.span=892 role=server

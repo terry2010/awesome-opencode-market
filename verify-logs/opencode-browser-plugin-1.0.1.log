@@ -1,0 +1,48 @@
+spec: opencode-browser-plugin@1.0.1
+apiNames: opencode-browser-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LDX0uv/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39555
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:44:52.914Z level=INFO run=b0724275 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-browser-plugin@1.0.1\"]" role=cli
+timestamp=2026-12-22T03:44:58.156Z level=INFO run=dcbee4f5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39555\"]" role=cli
+timestamp=2026-12-22T03:44:58.305Z level=INFO run=dcbee4f5 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:44:58.319Z level=INFO run=dcbee4f5 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:44:58.355Z level=INFO run=dcbee4f5 message="database schema bootstrap completed" migrations=79 durationMs=36 role=server
+timestamp=2026-12-22T03:44:58.619Z level=INFO run=dcbee4f5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-22T03:44:58.620Z level=INFO run=dcbee4f5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=49 role=server
+timestamp=2026-12-22T03:44:58.620Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=49 role=server
+timestamp=2026-12-22T03:44:58.621Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv type=entries backend=node ignores=0 http.span=50 role=server
+timestamp=2026-12-22T03:44:58.621Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u type=entries backend=node ignores=0 http.span=50 role=server
+timestamp=2026-12-22T03:44:58.636Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/.config/opencode type=directory backend=inotify ignores=6 http.span=65 role=server
+timestamp=2026-12-22T03:44:58.641Z level=INFO run=dcbee4f5 message="location services booted" directory=/tmp/verify-LDX0uv/u workspaceID=undefined durationMs=44 http.span=70 role=server
+timestamp=2026-12-22T03:44:58.649Z level=INFO run=dcbee4f5 msg="loading plugin" id=opencode-browser-plugin@1.0.1 entrypoint=file:///tmp/verify-LDX0uv/u/cache/opencode/npm/opencode-browser-plugin@1.0.1/1797911097887/node_modules/opencode-browser-plugin/index.ts http.span=78 role=server
+timestamp=2026-12-22T03:44:59.031Z level=WARN run=dcbee4f5 message="failed to load plugin" target=opencode-browser-plugin@1.0.1 ref=err_4b78e44b cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=460 role=server
+timestamp=2026-12-22T03:44:59.385Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:59.386Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:59.387Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:59.400Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:59.401Z level=INFO run=dcbee4f5 message="watcher started" path=/tmp/verify-LDX0uv/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:44:59.416Z level=INFO run=dcbee4f5 message=event event.id=evt_29bda3817001MREspHSaBMNevc event.created=1797911099416 event.type=provider.updated event.location.directory=/tmp/verify-LDX0uv/u event.location.workspaceID=undefined event.data={} http.span=845 role=server
+timestamp=2026-12-22T03:44:59.430Z level=INFO run=dcbee4f5 message=event event.id=evt_29bda3826001LB1YWjzLQCHF4y event.created=1797911099430 event.type=model.updated event.location.directory=/tmp/verify-LDX0uv/u event.location.workspaceID=undefined event.data={} http.span=859 role=server
+timestamp=2026-12-22T03:44:59.436Z level=INFO run=dcbee4f5 message=event event.id=evt_29bda382c001jT5xpAz3gFEvhv event.created=1797911099436 event.type=agent.updated event.location.directory=/tmp/verify-LDX0uv/u event.location.workspaceID=undefined event.data={} http.span=865 role=server
+timestamp=2026-12-22T03:44:59.436Z level=INFO run=dcbee4f5 message=event event.id=evt_29bda382c002ajRFWySsW9fRoZ event.created=1797911099436 event.type=command.updated event.location.directory=/tmp/verify-LDX0uv/u event.location.workspaceID=undefined event.data={} http.span=865 role=server
+timestamp=2026-12-22T03:44:59.485Z level=ERROR run=dcbee4f5 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=914 role=server
+timestamp=2026-12-22T03:44:59.799Z level=INFO run=dcbee4f5 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:44:59.799Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:44:59.799Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:44:59.802Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:44:59.802Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:59.802Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/etc type=entries http.span=1247 role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/ type=entries http.span=1247 role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp type=entries http.span=1247 role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv type=entries http.span=1247 role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u type=entries http.span=1247 role=server
+timestamp=2026-12-22T03:44:59.818Z level=INFO run=dcbee4f5 message="watcher stopped" path=/tmp/verify-LDX0uv/u/.config/opencode type=directory http.span=1247 role=server
