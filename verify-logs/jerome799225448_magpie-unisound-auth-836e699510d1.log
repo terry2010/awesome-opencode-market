@@ -1,0 +1,48 @@
+spec: jerome799225448/magpie-unisound-auth#836e699510d11263e4807b6dacdcb2ec4eaa3a7b
+apiNames: jerome799225448/magpie-unisound-auth, magpie-unisound-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-HbpzjO/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46617
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:34.610Z level=INFO run=d2973507 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"jerome799225448/magpie-unisound-auth#836e699510d11263e4807b6dacdcb2ec4eaa3a7b\"]" role=cli
+timestamp=2026-12-22T03:55:35.206Z level=INFO run=cbef0db8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46617\"]" role=cli
+timestamp=2026-12-22T03:55:35.385Z level=INFO run=cbef0db8 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:35.397Z level=INFO run=cbef0db8 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:55:35.404Z level=INFO run=cbef0db8 message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-22T03:55:35.743Z level=INFO run=cbef0db8 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T03:55:35.744Z level=INFO run=cbef0db8 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:55:35.744Z level=INFO run=cbef0db8 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:55:35.744Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:55:35.744Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:55:35.765Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/.config/opencode type=directory backend=inotify ignores=6 http.span=95 role=server
+timestamp=2026-12-22T03:55:35.773Z level=INFO run=cbef0db8 message="location services booted" directory=/tmp/verify-HbpzjO/u workspaceID=undefined durationMs=57 http.span=103 role=server
+timestamp=2026-12-22T03:55:35.782Z level=INFO run=cbef0db8 msg="loading plugin" id=jerome799225448/magpie-unisound-auth#836e699510d11263e4807b6dacdcb2ec4eaa3a7b entrypoint=file:///tmp/verify-HbpzjO/u/cache/opencode/npm/git-magpie-unisound-auth-a3202d7b6039/1797911735030/node_modules/magpie-unisound-auth/index.mjs http.span=112 role=server
+timestamp=2026-12-22T03:55:35.784Z level=WARN run=cbef0db8 message="failed to load plugin" target=jerome799225448/magpie-unisound-auth#836e699510d11263e4807b6dacdcb2ec4eaa3a7b ref=err_286225cd cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=114 role=server
+timestamp=2026-12-22T03:55:36.408Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:36.409Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:36.409Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:36.431Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:36.432Z level=INFO run=cbef0db8 message="watcher started" path=/tmp/verify-HbpzjO/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:36.456Z level=INFO run=cbef0db8 message=event event.id=evt_29be3f087001BB05R6kgDGBQ7L event.created=1797911736455 event.type=provider.updated event.location.directory=/tmp/verify-HbpzjO/u event.location.workspaceID=undefined event.data={} http.span=786 role=server
+timestamp=2026-12-22T03:55:36.475Z level=INFO run=cbef0db8 message=event event.id=evt_29be3f09b001uZqVAo6oOsnwFK event.created=1797911736475 event.type=model.updated event.location.directory=/tmp/verify-HbpzjO/u event.location.workspaceID=undefined event.data={} http.span=805 role=server
+timestamp=2026-12-22T03:55:36.490Z level=INFO run=cbef0db8 message=event event.id=evt_29be3f0aa001CN4v2XwSrnpSIG event.created=1797911736490 event.type=agent.updated event.location.directory=/tmp/verify-HbpzjO/u event.location.workspaceID=undefined event.data={} http.span=820 role=server
+timestamp=2026-12-22T03:55:36.491Z level=INFO run=cbef0db8 message=event event.id=evt_29be3f0ab001LKmBlH234vw95g event.created=1797911736491 event.type=command.updated event.location.directory=/tmp/verify-HbpzjO/u event.location.workspaceID=undefined event.data={} http.span=821 role=server
+timestamp=2026-12-22T03:55:36.609Z level=ERROR run=cbef0db8 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=939 role=server
+timestamp=2026-12-22T03:55:36.640Z level=INFO run=cbef0db8 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:36.640Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:36.640Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:36.643Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:36.643Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:36.643Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:36.663Z level=INFO run=cbef0db8 message="watcher stopped" path=/etc type=entries http.span=993 role=server
+timestamp=2026-12-22T03:55:36.663Z level=INFO run=cbef0db8 message="watcher stopped" path=/ type=entries http.span=993 role=server
+timestamp=2026-12-22T03:55:36.663Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp type=entries http.span=993 role=server
+timestamp=2026-12-22T03:55:36.663Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO type=entries http.span=993 role=server
+timestamp=2026-12-22T03:55:36.663Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u type=entries http.span=993 role=server
+timestamp=2026-12-22T03:55:36.667Z level=INFO run=cbef0db8 message="watcher stopped" path=/tmp/verify-HbpzjO/u/.config/opencode type=directory http.span=997 role=server

@@ -1,0 +1,48 @@
+spec: aqiu817/magpie-hunyuan-translate#307185439dd7452666360d9354bbd14736ef7915
+apiNames: aqiu817/magpie-hunyuan-translate, magpie-hunyuan-translate
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-sRDXyE/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45287
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:23.398Z level=INFO run=2fb4ca7f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"aqiu817/magpie-hunyuan-translate#307185439dd7452666360d9354bbd14736ef7915\"]" role=cli
+timestamp=2026-12-22T03:55:27.667Z level=INFO run=c46cc818 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45287\"]" role=cli
+timestamp=2026-12-22T03:55:27.983Z level=INFO run=c46cc818 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:28.032Z level=INFO run=c46cc818 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:55:28.058Z level=INFO run=c46cc818 message="database schema bootstrap completed" migrations=79 durationMs=75 role=server
+timestamp=2026-12-22T03:55:28.493Z level=INFO run=c46cc818 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T03:55:28.493Z level=INFO run=c46cc818 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=172 role=server
+timestamp=2026-12-22T03:55:28.494Z level=INFO run=c46cc818 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T03:55:28.494Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2026-12-22T03:55:28.495Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u type=entries backend=node ignores=0 http.span=174 role=server
+timestamp=2026-12-22T03:55:28.519Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/.config/opencode type=directory backend=inotify ignores=6 http.span=198 role=server
+timestamp=2026-12-22T03:55:28.528Z level=INFO run=c46cc818 message="location services booted" directory=/tmp/verify-sRDXyE/u workspaceID=undefined durationMs=119 http.span=207 role=server
+timestamp=2026-12-22T03:55:28.543Z level=INFO run=c46cc818 msg="loading plugin" id=aqiu817/magpie-hunyuan-translate#307185439dd7452666360d9354bbd14736ef7915 entrypoint=file:///tmp/verify-sRDXyE/u/cache/opencode/npm/git-magpie-hunyuan-translate-ea8e443f7c33/1797911727241/node_modules/magpie-hunyuan-translate/index.mjs http.span=222 role=server
+timestamp=2026-12-22T03:55:28.549Z level=WARN run=c46cc818 message="failed to load plugin" target=aqiu817/magpie-hunyuan-translate#307185439dd7452666360d9354bbd14736ef7915 ref=err_dc9f1c0e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=228 role=server
+timestamp=2026-12-22T03:55:29.631Z level=ERROR run=c46cc818 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1310 role=server
+timestamp=2026-12-22T03:55:29.833Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:29.835Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:29.835Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:29.967Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:29.971Z level=INFO run=c46cc818 message="watcher started" path=/tmp/verify-sRDXyE/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:30.016Z level=INFO run=c46cc818 message=event event.id=evt_29be3d760001setnMRti9ngmH1 event.created=1797911730016 event.type=provider.updated event.location.directory=/tmp/verify-sRDXyE/u event.location.workspaceID=undefined event.data={} http.span=1695 role=server
+timestamp=2026-12-22T03:55:30.050Z level=INFO run=c46cc818 message=event event.id=evt_29be3d781001c1d1s1HttiNAJ9 event.created=1797911730050 event.type=model.updated event.location.directory=/tmp/verify-sRDXyE/u event.location.workspaceID=undefined event.data={} http.span=1729 role=server
+timestamp=2026-12-22T03:55:30.065Z level=INFO run=c46cc818 message=event event.id=evt_29be3d791001tv1yLSM4QSpYwR event.created=1797911730065 event.type=agent.updated event.location.directory=/tmp/verify-sRDXyE/u event.location.workspaceID=undefined event.data={} http.span=1744 role=server
+timestamp=2026-12-22T03:55:30.066Z level=INFO run=c46cc818 message=event event.id=evt_29be3d792001Mzsibl4VhNJ2p1 event.created=1797911730066 event.type=command.updated event.location.directory=/tmp/verify-sRDXyE/u event.location.workspaceID=undefined event.data={} http.span=1745 role=server
+timestamp=2026-12-22T03:55:30.533Z level=INFO run=c46cc818 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:30.533Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:30.533Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:30.539Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:30.539Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:30.539Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:30.584Z level=INFO run=c46cc818 message="watcher stopped" path=/etc type=entries http.span=2263 role=server
+timestamp=2026-12-22T03:55:30.585Z level=INFO run=c46cc818 message="watcher stopped" path=/ type=entries http.span=2264 role=server
+timestamp=2026-12-22T03:55:30.585Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp type=entries http.span=2264 role=server
+timestamp=2026-12-22T03:55:30.585Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE type=entries http.span=2264 role=server
+timestamp=2026-12-22T03:55:30.585Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u type=entries http.span=2264 role=server
+timestamp=2026-12-22T03:55:30.592Z level=INFO run=c46cc818 message="watcher stopped" path=/tmp/verify-sRDXyE/u/.config/opencode type=directory http.span=2271 role=server

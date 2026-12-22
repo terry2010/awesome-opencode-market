@@ -1,0 +1,48 @@
+spec: Rick-Hlp/magpie-junie-bridge#5975bbc48e94d05642c3df63a434b1529797d03f
+apiNames: Rick-Hlp/magpie-junie-bridge, magpie-junie-bridge, rick-hlp/magpie-junie-bridge
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-fBSWAD/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46781
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:20.804Z level=INFO run=f1fceeb4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Rick-Hlp/magpie-junie-bridge#5975bbc48e94d05642c3df63a434b1529797d03f\"]" role=cli
+timestamp=2026-12-22T03:55:21.872Z level=INFO run=2e576543 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46781\"]" role=cli
+timestamp=2026-12-22T03:55:22.340Z level=INFO run=2e576543 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:22.386Z level=INFO run=2e576543 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-22T03:55:22.405Z level=INFO run=2e576543 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:55:22.786Z level=INFO run=2e576543 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T03:55:22.787Z level=INFO run=2e576543 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T03:55:22.788Z level=INFO run=2e576543 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T03:55:22.788Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T03:55:22.789Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-22T03:55:22.836Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/.config/opencode type=directory backend=inotify ignores=6 http.span=167 role=server
+timestamp=2026-12-22T03:55:22.851Z level=INFO run=2e576543 message="location services booted" directory=/tmp/verify-fBSWAD/u workspaceID=undefined durationMs=103 http.span=182 role=server
+timestamp=2026-12-22T03:55:22.879Z level=INFO run=2e576543 msg="loading plugin" id=Rick-Hlp/magpie-junie-bridge#5975bbc48e94d05642c3df63a434b1529797d03f entrypoint=file:///tmp/verify-fBSWAD/u/cache/opencode/npm/git-magpie-junie-bridge-0560989e627f/1797911721477/node_modules/magpie-junie-bridge/server.mjs http.span=210 role=server
+timestamp=2026-12-22T03:55:22.895Z level=WARN run=2e576543 message="failed to load plugin" target=Rick-Hlp/magpie-junie-bridge#5975bbc48e94d05642c3df63a434b1529797d03f ref=err_3f6c0e68 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=226 role=server
+timestamp=2026-12-22T03:55:23.871Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:23.875Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:23.876Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:23.907Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:23.908Z level=INFO run=2e576543 message="watcher started" path=/tmp/verify-fBSWAD/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:23.954Z level=INFO run=2e576543 message=event event.id=evt_29be3bfb0001vM58sSZxPDr2LO event.created=1797911723952 event.type=provider.updated event.location.directory=/tmp/verify-fBSWAD/u event.location.workspaceID=undefined event.data={} http.span=1285 role=server
+timestamp=2026-12-22T03:55:24.007Z level=INFO run=2e576543 message=event event.id=evt_29be3bfdd001tyrls5jJO98qtN event.created=1797911724007 event.type=model.updated event.location.directory=/tmp/verify-fBSWAD/u event.location.workspaceID=undefined event.data={} http.span=1338 role=server
+timestamp=2026-12-22T03:55:24.035Z level=INFO run=2e576543 message=event event.id=evt_29be3c003001xcEmr2j3P5C3qE event.created=1797911724035 event.type=agent.updated event.location.directory=/tmp/verify-fBSWAD/u event.location.workspaceID=undefined event.data={} http.span=1366 role=server
+timestamp=2026-12-22T03:55:24.036Z level=INFO run=2e576543 message=event event.id=evt_29be3c004001tZchP78UDsScnL event.created=1797911724036 event.type=command.updated event.location.directory=/tmp/verify-fBSWAD/u event.location.workspaceID=undefined event.data={} http.span=1367 role=server
+timestamp=2026-12-22T03:55:24.157Z level=INFO run=2e576543 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:24.157Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:24.158Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:24.163Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:24.164Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:24.164Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:24.174Z level=ERROR run=2e576543 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1505 role=server
+timestamp=2026-12-22T03:55:24.185Z level=INFO run=2e576543 message="watcher stopped" path=/etc type=entries http.span=1516 role=server
+timestamp=2026-12-22T03:55:24.185Z level=INFO run=2e576543 message="watcher stopped" path=/ type=entries http.span=1516 role=server
+timestamp=2026-12-22T03:55:24.185Z level=INFO run=2e576543 message="watcher stopped" path=/tmp type=entries http.span=1516 role=server
+timestamp=2026-12-22T03:55:24.185Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD type=entries http.span=1516 role=server
+timestamp=2026-12-22T03:55:24.185Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u type=entries http.span=1516 role=server
+timestamp=2026-12-22T03:55:24.191Z level=INFO run=2e576543 message="watcher stopped" path=/tmp/verify-fBSWAD/u/.config/opencode type=directory http.span=1522 role=server

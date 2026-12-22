@@ -1,0 +1,48 @@
+spec: CribbNicolas/deltadictum#fea217bfa5dc00b5fd3ed8675ca1a204595eb38b
+apiNames: CribbNicolas/deltadictum, deltadictum, cribbnicolas/deltadictum
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-n2jFFL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37191
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:13.818Z level=INFO run=12a5527a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"CribbNicolas/deltadictum#fea217bfa5dc00b5fd3ed8675ca1a204595eb38b\"]" role=cli
+timestamp=2026-12-22T03:55:16.153Z level=INFO run=fdea20ce message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37191\"]" role=cli
+timestamp=2026-12-22T03:55:16.661Z level=INFO run=fdea20ce message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:16.712Z level=INFO run=fdea20ce message="database schema bootstrap completed" migrations=79 durationMs=51 role=server
+timestamp=2026-12-22T03:55:16.733Z level=INFO run=fdea20ce message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:55:17.220Z level=INFO run=fdea20ce message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T03:55:17.224Z level=INFO run=fdea20ce message="watcher started" path=/ type=entries backend=node ignores=0 http.span=189 role=server
+timestamp=2026-12-22T03:55:17.224Z level=INFO run=fdea20ce message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=189 role=server
+timestamp=2026-12-22T03:55:17.225Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL type=entries backend=node ignores=0 http.span=190 role=server
+timestamp=2026-12-22T03:55:17.225Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u type=entries backend=node ignores=0 http.span=190 role=server
+timestamp=2026-12-22T03:55:17.312Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=277 role=server
+timestamp=2026-12-22T03:55:17.352Z level=INFO run=fdea20ce message="location services booted" directory=/tmp/verify-n2jFFL/u workspaceID=undefined durationMs=243 http.span=317 role=server
+timestamp=2026-12-22T03:55:17.380Z level=INFO run=fdea20ce msg="loading plugin" id=CribbNicolas/deltadictum#fea217bfa5dc00b5fd3ed8675ca1a204595eb38b entrypoint=file:///tmp/verify-n2jFFL/u/cache/opencode/npm/git-deltadictum-c8212252b361/1797911715851/node_modules/deltadictum/adapters/opencode/index.js http.span=345 role=server
+timestamp=2026-12-22T03:55:17.387Z level=WARN run=fdea20ce message="failed to load plugin" target=CribbNicolas/deltadictum#fea217bfa5dc00b5fd3ed8675ca1a204595eb38b ref=err_a0d40b9c cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=352 role=server
+timestamp=2026-12-22T03:55:18.371Z level=ERROR run=fdea20ce message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1336 role=server
+timestamp=2026-12-22T03:55:18.808Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:18.809Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:18.809Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:18.883Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:18.892Z level=INFO run=fdea20ce message="watcher started" path=/tmp/verify-n2jFFL/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:18.970Z level=INFO run=fdea20ce message=event event.id=evt_29be3ac3a001SzKEzu826QjETs event.created=1797911718970 event.type=provider.updated event.location.directory=/tmp/verify-n2jFFL/u event.location.workspaceID=undefined event.data={} http.span=1935 role=server
+timestamp=2026-12-22T03:55:19.031Z level=INFO run=fdea20ce message=event event.id=evt_29be3ac74001x0OMZza1sZwzW7 event.created=1797911719031 event.type=model.updated event.location.directory=/tmp/verify-n2jFFL/u event.location.workspaceID=undefined event.data={} http.span=1996 role=server
+timestamp=2026-12-22T03:55:19.056Z level=INFO run=fdea20ce message=event event.id=evt_29be3ac90001Y41EO0ddDM7i3n event.created=1797911719056 event.type=agent.updated event.location.directory=/tmp/verify-n2jFFL/u event.location.workspaceID=undefined event.data={} http.span=2021 role=server
+timestamp=2026-12-22T03:55:19.056Z level=INFO run=fdea20ce message=event event.id=evt_29be3ac9000202c2Bde7091BIL event.created=1797911719056 event.type=command.updated event.location.directory=/tmp/verify-n2jFFL/u event.location.workspaceID=undefined event.data={} http.span=2021 role=server
+timestamp=2026-12-22T03:55:19.500Z level=INFO run=fdea20ce message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:19.501Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:19.501Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:19.511Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:19.511Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:19.512Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:19.562Z level=INFO run=fdea20ce message="watcher stopped" path=/etc type=entries http.span=2527 role=server
+timestamp=2026-12-22T03:55:19.563Z level=INFO run=fdea20ce message="watcher stopped" path=/ type=entries http.span=2528 role=server
+timestamp=2026-12-22T03:55:19.563Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp type=entries http.span=2528 role=server
+timestamp=2026-12-22T03:55:19.563Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL type=entries http.span=2528 role=server
+timestamp=2026-12-22T03:55:19.563Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u type=entries http.span=2528 role=server
+timestamp=2026-12-22T03:55:19.572Z level=INFO run=fdea20ce message="watcher stopped" path=/tmp/verify-n2jFFL/u/.config/opencode type=directory http.span=2537 role=server

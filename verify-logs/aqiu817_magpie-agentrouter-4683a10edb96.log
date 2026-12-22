@@ -1,0 +1,48 @@
+spec: aqiu817/magpie-agentrouter#4683a10edb96a4e8962d843f59d1c12f0da93fff
+apiNames: aqiu817/magpie-agentrouter, magpie-agentrouter
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-cMGGZV/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34559
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:18.606Z level=INFO run=4d3296b9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"aqiu817/magpie-agentrouter#4683a10edb96a4e8962d843f59d1c12f0da93fff\"]" role=cli
+timestamp=2026-12-22T03:55:19.251Z level=INFO run=c8084021 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34559\"]" role=cli
+timestamp=2026-12-22T03:55:19.415Z level=INFO run=c8084021 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:55:19.438Z level=INFO run=c8084021 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:19.457Z level=INFO run=c8084021 message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-22T03:55:19.763Z level=INFO run=c8084021 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T03:55:19.764Z level=INFO run=c8084021 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-22T03:55:19.765Z level=INFO run=c8084021 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-22T03:55:19.765Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-22T03:55:19.766Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2026-12-22T03:55:19.788Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/.config/opencode type=directory backend=inotify ignores=6 http.span=108 role=server
+timestamp=2026-12-22T03:55:19.800Z level=INFO run=c8084021 message="location services booted" directory=/tmp/verify-cMGGZV/u workspaceID=undefined durationMs=74 http.span=120 role=server
+timestamp=2026-12-22T03:55:19.806Z level=INFO run=c8084021 msg="loading plugin" id=aqiu817/magpie-agentrouter#4683a10edb96a4e8962d843f59d1c12f0da93fff entrypoint=file:///tmp/verify-cMGGZV/u/cache/opencode/npm/git-magpie-agentrouter-8ff50c93850e/1797911719020/node_modules/magpie-agentrouter/index.mjs http.span=126 role=server
+timestamp=2026-12-22T03:55:19.809Z level=WARN run=c8084021 message="failed to load plugin" target=aqiu817/magpie-agentrouter#4683a10edb96a4e8962d843f59d1c12f0da93fff ref=err_70c3ff34 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=129 role=server
+timestamp=2026-12-22T03:55:20.500Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:20.502Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:20.502Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:20.527Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:20.528Z level=INFO run=c8084021 message="watcher started" path=/tmp/verify-cMGGZV/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:20.566Z level=INFO run=c8084021 message=event event.id=evt_29be3b276001Xj4mzAJm7ZfeiW event.created=1797911720566 event.type=provider.updated event.location.directory=/tmp/verify-cMGGZV/u event.location.workspaceID=undefined event.data={} http.span=886 role=server
+timestamp=2026-12-22T03:55:20.598Z level=INFO run=c8084021 message=event event.id=evt_29be3b296001xFm7y4uMwUsFrB event.created=1797911720598 event.type=model.updated event.location.directory=/tmp/verify-cMGGZV/u event.location.workspaceID=undefined event.data={} http.span=918 role=server
+timestamp=2026-12-22T03:55:20.615Z level=INFO run=c8084021 message=event event.id=evt_29be3b2a7001TRtgNu0epUHDbU event.created=1797911720615 event.type=agent.updated event.location.directory=/tmp/verify-cMGGZV/u event.location.workspaceID=undefined event.data={} http.span=935 role=server
+timestamp=2026-12-22T03:55:20.616Z level=INFO run=c8084021 message=event event.id=evt_29be3b2a800152F4bni5wQH4uG event.created=1797911720616 event.type=command.updated event.location.directory=/tmp/verify-cMGGZV/u event.location.workspaceID=undefined event.data={} http.span=936 role=server
+timestamp=2026-12-22T03:55:20.758Z level=ERROR run=c8084021 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1078 role=server
+timestamp=2026-12-22T03:55:20.924Z level=INFO run=c8084021 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:20.924Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:20.925Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:20.933Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:20.934Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:20.935Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:20.974Z level=INFO run=c8084021 message="watcher stopped" path=/etc type=entries http.span=1294 role=server
+timestamp=2026-12-22T03:55:20.974Z level=INFO run=c8084021 message="watcher stopped" path=/ type=entries http.span=1294 role=server
+timestamp=2026-12-22T03:55:20.974Z level=INFO run=c8084021 message="watcher stopped" path=/tmp type=entries http.span=1294 role=server
+timestamp=2026-12-22T03:55:20.975Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV type=entries http.span=1295 role=server
+timestamp=2026-12-22T03:55:20.975Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u type=entries http.span=1295 role=server
+timestamp=2026-12-22T03:55:20.980Z level=INFO run=c8084021 message="watcher stopped" path=/tmp/verify-cMGGZV/u/.config/opencode type=directory http.span=1300 role=server

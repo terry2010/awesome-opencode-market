@@ -1,0 +1,47 @@
+spec: aqiu817/magpie-unisound#2c15b7c8ac463a0d139dec1c5ffe0f40a7488fe1
+apiNames: aqiu817/magpie-unisound, magpie-unisound
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Em6rV2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38943
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:55:09.101Z level=INFO run=a3028b93 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"aqiu817/magpie-unisound#2c15b7c8ac463a0d139dec1c5ffe0f40a7488fe1\"]" role=cli
+timestamp=2026-12-22T03:55:09.967Z level=INFO run=089b4bfe message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38943\"]" role=cli
+timestamp=2026-12-22T03:55:10.085Z level=INFO run=089b4bfe message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:55:10.099Z level=INFO run=089b4bfe message="database schema bootstrap completed" migrations=79 durationMs=14 role=server
+timestamp=2026-12-22T03:55:10.228Z level=INFO run=089b4bfe message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T03:55:10.228Z level=INFO run=089b4bfe message="watcher started" path=/ type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T03:55:10.229Z level=INFO run=089b4bfe message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:55:10.229Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2 type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:55:10.229Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-22T03:55:10.246Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=97 role=server
+timestamp=2026-12-22T03:55:10.260Z level=INFO run=089b4bfe msg="loading plugin" id=aqiu817/magpie-unisound#2c15b7c8ac463a0d139dec1c5ffe0f40a7488fe1 entrypoint=file:///tmp/verify-Em6rV2/u/cache/opencode/npm/git-magpie-unisound-738eea50222f/1797911709775/node_modules/magpie-unisound/index.mjs http.span=111 role=server
+timestamp=2026-12-22T03:55:10.263Z level=WARN run=089b4bfe message="failed to load plugin" target=aqiu817/magpie-unisound#2c15b7c8ac463a0d139dec1c5ffe0f40a7488fe1 ref=err_cc6c5bcf cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=114 role=server
+timestamp=2026-12-22T03:55:10.272Z level=INFO run=089b4bfe message="location services booted" directory=/tmp/verify-Em6rV2/u workspaceID=undefined durationMs=92 http.span=123 role=server
+timestamp=2026-12-22T03:55:10.703Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:10.704Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:10.704Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:10.726Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:10.727Z level=INFO run=089b4bfe message="watcher started" path=/tmp/verify-Em6rV2/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:55:10.745Z level=INFO run=089b4bfe message=event event.id=evt_29be38c19001XSZ0Xqy4mmdyRR event.created=1797911710745 event.type=provider.updated event.location.directory=/tmp/verify-Em6rV2/u event.location.workspaceID=undefined event.data={} http.span=596 role=server
+timestamp=2026-12-22T03:55:10.764Z level=INFO run=089b4bfe message=event event.id=evt_29be38c2c001xgkupTCTDlCs41 event.created=1797911710764 event.type=model.updated event.location.directory=/tmp/verify-Em6rV2/u event.location.workspaceID=undefined event.data={} http.span=615 role=server
+timestamp=2026-12-22T03:55:10.771Z level=INFO run=089b4bfe message=event event.id=evt_29be38c330016LxqDQOp5go3Nn event.created=1797911710771 event.type=agent.updated event.location.directory=/tmp/verify-Em6rV2/u event.location.workspaceID=undefined event.data={} http.span=622 role=server
+timestamp=2026-12-22T03:55:10.772Z level=INFO run=089b4bfe message=event event.id=evt_29be38c34001gw0qDy0EzpMA5i event.created=1797911710772 event.type=command.updated event.location.directory=/tmp/verify-Em6rV2/u event.location.workspaceID=undefined event.data={} http.span=623 role=server
+timestamp=2026-12-22T03:55:10.947Z level=ERROR run=089b4bfe message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=798 role=server
+timestamp=2026-12-22T03:55:11.177Z level=INFO run=089b4bfe message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:55:11.177Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:55:11.177Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:55:11.181Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:55:11.181Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:11.181Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:55:11.199Z level=INFO run=089b4bfe message="watcher stopped" path=/etc type=entries http.span=1050 role=server
+timestamp=2026-12-22T03:55:11.199Z level=INFO run=089b4bfe message="watcher stopped" path=/ type=entries http.span=1050 role=server
+timestamp=2026-12-22T03:55:11.200Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:55:11.200Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2 type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:55:11.200Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u type=entries http.span=1051 role=server
+timestamp=2026-12-22T03:55:11.202Z level=INFO run=089b4bfe message="watcher stopped" path=/tmp/verify-Em6rV2/u/.config/opencode type=directory http.span=1053 role=server
