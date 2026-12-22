@@ -1,0 +1,47 @@
+spec: @forget2save/opencode-trajectory@0.1.1
+apiNames: @forget2save/opencode-trajectory, opencode-trajectory
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-jI35io/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33543
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:19:03.193Z level=INFO run=067db2c1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@forget2save/opencode-trajectory@0.1.1\"]" role=cli
+timestamp=2026-12-22T04:19:09.034Z level=INFO run=99138ea6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33543\"]" role=cli
+timestamp=2026-12-22T04:19:09.252Z level=INFO run=99138ea6 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:19:09.270Z level=INFO run=99138ea6 message="database schema bootstrap completed" migrations=79 durationMs=18 role=server
+timestamp=2026-12-22T04:19:09.513Z level=INFO run=99138ea6 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-22T04:19:09.513Z level=INFO run=99138ea6 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-22T04:19:09.514Z level=INFO run=99138ea6 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=56 role=server
+timestamp=2026-12-22T04:19:09.514Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io type=entries backend=node ignores=0 http.span=56 role=server
+timestamp=2026-12-22T04:19:09.515Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-22T04:19:09.531Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/.config/opencode type=directory backend=inotify ignores=6 http.span=73 role=server
+timestamp=2026-12-22T04:19:09.544Z level=INFO run=99138ea6 message="location services booted" directory=/tmp/verify-jI35io/u workspaceID=undefined durationMs=55 http.span=86 role=server
+timestamp=2026-12-22T04:19:09.559Z level=INFO run=99138ea6 msg="loading plugin" id=@forget2save/opencode-trajectory@0.1.1 entrypoint=file:///tmp/verify-jI35io/u/cache/opencode/npm/@forget2save/opencode-trajectory@0.1.1/1797913148807/node_modules/@forget2save/opencode-trajectory/dist/index.js http.span=101 role=server
+timestamp=2026-12-22T04:19:09.601Z level=WARN run=99138ea6 message="failed to load plugin" target=@forget2save/opencode-trajectory@0.1.1 ref=err_091f1b2c cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=143 role=server
+timestamp=2026-12-22T04:19:10.283Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:19:10.284Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:19:10.284Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:19:10.309Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:19:10.314Z level=INFO run=99138ea6 message="watcher started" path=/tmp/verify-jI35io/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:19:10.338Z level=INFO run=99138ea6 message=event event.id=evt_29bf98382001fQ1xCc5936fNn6 event.created=1797913150338 event.type=provider.updated event.location.directory=/tmp/verify-jI35io/u event.location.workspaceID=undefined event.data={} http.span=880 role=server
+timestamp=2026-12-22T04:19:10.359Z level=INFO run=99138ea6 message=event event.id=evt_29bf98397001vWMJROHt8z8eAD event.created=1797913150359 event.type=model.updated event.location.directory=/tmp/verify-jI35io/u event.location.workspaceID=undefined event.data={} http.span=901 role=server
+timestamp=2026-12-22T04:19:10.371Z level=INFO run=99138ea6 message=event event.id=evt_29bf983a2001zTdH2PXu0dyF2a event.created=1797913150370 event.type=agent.updated event.location.directory=/tmp/verify-jI35io/u event.location.workspaceID=undefined event.data={} http.span=913 role=server
+timestamp=2026-12-22T04:19:10.371Z level=INFO run=99138ea6 message=event event.id=evt_29bf983a3001SLEfan9FyYfyok event.created=1797913150371 event.type=command.updated event.location.directory=/tmp/verify-jI35io/u event.location.workspaceID=undefined event.data={} http.span=913 role=server
+timestamp=2026-12-22T04:19:10.490Z level=ERROR run=99138ea6 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1032 role=server
+timestamp=2026-12-22T04:19:10.699Z level=INFO run=99138ea6 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:19:10.700Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:19:10.700Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:19:10.702Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:19:10.703Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:19:10.703Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:19:10.722Z level=INFO run=99138ea6 message="watcher stopped" path=/etc type=entries http.span=1264 role=server
+timestamp=2026-12-22T04:19:10.722Z level=INFO run=99138ea6 message="watcher stopped" path=/ type=entries http.span=1264 role=server
+timestamp=2026-12-22T04:19:10.722Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp type=entries http.span=1264 role=server
+timestamp=2026-12-22T04:19:10.722Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io type=entries http.span=1264 role=server
+timestamp=2026-12-22T04:19:10.722Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u type=entries http.span=1264 role=server
+timestamp=2026-12-22T04:19:10.728Z level=INFO run=99138ea6 message="watcher stopped" path=/tmp/verify-jI35io/u/.config/opencode type=directory http.span=1270 role=server

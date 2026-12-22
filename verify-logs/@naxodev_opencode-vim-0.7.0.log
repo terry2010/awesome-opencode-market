@@ -1,0 +1,25 @@
+spec: @naxodev/opencode-vim@0.7.0
+apiNames: @naxodev/opencode-vim, opencode-vim
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-sSnWeJ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41699
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:19:29.130Z level=INFO run=14274358 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@naxodev/opencode-vim@0.7.0\"]" role=cli
+timestamp=2026-12-22T04:19:30.149Z level=INFO run=51179869 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41699\"]" role=cli
+timestamp=2026-12-22T04:19:30.531Z level=INFO run=51179869 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:19:30.604Z level=INFO run=51179869 message="database schema bootstrap completed" migrations=79 durationMs=73 role=server
+timestamp=2026-12-22T04:19:30.815Z level=INFO run=51179869 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=130 role=server
+timestamp=2026-12-22T04:19:30.815Z level=INFO run=51179869 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=130 role=server
+timestamp=2026-12-22T04:19:30.816Z level=INFO run=51179869 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=131 role=server
+timestamp=2026-12-22T04:19:30.816Z level=INFO run=51179869 message="watcher started" path=/tmp/verify-sSnWeJ type=entries backend=node ignores=0 http.span=131 role=server
+timestamp=2026-12-22T04:19:30.817Z level=INFO run=51179869 message="watcher started" path=/tmp/verify-sSnWeJ/u type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-22T04:19:30.836Z level=INFO run=51179869 message="watcher started" path=/tmp/verify-sSnWeJ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=151 role=server
+timestamp=2026-12-22T04:19:30.848Z level=INFO run=51179869 message="location services booted" directory=/tmp/verify-sSnWeJ/u workspaceID=undefined durationMs=92 http.span=163 role=server
+timestamp=2026-12-22T04:19:30.854Z level=INFO run=51179869 msg="loading plugin" id=@naxodev/opencode-vim@0.7.0 entrypoint=file:///tmp/verify-sSnWeJ/u/cache/opencode/npm/@naxodev/opencode-vim@0.7.0/1797913169779/node_modules/@naxodev/opencode-vim/dist/index.js http.span=169 role=server
+timestamp=2026-12-22T04:19:30.863Z level=WARN run=51179869 message="failed to load plugin" target=@naxodev/opencode-vim@0.7.0 ref=err_5b809827 cause="Cause([Die(ResolveMessage: Cannot find package '@opentui/solid' imported from /tmp/verify-sSnWeJ/u/cache/opencode/npm/@naxodev/opencode-vim@0.7.0/1797913169779/node_modules/@naxodev/opencode-vim/dist/index.js)])" http.span=178 role=server
