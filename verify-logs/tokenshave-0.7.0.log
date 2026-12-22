@@ -3,45 +3,29 @@ apiNames: tokenshave
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-gOB11w/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-GUt9NL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:43821
+server listening on http://127.0.0.1:33709
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.1s  layer @opencode/Worktree releasing
+  0.1s  layer @opencode/example/LocationServiceMap releasing
+  0.1s  layer @opencode/LocationLifecycle releasing
+  0.1s  layer @opencode/Permission releasing
+  0.1s  layer @opencode/Config releasing
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T11:23:35.472Z level=INFO run=20fdac1f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"tokenshave@0.7.0\"]" role=cli
-timestamp=2026-12-22T11:23:36.025Z level=INFO run=fecb04f8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43821\"]" role=cli
-timestamp=2026-12-22T11:23:36.417Z level=INFO run=fecb04f8 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T11:23:36.480Z level=INFO run=fecb04f8 message="database schema bootstrap completed" migrations=79 durationMs=63 role=server
-timestamp=2026-12-22T11:23:36.649Z level=INFO run=fecb04f8 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=88 role=server
-timestamp=2026-12-22T11:23:36.650Z level=INFO run=fecb04f8 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=89 role=server
-timestamp=2026-12-22T11:23:36.652Z level=INFO run=fecb04f8 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=91 role=server
-timestamp=2026-12-22T11:23:36.652Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w type=entries backend=node ignores=0 http.span=91 role=server
-timestamp=2026-12-22T11:23:36.652Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u type=entries backend=node ignores=0 http.span=91 role=server
-timestamp=2026-12-22T11:23:36.672Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/.config/opencode type=directory backend=inotify ignores=6 http.span=111 role=server
-timestamp=2026-12-22T11:23:36.678Z level=INFO run=fecb04f8 message="location services booted" directory=/tmp/verify-gOB11w/u workspaceID=undefined durationMs=75 http.span=117 role=server
-timestamp=2026-12-22T11:23:36.693Z level=INFO run=fecb04f8 msg="loading plugin" id=tokenshave@0.7.0 entrypoint=file:///tmp/verify-gOB11w/u/cache/opencode/npm/tokenshave@0.7.0/1797938615697/node_modules/tokenshave/dist/src/index.js http.span=132 role=server
-timestamp=2026-12-22T11:23:36.703Z level=WARN run=fecb04f8 message="failed to load plugin" target=tokenshave@0.7.0 ref=err_e1ea4eb2 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=142 role=server
-timestamp=2026-12-22T11:23:37.344Z level=ERROR run=fecb04f8 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=783 role=server
-timestamp=2026-12-22T11:23:37.348Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T11:23:37.349Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T11:23:37.349Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T11:23:37.364Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T11:23:37.365Z level=INFO run=fecb04f8 message="watcher started" path=/tmp/verify-gOB11w/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T11:23:37.383Z level=INFO run=fecb04f8 message=event event.id=evt_29d7e1c27001UXMbct4kmy2xLk event.created=1797938617383 event.type=provider.updated event.location.directory=/tmp/verify-gOB11w/u event.location.workspaceID=undefined event.data={} http.span=822 role=server
-timestamp=2026-12-22T11:23:37.399Z level=INFO run=fecb04f8 message=event event.id=evt_29d7e1c37001sqzgn6WGACZqZx event.created=1797938617399 event.type=model.updated event.location.directory=/tmp/verify-gOB11w/u event.location.workspaceID=undefined event.data={} http.span=838 role=server
-timestamp=2026-12-22T11:23:37.411Z level=INFO run=fecb04f8 message=event event.id=evt_29d7e1c43001wmwO1XMEgWeNN1 event.created=1797938617411 event.type=agent.updated event.location.directory=/tmp/verify-gOB11w/u event.location.workspaceID=undefined event.data={} http.span=850 role=server
-timestamp=2026-12-22T11:23:37.411Z level=INFO run=fecb04f8 message=event event.id=evt_29d7e1c43002GX7jneCevWSUQM event.created=1797938617411 event.type=command.updated event.location.directory=/tmp/verify-gOB11w/u event.location.workspaceID=undefined event.data={} http.span=850 role=server
-timestamp=2026-12-22T11:23:37.928Z level=INFO run=fecb04f8 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T11:23:37.928Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T11:23:37.928Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T11:23:37.931Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T11:23:37.932Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T11:23:37.932Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T11:23:37.974Z level=INFO run=fecb04f8 message="watcher stopped" path=/etc type=entries http.span=1413 role=server
-timestamp=2026-12-22T11:23:37.974Z level=INFO run=fecb04f8 message="watcher stopped" path=/ type=entries http.span=1413 role=server
-timestamp=2026-12-22T11:23:37.974Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp type=entries http.span=1413 role=server
-timestamp=2026-12-22T11:23:37.978Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w type=entries http.span=1417 role=server
-timestamp=2026-12-22T11:23:37.978Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u type=entries http.span=1417 role=server
-timestamp=2026-12-22T11:23:37.979Z level=INFO run=fecb04f8 message="watcher stopped" path=/tmp/verify-gOB11w/u/.config/opencode type=directory http.span=1418 role=server
+timestamp=2026-12-22T11:27:53.780Z level=INFO run=78d97836 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"tokenshave@0.7.0\"]" role=cli
+timestamp=2026-12-22T11:27:54.496Z level=INFO run=a8646b0c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33709\"]" role=cli
+timestamp=2026-12-22T11:27:54.775Z level=INFO run=a8646b0c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:27:54.794Z level=INFO run=a8646b0c message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-22T11:27:54.964Z level=INFO run=a8646b0c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=63 role=server
+timestamp=2026-12-22T11:27:54.965Z level=INFO run=a8646b0c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-22T11:27:54.965Z level=INFO run=a8646b0c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-22T11:27:54.965Z level=INFO run=a8646b0c message="watcher started" path=/tmp/verify-GUt9NL type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-22T11:27:54.965Z level=INFO run=a8646b0c message="watcher started" path=/tmp/verify-GUt9NL/u type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-22T11:27:54.982Z level=INFO run=a8646b0c message="watcher started" path=/tmp/verify-GUt9NL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=81 role=server
+timestamp=2026-12-22T11:27:54.999Z level=INFO run=a8646b0c message="location services booted" directory=/tmp/verify-GUt9NL/u workspaceID=undefined durationMs=61 http.span=98 role=server
+timestamp=2026-12-22T11:27:55.013Z level=INFO run=a8646b0c msg="loading plugin" id=tokenshave@0.7.0 entrypoint=file:///tmp/verify-GUt9NL/u/cache/opencode/npm/tokenshave@0.7.0/1797938874189/node_modules/tokenshave/dist/src/index.js http.span=112 role=server
+timestamp=2026-12-22T11:27:55.020Z level=WARN run=a8646b0c message="failed to load plugin" target=tokenshave@0.7.0 ref=err_9645656b cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=119 role=server

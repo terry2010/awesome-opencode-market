@@ -1,0 +1,25 @@
+spec: @hughcube/statusline@1.5.16
+apiNames: @hughcube/statusline, statusline
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-32n0qj/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37727
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:28:20.218Z level=INFO run=cfb9c1f5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@hughcube/statusline@1.5.16\"]" role=cli
+timestamp=2026-12-22T11:28:21.399Z level=INFO run=066e7c9f message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37727\"]" role=cli
+timestamp=2026-12-22T11:28:21.663Z level=INFO run=066e7c9f message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:28:21.722Z level=INFO run=066e7c9f message="database schema bootstrap completed" migrations=79 durationMs=59 role=server
+timestamp=2026-12-22T11:28:21.932Z level=INFO run=066e7c9f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=135 role=server
+timestamp=2026-12-22T11:28:21.933Z level=INFO run=066e7c9f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T11:28:21.933Z level=INFO run=066e7c9f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T11:28:21.933Z level=INFO run=066e7c9f message="watcher started" path=/tmp/verify-32n0qj type=entries backend=node ignores=0 http.span=136 role=server
+timestamp=2026-12-22T11:28:21.934Z level=INFO run=066e7c9f message="watcher started" path=/tmp/verify-32n0qj/u type=entries backend=node ignores=0 http.span=137 role=server
+timestamp=2026-12-22T11:28:21.970Z level=INFO run=066e7c9f message="watcher started" path=/tmp/verify-32n0qj/u/.config/opencode type=directory backend=inotify ignores=6 http.span=173 role=server
+timestamp=2026-12-22T11:28:21.997Z level=INFO run=066e7c9f message="location services booted" directory=/tmp/verify-32n0qj/u workspaceID=undefined durationMs=104 http.span=200 role=server
+timestamp=2026-12-22T11:28:22.008Z level=INFO run=066e7c9f msg="loading plugin" id=@hughcube/statusline@1.5.16 entrypoint=file:///tmp/verify-32n0qj/u/cache/opencode/npm/@hughcube/statusline@1.5.16/1797938901074/node_modules/@hughcube/statusline/src/index.ts http.span=211 role=server
+timestamp=2026-12-22T11:28:22.018Z level=WARN run=066e7c9f message="failed to load plugin" target=@hughcube/statusline@1.5.16 ref=err_06ae70a1 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=221 role=server

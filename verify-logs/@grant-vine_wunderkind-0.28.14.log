@@ -1,0 +1,48 @@
+spec: @grant-vine/wunderkind@0.28.14
+apiNames: @grant-vine/wunderkind, wunderkind
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-uYPIm1/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36971
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:28:21.825Z level=INFO run=f04baf59 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@grant-vine/wunderkind@0.28.14\"]" role=cli
+timestamp=2026-12-22T11:28:40.038Z level=INFO run=97d2c751 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36971\"]" role=cli
+timestamp=2026-12-22T11:28:40.373Z level=INFO run=97d2c751 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:28:40.439Z level=INFO run=97d2c751 message="database schema bootstrap completed" migrations=79 durationMs=66 role=server
+timestamp=2026-12-22T11:28:40.464Z level=INFO run=97d2c751 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:28:41.015Z level=INFO run=97d2c751 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=260 role=server
+timestamp=2026-12-22T11:28:41.016Z level=INFO run=97d2c751 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=261 role=server
+timestamp=2026-12-22T11:28:41.016Z level=INFO run=97d2c751 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=261 role=server
+timestamp=2026-12-22T11:28:41.019Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1 type=entries backend=node ignores=0 http.span=264 role=server
+timestamp=2026-12-22T11:28:41.021Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u type=entries backend=node ignores=0 http.span=266 role=server
+timestamp=2026-12-22T11:28:41.097Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/.config/opencode type=directory backend=inotify ignores=6 http.span=342 role=server
+timestamp=2026-12-22T11:28:41.120Z level=INFO run=97d2c751 message="location services booted" directory=/tmp/verify-uYPIm1/u workspaceID=undefined durationMs=223 http.span=365 role=server
+timestamp=2026-12-22T11:28:41.150Z level=INFO run=97d2c751 msg="loading plugin" id=@grant-vine/wunderkind@0.28.14 entrypoint=file:///tmp/verify-uYPIm1/u/cache/opencode/npm/@grant-vine/wunderkind@0.28.14/1797938919596/node_modules/@grant-vine/wunderkind/dist/index.js http.span=395 role=server
+timestamp=2026-12-22T11:28:41.395Z level=WARN run=97d2c751 message="failed to load plugin" target=@grant-vine/wunderkind@0.28.14 ref=err_d64f2881 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=640 role=server
+timestamp=2026-12-22T11:28:42.278Z level=ERROR run=97d2c751 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1523 role=server
+timestamp=2026-12-22T11:28:42.455Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:28:42.457Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:28:42.457Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:28:42.503Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:28:42.510Z level=INFO run=97d2c751 message="watcher started" path=/tmp/verify-uYPIm1/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:28:42.574Z level=INFO run=97d2c751 message=event event.id=evt_29d82c44e001uFYYG1eu7oIfwX event.created=1797938922574 event.type=provider.updated event.location.directory=/tmp/verify-uYPIm1/u event.location.workspaceID=undefined event.data={} http.span=1819 role=server
+timestamp=2026-12-22T11:28:42.627Z level=INFO run=97d2c751 message=event event.id=evt_29d82c482001dGpJSuusrxLbda event.created=1797938922626 event.type=model.updated event.location.directory=/tmp/verify-uYPIm1/u event.location.workspaceID=undefined event.data={} http.span=1872 role=server
+timestamp=2026-12-22T11:28:42.656Z level=INFO run=97d2c751 message=event event.id=evt_29d82c49f001ZZSBZ8oA0TM3Sy event.created=1797938922655 event.type=agent.updated event.location.directory=/tmp/verify-uYPIm1/u event.location.workspaceID=undefined event.data={} http.span=1901 role=server
+timestamp=2026-12-22T11:28:42.656Z level=INFO run=97d2c751 message=event event.id=evt_29d82c4a0001B1U2h1Ixb4pF73 event.created=1797938922656 event.type=command.updated event.location.directory=/tmp/verify-uYPIm1/u event.location.workspaceID=undefined event.data={} http.span=1901 role=server
+timestamp=2026-12-22T11:28:42.951Z level=INFO run=97d2c751 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:28:42.952Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:28:42.952Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:28:42.959Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:28:42.960Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:28:42.960Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:28:43.004Z level=INFO run=97d2c751 message="watcher stopped" path=/etc type=entries http.span=2249 role=server
+timestamp=2026-12-22T11:28:43.005Z level=INFO run=97d2c751 message="watcher stopped" path=/ type=entries http.span=2250 role=server
+timestamp=2026-12-22T11:28:43.005Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp type=entries http.span=2250 role=server
+timestamp=2026-12-22T11:28:43.005Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1 type=entries http.span=2250 role=server
+timestamp=2026-12-22T11:28:43.007Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u type=entries http.span=2252 role=server
+timestamp=2026-12-22T11:28:43.007Z level=INFO run=97d2c751 message="watcher stopped" path=/tmp/verify-uYPIm1/u/.config/opencode type=directory http.span=2252 role=server
