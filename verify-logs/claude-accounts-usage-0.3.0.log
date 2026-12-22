@@ -1,0 +1,27 @@
+spec: claude-accounts-usage@0.3.0
+apiNames: claude-accounts-usage
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-6oGuXS/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44127
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:58:23.332Z level=INFO run=15635cd6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"claude-accounts-usage@0.3.0\"]" role=cli
+timestamp=2026-12-22T10:58:32.397Z level=INFO run=91fe348b message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44127\"]" role=cli
+timestamp=2026-12-22T10:58:32.704Z level=INFO run=91fe348b message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:58:32.763Z level=INFO run=91fe348b message="database schema bootstrap completed" migrations=79 durationMs=59 role=server
+timestamp=2026-12-22T10:58:32.965Z level=INFO run=91fe348b message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T10:58:32.966Z level=INFO run=91fe348b message="watcher started" path=/ type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-22T10:58:32.966Z level=INFO run=91fe348b message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-22T10:58:32.967Z level=INFO run=91fe348b message="watcher started" path=/tmp/verify-6oGuXS type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T10:58:32.967Z level=INFO run=91fe348b message="watcher started" path=/tmp/verify-6oGuXS/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T10:58:32.988Z level=INFO run=91fe348b message="watcher started" path=/tmp/verify-6oGuXS/u/.config/opencode type=directory backend=inotify ignores=6 http.span=142 role=server
+timestamp=2026-12-22T10:58:33.000Z level=INFO run=91fe348b message="location services booted" directory=/tmp/verify-6oGuXS/u workspaceID=undefined durationMs=86 http.span=154 role=server
+timestamp=2026-12-22T10:58:33.009Z level=INFO run=91fe348b msg="loading plugin" id=claude-accounts-usage@0.3.0 entrypoint=file:///tmp/verify-6oGuXS/u/cache/opencode/npm/claude-accounts-usage@0.3.0/1797937111836/node_modules/claude-accounts-usage/dist/tui.js http.span=163 role=server
+timestamp=2026-12-22T10:58:33.060Z level=WARN run=91fe348b message="failed to load plugin" target=claude-accounts-usage@0.3.0 ref=err_1bf0d231 cause="Cause([Die(Error: Environment variable \"OPENTUI_FORCE_WCWIDTH\" is already registered with different configuration. Existing: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations when the variable is present\",\"type\":\"string\",\"required\":false}, New: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations\",\"type\":\"boolean\",\"default\":false})])" http.span=214 role=server

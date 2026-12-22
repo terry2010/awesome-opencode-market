@@ -3,11 +3,14 @@ apiNames: @alexsan-dev/san-ai-harness, san-ai-harness
 verdict: plugin load terminates the opencode host process (exit code 1) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:44383
+server listening on http://127.0.0.1:35651
 [31m[ERR_UNKNOWN_COMMAND] Unknown command: serve[0m
   -> Fix: run "san-harness --help" to list available commands.
   -> Docs: https://github.com/alexsan-dev/san_ai_harness/blob/main/docs/TROUBLESHOOTING.md#err-unknown-command
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T10:54:14.578Z level=INFO run=33ed7bdf message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@alexsan-dev/san-ai-harness@3.0.2\"]" role=cli
+timestamp=2026-12-22T10:57:44.426Z level=INFO run=5239f0c7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@alexsan-dev/san-ai-harness@3.0.2\"]" role=cli
+timestamp=2026-12-22T10:57:45.176Z level=INFO run=9feaf1a5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"35651\"]" role=cli
+timestamp=2026-12-22T10:57:45.860Z level=INFO run=9feaf1a5 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:57:46.092Z level=INFO run=9feaf1a5 message="database schema bootstrap completed" migrations=79 durationMs=232 role=server

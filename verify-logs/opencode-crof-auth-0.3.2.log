@@ -1,0 +1,48 @@
+spec: opencode-crof-auth@0.3.2
+apiNames: opencode-crof-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-cVEmwe/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36645
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:57:57.909Z level=INFO run=9dc71312 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-crof-auth@0.3.2\"]" role=cli
+timestamp=2026-12-22T10:58:00.401Z level=INFO run=03652554 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36645\"]" role=cli
+timestamp=2026-12-22T10:58:00.758Z level=INFO run=03652554 message="Sent HTTP response" http.span=8 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T10:58:00.809Z level=INFO run=03652554 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:58:00.870Z level=INFO run=03652554 message="database schema bootstrap completed" migrations=79 durationMs=61 role=server
+timestamp=2026-12-22T10:58:01.133Z level=INFO run=03652554 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-22T10:58:01.135Z level=INFO run=03652554 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-22T10:58:01.136Z level=INFO run=03652554 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T10:58:01.137Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T10:58:01.137Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T10:58:01.170Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/.config/opencode type=directory backend=inotify ignores=6 http.span=144 role=server
+timestamp=2026-12-22T10:58:01.186Z level=INFO run=03652554 message="location services booted" directory=/tmp/verify-cVEmwe/u workspaceID=undefined durationMs=103 http.span=160 role=server
+timestamp=2026-12-22T10:58:01.201Z level=INFO run=03652554 msg="loading plugin" id=opencode-crof-auth@0.3.2 entrypoint=file:///tmp/verify-cVEmwe/u/cache/opencode/npm/opencode-crof-auth@0.3.2/1797937079900/node_modules/opencode-crof-auth/dist/index.js http.span=175 role=server
+timestamp=2026-12-22T10:58:01.203Z level=WARN run=03652554 message="failed to load plugin" target=opencode-crof-auth@0.3.2 ref=err_53276e22 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=177 role=server
+timestamp=2026-12-22T10:58:02.082Z level=ERROR run=03652554 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1056 role=server
+timestamp=2026-12-22T10:58:02.508Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:02.509Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:02.509Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:02.562Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:02.569Z level=INFO run=03652554 message="watcher started" path=/tmp/verify-cVEmwe/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:02.710Z level=INFO run=03652554 message=event event.id=evt_29d66b156001JAu5HALyq3p7Ka event.created=1797937082710 event.type=provider.updated event.location.directory=/tmp/verify-cVEmwe/u event.location.workspaceID=undefined event.data={} http.span=1684 role=server
+timestamp=2026-12-22T10:58:02.769Z level=INFO run=03652554 message=event event.id=evt_29d66b191001Z42Jm2rEowvDWN event.created=1797937082769 event.type=model.updated event.location.directory=/tmp/verify-cVEmwe/u event.location.workspaceID=undefined event.data={} http.span=1743 role=server
+timestamp=2026-12-22T10:58:02.799Z level=INFO run=03652554 message=event event.id=evt_29d66b1af001oYT8atvyIzOI2j event.created=1797937082799 event.type=agent.updated event.location.directory=/tmp/verify-cVEmwe/u event.location.workspaceID=undefined event.data={} http.span=1773 role=server
+timestamp=2026-12-22T10:58:02.803Z level=INFO run=03652554 message=event event.id=evt_29d66b1b3001ji5SCfAP43hRBS event.created=1797937082803 event.type=command.updated event.location.directory=/tmp/verify-cVEmwe/u event.location.workspaceID=undefined event.data={} http.span=1777 role=server
+timestamp=2026-12-22T10:58:02.992Z level=INFO run=03652554 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:58:02.993Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:58:02.993Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:58:03.002Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:58:03.004Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:58:03.005Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:58:03.041Z level=INFO run=03652554 message="watcher stopped" path=/etc type=entries http.span=2015 role=server
+timestamp=2026-12-22T10:58:03.043Z level=INFO run=03652554 message="watcher stopped" path=/ type=entries http.span=2017 role=server
+timestamp=2026-12-22T10:58:03.043Z level=INFO run=03652554 message="watcher stopped" path=/tmp type=entries http.span=2017 role=server
+timestamp=2026-12-22T10:58:03.043Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe type=entries http.span=2017 role=server
+timestamp=2026-12-22T10:58:03.044Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u type=entries http.span=2018 role=server
+timestamp=2026-12-22T10:58:03.046Z level=INFO run=03652554 message="watcher stopped" path=/tmp/verify-cVEmwe/u/.config/opencode type=directory http.span=2020 role=server

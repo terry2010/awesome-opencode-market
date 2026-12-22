@@ -1,0 +1,47 @@
+spec: opencode-costs-tui@2.1.2
+apiNames: opencode-costs-tui
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-IpnrQC/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33835
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T10:57:48.779Z level=INFO run=5e3102b0 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-costs-tui@2.1.2\"]" role=cli
+timestamp=2026-12-22T10:57:54.952Z level=INFO run=40c09925 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33835\"]" role=cli
+timestamp=2026-12-22T10:57:55.194Z level=INFO run=40c09925 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:57:55.240Z level=INFO run=40c09925 message="database schema bootstrap completed" migrations=79 durationMs=46 role=server
+timestamp=2026-12-22T10:57:55.480Z level=INFO run=40c09925 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T10:57:55.482Z level=INFO run=40c09925 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=113 role=server
+timestamp=2026-12-22T10:57:55.484Z level=INFO run=40c09925 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=115 role=server
+timestamp=2026-12-22T10:57:55.484Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC type=entries backend=node ignores=0 http.span=115 role=server
+timestamp=2026-12-22T10:57:55.485Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2026-12-22T10:57:55.511Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/.config/opencode type=directory backend=inotify ignores=6 http.span=142 role=server
+timestamp=2026-12-22T10:57:55.537Z level=INFO run=40c09925 msg="loading plugin" id=opencode-costs-tui@2.1.2 entrypoint=file:///tmp/verify-IpnrQC/u/cache/opencode/npm/opencode-costs-tui@2.1.2/1797937074435/node_modules/opencode-costs-tui/dist/tui.js http.span=168 role=server
+timestamp=2026-12-22T10:57:55.592Z level=WARN run=40c09925 message="failed to load plugin" target=opencode-costs-tui@2.1.2 ref=err_3cfd427a cause="Cause([Die(Error: Environment variable \"OPENTUI_FORCE_UNICODE\" is already registered with different configuration. Existing: {\"name\":\"OPENTUI_FORCE_UNICODE\",\"description\":\"Use the Unicode width method (mode 2027) when the variable is present\",\"type\":\"string\",\"required\":false}, New: {\"name\":\"OPENTUI_FORCE_UNICODE\",\"description\":\"Force Mode 2026 Unicode support when the variable is present\",\"type\":\"string\",\"required\":false})])" http.span=223 role=server
+timestamp=2026-12-22T10:57:55.604Z level=INFO run=40c09925 message="location services booted" directory=/tmp/verify-IpnrQC/u workspaceID=undefined durationMs=174 http.span=235 role=server
+timestamp=2026-12-22T10:57:56.665Z level=ERROR run=40c09925 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1296 role=server
+timestamp=2026-12-22T10:57:56.683Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:57:56.686Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:57:56.688Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:57:56.725Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:57:56.727Z level=INFO run=40c09925 message="watcher started" path=/tmp/verify-IpnrQC/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:57:56.768Z level=INFO run=40c09925 message=event event.id=evt_29d669a1f001i97CkrLIeNU6vK event.created=1797937076767 event.type=provider.updated event.location.directory=/tmp/verify-IpnrQC/u event.location.workspaceID=undefined event.data={} http.span=1399 role=server
+timestamp=2026-12-22T10:57:56.803Z level=INFO run=40c09925 message=event event.id=evt_29d669a43001bhlPVHP49ekXNX event.created=1797937076803 event.type=model.updated event.location.directory=/tmp/verify-IpnrQC/u event.location.workspaceID=undefined event.data={} http.span=1434 role=server
+timestamp=2026-12-22T10:57:56.823Z level=INFO run=40c09925 message=event event.id=evt_29d669a57001z2af6ftocm4D55 event.created=1797937076823 event.type=agent.updated event.location.directory=/tmp/verify-IpnrQC/u event.location.workspaceID=undefined event.data={} http.span=1454 role=server
+timestamp=2026-12-22T10:57:56.824Z level=INFO run=40c09925 message=event event.id=evt_29d669a580010gPFYCvEH0ehiD event.created=1797937076824 event.type=command.updated event.location.directory=/tmp/verify-IpnrQC/u event.location.workspaceID=undefined event.data={} http.span=1455 role=server
+timestamp=2026-12-22T10:57:57.387Z level=INFO run=40c09925 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:57:57.387Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:57:57.387Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:57:57.391Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:57:57.391Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:57:57.391Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:57:57.414Z level=INFO run=40c09925 message="watcher stopped" path=/etc type=entries http.span=2045 role=server
+timestamp=2026-12-22T10:57:57.414Z level=INFO run=40c09925 message="watcher stopped" path=/ type=entries http.span=2045 role=server
+timestamp=2026-12-22T10:57:57.414Z level=INFO run=40c09925 message="watcher stopped" path=/tmp type=entries http.span=2045 role=server
+timestamp=2026-12-22T10:57:57.414Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC type=entries http.span=2045 role=server
+timestamp=2026-12-22T10:57:57.414Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u type=entries http.span=2045 role=server
+timestamp=2026-12-22T10:57:57.415Z level=INFO run=40c09925 message="watcher stopped" path=/tmp/verify-IpnrQC/u/.config/opencode type=directory http.span=2046 role=server

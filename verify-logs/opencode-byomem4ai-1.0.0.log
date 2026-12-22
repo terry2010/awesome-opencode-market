@@ -3,45 +3,46 @@ apiNames: opencode-byomem4ai
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-JIfsEh/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-Uipy4k/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:36293
+server listening on http://127.0.0.1:40755
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T10:54:18.446Z level=INFO run=6c71d9a2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-byomem4ai@1.0.0\"]" role=cli
-timestamp=2026-12-22T10:54:31.823Z level=INFO run=31f9ef20 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36293\"]" role=cli
-timestamp=2026-12-22T10:54:32.197Z level=INFO run=31f9ef20 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T10:54:32.248Z level=INFO run=31f9ef20 message="database schema bootstrap completed" migrations=79 durationMs=52 role=server
-timestamp=2026-12-22T10:54:32.668Z level=INFO run=31f9ef20 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=288 role=server
-timestamp=2026-12-22T10:54:32.669Z level=INFO run=31f9ef20 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=289 role=server
-timestamp=2026-12-22T10:54:32.670Z level=INFO run=31f9ef20 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=290 role=server
-timestamp=2026-12-22T10:54:32.671Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh type=entries backend=node ignores=0 http.span=291 role=server
-timestamp=2026-12-22T10:54:32.672Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u type=entries backend=node ignores=0 http.span=292 role=server
-timestamp=2026-12-22T10:54:32.704Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/.config/opencode type=directory backend=inotify ignores=6 http.span=324 role=server
-timestamp=2026-12-22T10:54:32.713Z level=INFO run=31f9ef20 message="location services booted" directory=/tmp/verify-JIfsEh/u workspaceID=undefined durationMs=226 http.span=333 role=server
-timestamp=2026-12-22T10:54:32.738Z level=INFO run=31f9ef20 msg="loading plugin" id=opencode-byomem4ai@1.0.0 entrypoint=file:///tmp/verify-JIfsEh/u/cache/opencode/npm/opencode-byomem4ai@1.0.0/1797936871185/node_modules/opencode-byomem4ai/src/index.ts http.span=358 role=server
-timestamp=2026-12-22T10:54:33.592Z level=ERROR run=31f9ef20 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1212 role=server
-timestamp=2026-12-22T10:54:34.048Z level=WARN run=31f9ef20 message="failed to load plugin" plugin.id=byomem4ai cause="Cause([Die(Error: BYOMem4AI requires options.url and options.source)])" http.span=1668 role=server
-timestamp=2026-12-22T10:54:34.055Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:54:34.056Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:54:34.057Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:54:34.117Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:54:34.123Z level=INFO run=31f9ef20 message="watcher started" path=/tmp/verify-JIfsEh/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T10:54:34.214Z level=INFO run=31f9ef20 message=event event.id=evt_29d6382e6001xWsjE5LxtIN9qe event.created=1797936874214 event.type=provider.updated event.location.directory=/tmp/verify-JIfsEh/u event.location.workspaceID=undefined event.data={} http.span=1834 role=server
-timestamp=2026-12-22T10:54:34.264Z level=INFO run=31f9ef20 message=event event.id=evt_29d6383180019ucvM6ZB9xdbjU event.created=1797936874264 event.type=model.updated event.location.directory=/tmp/verify-JIfsEh/u event.location.workspaceID=undefined event.data={} http.span=1884 role=server
-timestamp=2026-12-22T10:54:34.284Z level=INFO run=31f9ef20 message=event event.id=evt_29d63832c001PoihDAcVJNUEeN event.created=1797936874284 event.type=agent.updated event.location.directory=/tmp/verify-JIfsEh/u event.location.workspaceID=undefined event.data={} http.span=1904 role=server
-timestamp=2026-12-22T10:54:34.286Z level=INFO run=31f9ef20 message=event event.id=evt_29d63832e001WWgtvDJryfLi62 event.created=1797936874286 event.type=command.updated event.location.directory=/tmp/verify-JIfsEh/u event.location.workspaceID=undefined event.data={} http.span=1906 role=server
-timestamp=2026-12-22T10:54:34.705Z level=INFO run=31f9ef20 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T10:54:34.706Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T10:54:34.706Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T10:54:34.728Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T10:54:34.729Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T10:54:34.729Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T10:54:34.783Z level=INFO run=31f9ef20 message="watcher stopped" path=/etc type=entries http.span=2403 role=server
-timestamp=2026-12-22T10:54:34.783Z level=INFO run=31f9ef20 message="watcher stopped" path=/ type=entries http.span=2403 role=server
-timestamp=2026-12-22T10:54:34.784Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp type=entries http.span=2404 role=server
-timestamp=2026-12-22T10:54:34.784Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh type=entries http.span=2404 role=server
-timestamp=2026-12-22T10:54:34.784Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u type=entries http.span=2404 role=server
-timestamp=2026-12-22T10:54:34.811Z level=INFO run=31f9ef20 message="watcher stopped" path=/tmp/verify-JIfsEh/u/.config/opencode type=directory http.span=2431 role=server
+timestamp=2026-12-22T10:57:49.530Z level=INFO run=d9952b6f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-byomem4ai@1.0.0\"]" role=cli
+timestamp=2026-12-22T10:58:02.464Z level=INFO run=234b8457 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40755\"]" role=cli
+timestamp=2026-12-22T10:58:02.842Z level=INFO run=234b8457 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T10:58:02.882Z level=INFO run=234b8457 message="database schema bootstrap completed" migrations=79 durationMs=40 role=server
+timestamp=2026-12-22T10:58:02.902Z level=INFO run=234b8457 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T10:58:03.400Z level=INFO run=234b8457 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=226 role=server
+timestamp=2026-12-22T10:58:03.401Z level=INFO run=234b8457 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=227 role=server
+timestamp=2026-12-22T10:58:03.401Z level=INFO run=234b8457 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=227 role=server
+timestamp=2026-12-22T10:58:03.402Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k type=entries backend=node ignores=0 http.span=228 role=server
+timestamp=2026-12-22T10:58:03.402Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u type=entries backend=node ignores=0 http.span=228 role=server
+timestamp=2026-12-22T10:58:03.421Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/.config/opencode type=directory backend=inotify ignores=6 http.span=247 role=server
+timestamp=2026-12-22T10:58:03.433Z level=INFO run=234b8457 message="location services booted" directory=/tmp/verify-Uipy4k/u workspaceID=undefined durationMs=123 http.span=259 role=server
+timestamp=2026-12-22T10:58:03.449Z level=INFO run=234b8457 msg="loading plugin" id=opencode-byomem4ai@1.0.0 entrypoint=file:///tmp/verify-Uipy4k/u/cache/opencode/npm/opencode-byomem4ai@1.0.0/1797937082076/node_modules/opencode-byomem4ai/src/index.ts http.span=275 role=server
+timestamp=2026-12-22T10:58:04.117Z level=WARN run=234b8457 message="failed to load plugin" plugin.id=byomem4ai cause="Cause([Die(Error: BYOMem4AI requires options.url and options.source)])" http.span=943 role=server
+timestamp=2026-12-22T10:58:04.120Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:04.121Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:04.121Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:04.153Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:04.154Z level=INFO run=234b8457 message="watcher started" path=/tmp/verify-Uipy4k/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T10:58:04.184Z level=INFO run=234b8457 message=event event.id=evt_29d66b7180015HtgZ8kMHvvB1p event.created=1797937084184 event.type=provider.updated event.location.directory=/tmp/verify-Uipy4k/u event.location.workspaceID=undefined event.data={} http.span=1010 role=server
+timestamp=2026-12-22T10:58:04.213Z level=INFO run=234b8457 message=event event.id=evt_29d66b735001DR8444G3Vy0Dpm event.created=1797937084213 event.type=model.updated event.location.directory=/tmp/verify-Uipy4k/u event.location.workspaceID=undefined event.data={} http.span=1039 role=server
+timestamp=2026-12-22T10:58:04.222Z level=INFO run=234b8457 message=event event.id=evt_29d66b73e001H2X2eIqls4yOO1 event.created=1797937084222 event.type=agent.updated event.location.directory=/tmp/verify-Uipy4k/u event.location.workspaceID=undefined event.data={} http.span=1048 role=server
+timestamp=2026-12-22T10:58:04.223Z level=INFO run=234b8457 message=event event.id=evt_29d66b73f001HLOhlXjTebB432 event.created=1797937084223 event.type=command.updated event.location.directory=/tmp/verify-Uipy4k/u event.location.workspaceID=undefined event.data={} http.span=1049 role=server
+timestamp=2026-12-22T10:58:04.299Z level=ERROR run=234b8457 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1125 role=server
+timestamp=2026-12-22T10:58:04.449Z level=INFO run=234b8457 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T10:58:04.449Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T10:58:04.449Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T10:58:04.462Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T10:58:04.462Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:58:04.465Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T10:58:04.497Z level=INFO run=234b8457 message="watcher stopped" path=/etc type=entries http.span=1323 role=server
+timestamp=2026-12-22T10:58:04.498Z level=INFO run=234b8457 message="watcher stopped" path=/ type=entries http.span=1324 role=server
+timestamp=2026-12-22T10:58:04.498Z level=INFO run=234b8457 message="watcher stopped" path=/tmp type=entries http.span=1324 role=server
+timestamp=2026-12-22T10:58:04.498Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k type=entries http.span=1324 role=server
+timestamp=2026-12-22T10:58:04.498Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u type=entries http.span=1324 role=server
+timestamp=2026-12-22T10:58:04.506Z level=INFO run=234b8457 message="watcher stopped" path=/tmp/verify-Uipy4k/u/.config/opencode type=directory http.span=1332 role=server
