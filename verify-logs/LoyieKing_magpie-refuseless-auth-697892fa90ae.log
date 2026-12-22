@@ -1,0 +1,48 @@
+spec: LoyieKing/magpie-refuseless-auth#697892fa90ae375d134920c4e4084018d6027316
+apiNames: LoyieKing/magpie-refuseless-auth, magpie-refuseless-auth, loyieking/magpie-refuseless-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-bux4qB/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38295
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:34:44.611Z level=INFO run=fb63ced9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"LoyieKing/magpie-refuseless-auth#697892fa90ae375d134920c4e4084018d6027316\"]" role=cli
+timestamp=2026-12-22T03:34:45.769Z level=INFO run=1f39b8ee message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38295\"]" role=cli
+timestamp=2026-12-22T03:34:46.231Z level=INFO run=1f39b8ee message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:34:46.274Z level=INFO run=1f39b8ee message="database schema bootstrap completed" migrations=79 durationMs=43 role=server
+timestamp=2026-12-22T03:34:46.311Z level=INFO run=1f39b8ee message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:34:46.695Z level=INFO run=1f39b8ee message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-22T03:34:46.698Z level=INFO run=1f39b8ee message="watcher started" path=/ type=entries backend=node ignores=0 http.span=109 role=server
+timestamp=2026-12-22T03:34:46.699Z level=INFO run=1f39b8ee message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T03:34:46.699Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T03:34:46.700Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T03:34:46.745Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/.config/opencode type=directory backend=inotify ignores=6 http.span=156 role=server
+timestamp=2026-12-22T03:34:46.753Z level=INFO run=1f39b8ee message="location services booted" directory=/tmp/verify-bux4qB/u workspaceID=undefined durationMs=110 http.span=164 role=server
+timestamp=2026-12-22T03:34:46.767Z level=INFO run=1f39b8ee msg="loading plugin" id=LoyieKing/magpie-refuseless-auth#697892fa90ae375d134920c4e4084018d6027316 entrypoint=file:///tmp/verify-bux4qB/u/cache/opencode/npm/git-magpie-refuseless-auth-5f816c9cedef/1797910485343/node_modules/magpie-refuseless-auth/index.mjs http.span=178 role=server
+timestamp=2026-12-22T03:34:46.770Z level=WARN run=1f39b8ee message="failed to load plugin" target=LoyieKing/magpie-refuseless-auth#697892fa90ae375d134920c4e4084018d6027316 ref=err_993060ec cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=181 role=server
+timestamp=2026-12-22T03:34:47.774Z level=ERROR run=1f39b8ee message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1185 role=server
+timestamp=2026-12-22T03:34:47.778Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:47.780Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:47.781Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:47.825Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:47.833Z level=INFO run=1f39b8ee message="watcher started" path=/tmp/verify-bux4qB/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:47.869Z level=INFO run=1f39b8ee message=event event.id=evt_29bd0e33d001sNnk7wZIvK0hxP event.created=1797910487869 event.type=provider.updated event.location.directory=/tmp/verify-bux4qB/u event.location.workspaceID=undefined event.data={} http.span=1280 role=server
+timestamp=2026-12-22T03:34:47.896Z level=INFO run=1f39b8ee message=event event.id=evt_29bd0e357001SAXsD23z5d3RZH event.created=1797910487895 event.type=model.updated event.location.directory=/tmp/verify-bux4qB/u event.location.workspaceID=undefined event.data={} http.span=1307 role=server
+timestamp=2026-12-22T03:34:47.908Z level=INFO run=1f39b8ee message=event event.id=evt_29bd0e3640015xbYl6mc9dZObn event.created=1797910487908 event.type=agent.updated event.location.directory=/tmp/verify-bux4qB/u event.location.workspaceID=undefined event.data={} http.span=1319 role=server
+timestamp=2026-12-22T03:34:47.909Z level=INFO run=1f39b8ee message=event event.id=evt_29bd0e365001rts7giFClKQknk event.created=1797910487909 event.type=command.updated event.location.directory=/tmp/verify-bux4qB/u event.location.workspaceID=undefined event.data={} http.span=1320 role=server
+timestamp=2026-12-22T03:34:48.221Z level=INFO run=1f39b8ee message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:34:48.221Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:34:48.221Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:34:48.226Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:34:48.226Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:48.227Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:48.251Z level=INFO run=1f39b8ee message="watcher stopped" path=/etc type=entries http.span=1662 role=server
+timestamp=2026-12-22T03:34:48.251Z level=INFO run=1f39b8ee message="watcher stopped" path=/ type=entries http.span=1662 role=server
+timestamp=2026-12-22T03:34:48.251Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp type=entries http.span=1662 role=server
+timestamp=2026-12-22T03:34:48.251Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB type=entries http.span=1662 role=server
+timestamp=2026-12-22T03:34:48.251Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u type=entries http.span=1662 role=server
+timestamp=2026-12-22T03:34:48.258Z level=INFO run=1f39b8ee message="watcher stopped" path=/tmp/verify-bux4qB/u/.config/opencode type=directory http.span=1669 role=server

@@ -1,0 +1,48 @@
+spec: gufeng0/agentrouter-magpie-plugin#7f29c1c20f4853f86dc81e248dba9dd365bc4cf7
+apiNames: gufeng0/agentrouter-magpie-plugin, agentrouter-magpie-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-iXfhho/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45907
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:34:31.735Z level=INFO run=af940eea message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"gufeng0/agentrouter-magpie-plugin#7f29c1c20f4853f86dc81e248dba9dd365bc4cf7\"]" role=cli
+timestamp=2026-12-22T03:34:32.922Z level=INFO run=bf91f44c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45907\"]" role=cli
+timestamp=2026-12-22T03:34:33.258Z level=INFO run=bf91f44c message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:34:33.327Z level=INFO run=bf91f44c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:34:33.420Z level=INFO run=bf91f44c message="database schema bootstrap completed" migrations=79 durationMs=93 role=server
+timestamp=2026-12-22T03:34:33.845Z level=INFO run=bf91f44c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=258 role=server
+timestamp=2026-12-22T03:34:33.847Z level=INFO run=bf91f44c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=260 role=server
+timestamp=2026-12-22T03:34:33.847Z level=INFO run=bf91f44c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=260 role=server
+timestamp=2026-12-22T03:34:33.848Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho type=entries backend=node ignores=0 http.span=261 role=server
+timestamp=2026-12-22T03:34:33.853Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u type=entries backend=node ignores=0 http.span=266 role=server
+timestamp=2026-12-22T03:34:33.912Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/.config/opencode type=directory backend=inotify ignores=6 http.span=325 role=server
+timestamp=2026-12-22T03:34:33.927Z level=INFO run=bf91f44c message="location services booted" directory=/tmp/verify-iXfhho/u workspaceID=undefined durationMs=171 http.span=340 role=server
+timestamp=2026-12-22T03:34:33.963Z level=INFO run=bf91f44c msg="loading plugin" id=gufeng0/agentrouter-magpie-plugin#7f29c1c20f4853f86dc81e248dba9dd365bc4cf7 entrypoint=file:///tmp/verify-iXfhho/u/cache/opencode/npm/git-agentrouter-magpie-plugin-2a7ac3a2f220/1797910472503/node_modules/magpie-plugin-agentrouter/index.mjs http.span=376 role=server
+timestamp=2026-12-22T03:34:33.981Z level=WARN run=bf91f44c message="failed to load plugin" target=gufeng0/agentrouter-magpie-plugin#7f29c1c20f4853f86dc81e248dba9dd365bc4cf7 ref=err_e51c0f11 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=394 role=server
+timestamp=2026-12-22T03:34:35.160Z level=ERROR run=bf91f44c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1573 role=server
+timestamp=2026-12-22T03:34:35.852Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:35.853Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:35.853Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:35.970Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:35.986Z level=INFO run=bf91f44c message="watcher started" path=/tmp/verify-iXfhho/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.068Z level=INFO run=bf91f44c message=event event.id=evt_29bd0b5210015n9HFgBGF7D7sz event.created=1797910476068 event.type=provider.updated event.location.directory=/tmp/verify-iXfhho/u event.location.workspaceID=undefined event.data={} http.span=2481 role=server
+timestamp=2026-12-22T03:34:36.137Z level=INFO run=bf91f44c message=event event.id=evt_29bd0b5690018MN0ni0GiL5QQT event.created=1797910476137 event.type=model.updated event.location.directory=/tmp/verify-iXfhho/u event.location.workspaceID=undefined event.data={} http.span=2550 role=server
+timestamp=2026-12-22T03:34:36.174Z level=INFO run=bf91f44c message=event event.id=evt_29bd0b58d001b8GEVeO4TodbYG event.created=1797910476173 event.type=agent.updated event.location.directory=/tmp/verify-iXfhho/u event.location.workspaceID=undefined event.data={} http.span=2587 role=server
+timestamp=2026-12-22T03:34:36.174Z level=INFO run=bf91f44c message=event event.id=evt_29bd0b58e001BQr0ltsz2f4i2o event.created=1797910476174 event.type=command.updated event.location.directory=/tmp/verify-iXfhho/u event.location.workspaceID=undefined event.data={} http.span=2587 role=server
+timestamp=2026-12-22T03:34:36.367Z level=INFO run=bf91f44c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:34:36.368Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:34:36.368Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:34:36.377Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:34:36.377Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:36.380Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:36.432Z level=INFO run=bf91f44c message="watcher stopped" path=/etc type=entries http.span=2845 role=server
+timestamp=2026-12-22T03:34:36.432Z level=INFO run=bf91f44c message="watcher stopped" path=/ type=entries http.span=2845 role=server
+timestamp=2026-12-22T03:34:36.432Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp type=entries http.span=2845 role=server
+timestamp=2026-12-22T03:34:36.433Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho type=entries http.span=2846 role=server
+timestamp=2026-12-22T03:34:36.433Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u type=entries http.span=2846 role=server
+timestamp=2026-12-22T03:34:36.434Z level=INFO run=bf91f44c message="watcher stopped" path=/tmp/verify-iXfhho/u/.config/opencode type=directory http.span=2847 role=server

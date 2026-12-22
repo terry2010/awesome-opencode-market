@@ -1,0 +1,47 @@
+spec: HPygmalion/magpie-plugin-agnes#88190ef964f55ca717869fa647e8ef3d51780d5e
+apiNames: HPygmalion/magpie-plugin-agnes, magpie-plugin-agnes, hpygmalion/magpie-plugin-agnes
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-zPaqr1/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40183
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:34:31.925Z level=INFO run=e8db51a8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"HPygmalion/magpie-plugin-agnes#88190ef964f55ca717869fa647e8ef3d51780d5e\"]" role=cli
+timestamp=2026-12-22T03:34:33.057Z level=INFO run=723f7aae message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40183\"]" role=cli
+timestamp=2026-12-22T03:34:33.497Z level=INFO run=723f7aae message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:34:33.631Z level=INFO run=723f7aae message="database schema bootstrap completed" migrations=79 durationMs=134 role=server
+timestamp=2026-12-22T03:34:34.086Z level=INFO run=723f7aae message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=290 role=server
+timestamp=2026-12-22T03:34:34.088Z level=INFO run=723f7aae message="watcher started" path=/ type=entries backend=node ignores=0 http.span=292 role=server
+timestamp=2026-12-22T03:34:34.091Z level=INFO run=723f7aae message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=295 role=server
+timestamp=2026-12-22T03:34:34.095Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1 type=entries backend=node ignores=0 http.span=299 role=server
+timestamp=2026-12-22T03:34:34.096Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u type=entries backend=node ignores=0 http.span=300 role=server
+timestamp=2026-12-22T03:34:34.150Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/.config/opencode type=directory backend=inotify ignores=6 http.span=354 role=server
+timestamp=2026-12-22T03:34:34.177Z level=INFO run=723f7aae message="location services booted" directory=/tmp/verify-zPaqr1/u workspaceID=undefined durationMs=215 http.span=381 role=server
+timestamp=2026-12-22T03:34:34.190Z level=INFO run=723f7aae msg="loading plugin" id=HPygmalion/magpie-plugin-agnes#88190ef964f55ca717869fa647e8ef3d51780d5e entrypoint=file:///tmp/verify-zPaqr1/u/cache/opencode/npm/git-magpie-plugin-agnes-7caf50722701/1797910472572/node_modules/magpie-plugin-agnes/opencode.mjs http.span=394 role=server
+timestamp=2026-12-22T03:34:34.198Z level=WARN run=723f7aae message="failed to load plugin" target=HPygmalion/magpie-plugin-agnes#88190ef964f55ca717869fa647e8ef3d51780d5e ref=err_b6e49178 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=402 role=server
+timestamp=2026-12-22T03:34:35.360Z level=ERROR run=723f7aae message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1564 role=server
+timestamp=2026-12-22T03:34:36.006Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.017Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.021Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.104Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.106Z level=INFO run=723f7aae message="watcher started" path=/tmp/verify-zPaqr1/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:36.165Z level=INFO run=723f7aae message=event event.id=evt_29bd0b5840014mi2M98S5hH8Tn event.created=1797910476164 event.type=provider.updated event.location.directory=/tmp/verify-zPaqr1/u event.location.workspaceID=undefined event.data={} http.span=2369 role=server
+timestamp=2026-12-22T03:34:36.235Z level=INFO run=723f7aae message=event event.id=evt_29bd0b5cb001ok41tcI7XvDCaZ event.created=1797910476235 event.type=model.updated event.location.directory=/tmp/verify-zPaqr1/u event.location.workspaceID=undefined event.data={} http.span=2439 role=server
+timestamp=2026-12-22T03:34:36.263Z level=INFO run=723f7aae message=event event.id=evt_29bd0b5e6001SANTogNuqQ1v68 event.created=1797910476263 event.type=agent.updated event.location.directory=/tmp/verify-zPaqr1/u event.location.workspaceID=undefined event.data={} http.span=2467 role=server
+timestamp=2026-12-22T03:34:36.272Z level=INFO run=723f7aae message=event event.id=evt_29bd0b5f0001TC6UY3TAQeebTq event.created=1797910476272 event.type=command.updated event.location.directory=/tmp/verify-zPaqr1/u event.location.workspaceID=undefined event.data={} http.span=2476 role=server
+timestamp=2026-12-22T03:34:36.752Z level=INFO run=723f7aae message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:34:36.752Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:34:36.753Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:34:36.759Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:34:36.759Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:36.759Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:36.796Z level=INFO run=723f7aae message="watcher stopped" path=/etc type=entries http.span=3000 role=server
+timestamp=2026-12-22T03:34:36.796Z level=INFO run=723f7aae message="watcher stopped" path=/ type=entries http.span=3000 role=server
+timestamp=2026-12-22T03:34:36.796Z level=INFO run=723f7aae message="watcher stopped" path=/tmp type=entries http.span=3000 role=server
+timestamp=2026-12-22T03:34:36.796Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1 type=entries http.span=3000 role=server
+timestamp=2026-12-22T03:34:36.796Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u type=entries http.span=3000 role=server
+timestamp=2026-12-22T03:34:36.800Z level=INFO run=723f7aae message="watcher stopped" path=/tmp/verify-zPaqr1/u/.config/opencode type=directory http.span=3004 role=server

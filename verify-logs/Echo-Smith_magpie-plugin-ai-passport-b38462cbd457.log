@@ -1,0 +1,48 @@
+spec: Echo-Smith/magpie-plugin-ai-passport#b38462cbd45735c6f27048f566f0e46e9649831e
+apiNames: Echo-Smith/magpie-plugin-ai-passport, magpie-plugin-ai-passport, echo-smith/magpie-plugin-ai-passport
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-smCtmN/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46789
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:34:24.385Z level=INFO run=87879244 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Echo-Smith/magpie-plugin-ai-passport#b38462cbd45735c6f27048f566f0e46e9649831e\"]" role=cli
+timestamp=2026-12-22T03:34:25.134Z level=INFO run=a51c0b03 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46789\"]" role=cli
+timestamp=2026-12-22T03:34:25.507Z level=INFO run=a51c0b03 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:34:25.554Z level=INFO run=a51c0b03 message="database schema bootstrap completed" migrations=79 durationMs=47 role=server
+timestamp=2026-12-22T03:34:25.565Z level=INFO run=a51c0b03 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:34:25.941Z level=INFO run=a51c0b03 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T03:34:25.941Z level=INFO run=a51c0b03 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=110 role=server
+timestamp=2026-12-22T03:34:25.942Z level=INFO run=a51c0b03 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=111 role=server
+timestamp=2026-12-22T03:34:25.943Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T03:34:25.943Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u type=entries backend=node ignores=0 http.span=112 role=server
+timestamp=2026-12-22T03:34:25.968Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/.config/opencode type=directory backend=inotify ignores=6 http.span=137 role=server
+timestamp=2026-12-22T03:34:26.005Z level=INFO run=a51c0b03 message="location services booted" directory=/tmp/verify-smCtmN/u workspaceID=undefined durationMs=120 http.span=174 role=server
+timestamp=2026-12-22T03:34:26.022Z level=INFO run=a51c0b03 msg="loading plugin" id=Echo-Smith/magpie-plugin-ai-passport#b38462cbd45735c6f27048f566f0e46e9649831e entrypoint=file:///tmp/verify-smCtmN/u/cache/opencode/npm/git-magpie-plugin-ai-passport-4cde3f8bbac8/1797910464780/node_modules/magpie-plugin-ai-passport/passport.hooks.ts http.span=191 role=server
+timestamp=2026-12-22T03:34:26.055Z level=WARN run=a51c0b03 message="failed to load plugin" target=Echo-Smith/magpie-plugin-ai-passport#b38462cbd45735c6f27048f566f0e46e9649831e ref=err_68fa9148 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=224 role=server
+timestamp=2026-12-22T03:34:26.539Z level=ERROR run=a51c0b03 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=708 role=server
+timestamp=2026-12-22T03:34:26.653Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:26.654Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:26.654Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:26.669Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:26.670Z level=INFO run=a51c0b03 message="watcher started" path=/tmp/verify-smCtmN/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:26.688Z level=INFO run=a51c0b03 message=event event.id=evt_29bd09080001EYDEa2iGVmVrJb event.created=1797910466688 event.type=provider.updated event.location.directory=/tmp/verify-smCtmN/u event.location.workspaceID=undefined event.data={} http.span=857 role=server
+timestamp=2026-12-22T03:34:26.709Z level=INFO run=a51c0b03 message=event event.id=evt_29bd09095001cHC7rgm36ffbCt event.created=1797910466709 event.type=model.updated event.location.directory=/tmp/verify-smCtmN/u event.location.workspaceID=undefined event.data={} http.span=878 role=server
+timestamp=2026-12-22T03:34:26.721Z level=INFO run=a51c0b03 message=event event.id=evt_29bd090a1001ilSMTuqbdNeGDO event.created=1797910466721 event.type=agent.updated event.location.directory=/tmp/verify-smCtmN/u event.location.workspaceID=undefined event.data={} http.span=890 role=server
+timestamp=2026-12-22T03:34:26.722Z level=INFO run=a51c0b03 message=event event.id=evt_29bd090a20017mRkXNAJU9oqUO event.created=1797910466722 event.type=command.updated event.location.directory=/tmp/verify-smCtmN/u event.location.workspaceID=undefined event.data={} http.span=891 role=server
+timestamp=2026-12-22T03:34:26.817Z level=INFO run=a51c0b03 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:34:26.817Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:34:26.817Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:34:26.819Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:34:26.819Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:26.819Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:26.832Z level=INFO run=a51c0b03 message="watcher stopped" path=/etc type=entries http.span=1001 role=server
+timestamp=2026-12-22T03:34:26.832Z level=INFO run=a51c0b03 message="watcher stopped" path=/ type=entries http.span=1001 role=server
+timestamp=2026-12-22T03:34:26.832Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp type=entries http.span=1001 role=server
+timestamp=2026-12-22T03:34:26.832Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN type=entries http.span=1001 role=server
+timestamp=2026-12-22T03:34:26.832Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u type=entries http.span=1001 role=server
+timestamp=2026-12-22T03:34:26.835Z level=INFO run=a51c0b03 message="watcher stopped" path=/tmp/verify-smCtmN/u/.config/opencode type=directory http.span=1004 role=server

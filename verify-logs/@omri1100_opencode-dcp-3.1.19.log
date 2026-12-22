@@ -1,0 +1,47 @@
+spec: @omri1100/opencode-dcp@3.1.19
+apiNames: @omri1100/opencode-dcp, opencode-dcp
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vfsNoa/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38585
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:34:24.976Z level=INFO run=f9a8fce2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@omri1100/opencode-dcp@3.1.19\"]" role=cli
+timestamp=2026-12-22T03:34:28.922Z level=INFO run=43438128 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"38585\"]" role=cli
+timestamp=2026-12-22T03:34:29.854Z level=INFO run=43438128 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:34:30.203Z level=INFO run=43438128 message="database schema bootstrap completed" migrations=79 durationMs=349 role=server
+timestamp=2026-12-22T03:34:30.587Z level=INFO run=43438128 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=175 role=server
+timestamp=2026-12-22T03:34:30.588Z level=INFO run=43438128 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-22T03:34:30.588Z level=INFO run=43438128 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-22T03:34:30.589Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-22T03:34:30.589Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-22T03:34:30.643Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/.config/opencode type=directory backend=inotify ignores=6 http.span=231 role=server
+timestamp=2026-12-22T03:34:30.658Z level=INFO run=43438128 message="location services booted" directory=/tmp/verify-vfsNoa/u workspaceID=undefined durationMs=140 http.span=246 role=server
+timestamp=2026-12-22T03:34:30.667Z level=INFO run=43438128 msg="loading plugin" id=@omri1100/opencode-dcp@3.1.19 entrypoint=file:///tmp/verify-vfsNoa/u/cache/opencode/npm/@omri1100/opencode-dcp@3.1.19/1797910468514/node_modules/@omri1100/opencode-dcp/dist/index.js http.span=255 role=server
+timestamp=2026-12-22T03:34:30.775Z level=WARN run=43438128 message="failed to load plugin" target=@omri1100/opencode-dcp@3.1.19 ref=err_c233f061 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=363 role=server
+timestamp=2026-12-22T03:34:31.567Z level=ERROR run=43438128 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1155 role=server
+timestamp=2026-12-22T03:34:32.138Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:32.140Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:32.140Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:32.220Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:32.223Z level=INFO run=43438128 message="watcher started" path=/tmp/verify-vfsNoa/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:34:32.275Z level=INFO run=43438128 message=event event.id=evt_29bd0a653001UU3EFyMKkzrabC event.created=1797910472275 event.type=provider.updated event.location.directory=/tmp/verify-vfsNoa/u event.location.workspaceID=undefined event.data={} http.span=1863 role=server
+timestamp=2026-12-22T03:34:32.301Z level=INFO run=43438128 message=event event.id=evt_29bd0a66c001L3Fo2imdJyqvSU event.created=1797910472301 event.type=model.updated event.location.directory=/tmp/verify-vfsNoa/u event.location.workspaceID=undefined event.data={} http.span=1889 role=server
+timestamp=2026-12-22T03:34:32.330Z level=INFO run=43438128 message=event event.id=evt_29bd0a68a001uh7Nsthum4rBV0 event.created=1797910472330 event.type=agent.updated event.location.directory=/tmp/verify-vfsNoa/u event.location.workspaceID=undefined event.data={} http.span=1918 role=server
+timestamp=2026-12-22T03:34:32.330Z level=INFO run=43438128 message=event event.id=evt_29bd0a68a002shclRCaXEWbIdn event.created=1797910472330 event.type=command.updated event.location.directory=/tmp/verify-vfsNoa/u event.location.workspaceID=undefined event.data={} http.span=1918 role=server
+timestamp=2026-12-22T03:34:32.561Z level=INFO run=43438128 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T03:34:32.562Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T03:34:32.562Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T03:34:32.575Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T03:34:32.575Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:32.577Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T03:34:32.704Z level=INFO run=43438128 message="watcher stopped" path=/etc type=entries http.span=2292 role=server
+timestamp=2026-12-22T03:34:32.704Z level=INFO run=43438128 message="watcher stopped" path=/ type=entries http.span=2292 role=server
+timestamp=2026-12-22T03:34:32.704Z level=INFO run=43438128 message="watcher stopped" path=/tmp type=entries http.span=2292 role=server
+timestamp=2026-12-22T03:34:32.704Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa type=entries http.span=2292 role=server
+timestamp=2026-12-22T03:34:32.704Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u type=entries http.span=2292 role=server
+timestamp=2026-12-22T03:34:32.715Z level=INFO run=43438128 message="watcher stopped" path=/tmp/verify-vfsNoa/u/.config/opencode type=directory http.span=2303 role=server
