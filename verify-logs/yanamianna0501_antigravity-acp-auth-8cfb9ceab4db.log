@@ -1,0 +1,25 @@
+spec: yanamianna0501/antigravity-acp-auth#8cfb9ceab4db7cf40f5f92a02ced7de13c613e06
+apiNames: yanamianna0501/antigravity-acp-auth, antigravity-acp-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-lmXI2k/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39383
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:38:25.014Z level=INFO run=ef3027b1 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"yanamianna0501/antigravity-acp-auth#8cfb9ceab4db7cf40f5f92a02ced7de13c613e06\"]" role=cli
+timestamp=2026-12-22T03:38:25.644Z level=INFO run=6a9288f9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"39383\"]" role=cli
+timestamp=2026-12-22T03:38:25.896Z level=INFO run=6a9288f9 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:38:25.949Z level=INFO run=6a9288f9 message="database schema bootstrap completed" migrations=79 durationMs=53 role=server
+timestamp=2026-12-22T03:38:26.210Z level=INFO run=6a9288f9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=125 role=server
+timestamp=2026-12-22T03:38:26.213Z level=INFO run=6a9288f9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2026-12-22T03:38:26.215Z level=INFO run=6a9288f9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=130 role=server
+timestamp=2026-12-22T03:38:26.217Z level=INFO run=6a9288f9 message="watcher started" path=/tmp/verify-lmXI2k type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-22T03:38:26.217Z level=INFO run=6a9288f9 message="watcher started" path=/tmp/verify-lmXI2k/u type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-22T03:38:26.254Z level=INFO run=6a9288f9 message="watcher started" path=/tmp/verify-lmXI2k/u/.config/opencode type=directory backend=inotify ignores=6 http.span=169 role=server
+timestamp=2026-12-22T03:38:26.272Z level=INFO run=6a9288f9 message="location services booted" directory=/tmp/verify-lmXI2k/u workspaceID=undefined durationMs=135 http.span=187 role=server
+timestamp=2026-12-22T03:38:26.284Z level=INFO run=6a9288f9 msg="loading plugin" id=yanamianna0501/antigravity-acp-auth#8cfb9ceab4db7cf40f5f92a02ced7de13c613e06 entrypoint=file:///tmp/verify-lmXI2k/u/cache/opencode/npm/git-antigravity-acp-auth-c495af3c72fd/1797910705451/node_modules/antigravity-acp-auth/index.mjs http.span=199 role=server
+timestamp=2026-12-22T03:38:26.289Z level=WARN run=6a9288f9 message="failed to load plugin" target=yanamianna0501/antigravity-acp-auth#8cfb9ceab4db7cf40f5f92a02ced7de13c613e06 ref=err_2f272999 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=204 role=server

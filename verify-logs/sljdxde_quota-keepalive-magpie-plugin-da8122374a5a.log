@@ -1,0 +1,35 @@
+spec: sljdxde/quota-keepalive-magpie-plugin#da8122374a5ae0b9c5b940e0581cc13c89ef88a3
+apiNames: sljdxde/quota-keepalive-magpie-plugin, quota-keepalive-magpie-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-pj7ZmK/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43975
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:37:44.284Z level=INFO run=2edfe4b9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"sljdxde/quota-keepalive-magpie-plugin#da8122374a5ae0b9c5b940e0581cc13c89ef88a3\"]" role=cli
+timestamp=2026-12-22T03:37:45.967Z level=INFO run=6e2c88eb message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43975\"]" role=cli
+timestamp=2026-12-22T03:37:46.638Z level=INFO run=6e2c88eb message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:37:46.858Z level=INFO run=6e2c88eb message="database schema bootstrap completed" migrations=79 durationMs=220 role=server
+timestamp=2026-12-22T03:37:46.992Z level=INFO run=6e2c88eb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T03:37:46.993Z level=INFO run=6e2c88eb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:37:46.993Z level=INFO run=6e2c88eb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:37:46.993Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-22T03:37:46.994Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-22T03:37:47.010Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/.config/opencode type=directory backend=inotify ignores=6 http.span=91 role=server
+timestamp=2026-12-22T03:37:47.018Z level=INFO run=6e2c88eb message="location services booted" directory=/tmp/verify-pj7ZmK/u workspaceID=undefined durationMs=53 http.span=99 role=server
+timestamp=2026-12-22T03:37:47.028Z level=INFO run=6e2c88eb msg="loading plugin" id=sljdxde/quota-keepalive-magpie-plugin#da8122374a5ae0b9c5b940e0581cc13c89ef88a3 entrypoint=file:///tmp/verify-pj7ZmK/u/cache/opencode/npm/git-quota-keepalive-magpie-plugin-769bf78118a5/1797910665492/node_modules/quota-keepalive/index.js http.span=109 role=server
+timestamp=2026-12-22T03:37:47.048Z level=WARN run=6e2c88eb message="failed to load plugin" target=sljdxde/quota-keepalive-magpie-plugin#da8122374a5ae0b9c5b940e0581cc13c89ef88a3 ref=err_3c92cd26 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=129 role=server
+timestamp=2026-12-22T03:37:47.524Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:37:47.525Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:37:47.525Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:37:47.537Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:37:47.538Z level=INFO run=6e2c88eb message="watcher started" path=/tmp/verify-pj7ZmK/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T03:37:47.557Z level=INFO run=6e2c88eb message=event event.id=evt_29bd3a12500107D76Q68Wc2LVI event.created=1797910667557 event.type=provider.updated event.location.directory=/tmp/verify-pj7ZmK/u event.location.workspaceID=undefined event.data={} http.span=638 role=server
+timestamp=2026-12-22T03:37:47.578Z level=INFO run=6e2c88eb message=event event.id=evt_29bd3a13a001IT5Gd19wDIjdYJ event.created=1797910667578 event.type=model.updated event.location.directory=/tmp/verify-pj7ZmK/u event.location.workspaceID=undefined event.data={} http.span=659 role=server
+timestamp=2026-12-22T03:37:47.585Z level=INFO run=6e2c88eb message=event event.id=evt_29bd3a141001WCIH7oYq423PdM event.created=1797910667585 event.type=agent.updated event.location.directory=/tmp/verify-pj7ZmK/u event.location.workspaceID=undefined event.data={} http.span=666 role=server
+timestamp=2026-12-22T03:37:47.585Z level=INFO run=6e2c88eb message=event event.id=evt_29bd3a141002vqaQvpuIY1JoYG event.created=1797910667585 event.type=command.updated event.location.directory=/tmp/verify-pj7ZmK/u event.location.workspaceID=undefined event.data={} http.span=666 role=server
+timestamp=2026-12-22T03:37:47.713Z level=ERROR run=6e2c88eb message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=794 role=server

@@ -1,0 +1,26 @@
+spec: superfly/sprites-opencode-plugin#f63a85a7da9fa2f42b21877ab58b35d18ccaa682
+apiNames: superfly/sprites-opencode-plugin, sprites-opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-z6lz7h/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34125
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:38:02.969Z level=INFO run=193a8345 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"superfly/sprites-opencode-plugin#f63a85a7da9fa2f42b21877ab58b35d18ccaa682\"]" role=cli
+timestamp=2026-12-22T03:38:04.174Z level=INFO run=bfab3315 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34125\"]" role=cli
+timestamp=2026-12-22T03:38:04.450Z level=INFO run=bfab3315 message="Sent HTTP response" http.span=5 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:38:05.177Z level=INFO run=bfab3315 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:38:05.592Z level=INFO run=bfab3315 message="database schema bootstrap completed" migrations=79 durationMs=415 role=server
+timestamp=2026-12-22T03:38:05.884Z level=INFO run=bfab3315 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=201 role=server
+timestamp=2026-12-22T03:38:05.887Z level=INFO run=bfab3315 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=204 role=server
+timestamp=2026-12-22T03:38:05.887Z level=INFO run=bfab3315 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=204 role=server
+timestamp=2026-12-22T03:38:05.888Z level=INFO run=bfab3315 message="watcher started" path=/tmp/verify-z6lz7h type=entries backend=node ignores=0 http.span=205 role=server
+timestamp=2026-12-22T03:38:05.888Z level=INFO run=bfab3315 message="watcher started" path=/tmp/verify-z6lz7h/u type=entries backend=node ignores=0 http.span=205 role=server
+timestamp=2026-12-22T03:38:05.926Z level=INFO run=bfab3315 message="watcher started" path=/tmp/verify-z6lz7h/u/.config/opencode type=directory backend=inotify ignores=6 http.span=243 role=server
+timestamp=2026-12-22T03:38:05.952Z level=INFO run=bfab3315 message="location services booted" directory=/tmp/verify-z6lz7h/u workspaceID=undefined durationMs=156 http.span=269 role=server
+timestamp=2026-12-22T03:38:05.969Z level=INFO run=bfab3315 msg="loading plugin" id=superfly/sprites-opencode-plugin#f63a85a7da9fa2f42b21877ab58b35d18ccaa682 entrypoint=file:///tmp/verify-z6lz7h/u/cache/opencode/npm/git-sprites-opencode-plugin-52b7bd2c146b/1797910683589/node_modules/@flydotio/sprites-opencode-plugin/src/v1.js http.span=286 role=server
+timestamp=2026-12-22T03:38:05.972Z level=WARN run=bfab3315 message="failed to load plugin" target=superfly/sprites-opencode-plugin#f63a85a7da9fa2f42b21877ab58b35d18ccaa682 ref=err_6f075ca3 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=289 role=server

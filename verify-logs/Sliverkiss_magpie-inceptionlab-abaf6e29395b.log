@@ -1,0 +1,27 @@
+spec: Sliverkiss/magpie-inceptionlab#abaf6e29395b40e864e60326afe6874bba677652
+apiNames: Sliverkiss/magpie-inceptionlab, magpie-inceptionlab, sliverkiss/magpie-inceptionlab
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-0fchdp/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37101
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:37:52.076Z level=INFO run=cade92b0 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Sliverkiss/magpie-inceptionlab#abaf6e29395b40e864e60326afe6874bba677652\"]" role=cli
+timestamp=2026-12-22T03:37:53.198Z level=INFO run=122056ae message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37101\"]" role=cli
+timestamp=2026-12-22T03:37:53.599Z level=INFO run=122056ae message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:37:53.739Z level=INFO run=122056ae message="database schema bootstrap completed" migrations=79 durationMs=140 role=server
+timestamp=2026-12-22T03:37:53.757Z level=INFO run=122056ae message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:37:54.172Z level=INFO run=122056ae message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=138 role=server
+timestamp=2026-12-22T03:37:54.173Z level=INFO run=122056ae message="watcher started" path=/ type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-22T03:37:54.173Z level=INFO run=122056ae message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-22T03:37:54.174Z level=INFO run=122056ae message="watcher started" path=/tmp/verify-0fchdp type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-22T03:37:54.174Z level=INFO run=122056ae message="watcher started" path=/tmp/verify-0fchdp/u type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-22T03:37:54.205Z level=INFO run=122056ae message="watcher started" path=/tmp/verify-0fchdp/u/.config/opencode type=directory backend=inotify ignores=6 http.span=171 role=server
+timestamp=2026-12-22T03:37:54.222Z level=INFO run=122056ae msg="loading plugin" id=Sliverkiss/magpie-inceptionlab#abaf6e29395b40e864e60326afe6874bba677652 entrypoint=file:///tmp/verify-0fchdp/u/cache/opencode/npm/git-magpie-inceptionlab-e376df40dc23/1797910672909/node_modules/inceptionlab/index.mjs http.span=188 role=server
+timestamp=2026-12-22T03:37:54.232Z level=WARN run=122056ae message="failed to load plugin" target=Sliverkiss/magpie-inceptionlab#abaf6e29395b40e864e60326afe6874bba677652 ref=err_2b8291c7 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=198 role=server
+timestamp=2026-12-22T03:37:54.270Z level=INFO run=122056ae message="location services booted" directory=/tmp/verify-0fchdp/u workspaceID=undefined durationMs=150 http.span=236 role=server
+timestamp=2026-12-22T03:37:54.791Z level=ERROR run=122056ae message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=757 role=server

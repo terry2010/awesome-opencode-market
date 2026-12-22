@@ -1,0 +1,25 @@
+spec: hg1048596-pixel/opencode-orcaterm-auth#56113c80fc48656ea1eca6b6887d22a27146b026
+apiNames: hg1048596-pixel/opencode-orcaterm-auth, opencode-orcaterm-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-zjd5hj/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45731
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:38:04.369Z level=INFO run=5ffed2c2 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"hg1048596-pixel/opencode-orcaterm-auth#56113c80fc48656ea1eca6b6887d22a27146b026\"]" role=cli
+timestamp=2026-12-22T03:38:05.232Z level=INFO run=7ffd00bb message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45731\"]" role=cli
+timestamp=2026-12-22T03:38:05.446Z level=INFO run=7ffd00bb message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:38:05.482Z level=INFO run=7ffd00bb message="database schema bootstrap completed" migrations=79 durationMs=36 role=server
+timestamp=2026-12-22T03:38:05.767Z level=INFO run=7ffd00bb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T03:38:05.769Z level=INFO run=7ffd00bb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T03:38:05.769Z level=INFO run=7ffd00bb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-22T03:38:05.770Z level=INFO run=7ffd00bb message="watcher started" path=/tmp/verify-zjd5hj type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-22T03:38:05.771Z level=INFO run=7ffd00bb message="watcher started" path=/tmp/verify-zjd5hj/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T03:38:05.789Z level=INFO run=7ffd00bb message="watcher started" path=/tmp/verify-zjd5hj/u/.config/opencode type=directory backend=inotify ignores=6 http.span=139 role=server
+timestamp=2026-12-22T03:38:05.795Z level=INFO run=7ffd00bb message="location services booted" directory=/tmp/verify-zjd5hj/u workspaceID=undefined durationMs=76 http.span=145 role=server
+timestamp=2026-12-22T03:38:05.816Z level=INFO run=7ffd00bb msg="loading plugin" id=hg1048596-pixel/opencode-orcaterm-auth#56113c80fc48656ea1eca6b6887d22a27146b026 entrypoint=file:///tmp/verify-zjd5hj/u/cache/opencode/npm/git-opencode-orcaterm-auth-c01d7cb36f7d/1797910685020/node_modules/opencode-orcaterm-auth/index.mjs http.span=166 role=server
+timestamp=2026-12-22T03:38:05.828Z level=WARN run=7ffd00bb message="failed to load plugin" target=hg1048596-pixel/opencode-orcaterm-auth#56113c80fc48656ea1eca6b6887d22a27146b026 ref=err_5a819e71 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=178 role=server

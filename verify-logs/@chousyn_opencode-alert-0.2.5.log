@@ -1,0 +1,23 @@
+spec: @chousyn/opencode-alert@0.2.5
+apiNames: @chousyn/opencode-alert, opencode-alert
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-cdNmlG/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44275
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:38:28.796Z level=INFO run=d8eb4d4c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@chousyn/opencode-alert@0.2.5\"]" role=cli
+timestamp=2026-12-22T03:38:29.469Z level=INFO run=a1239da7 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44275\"]" role=cli
+timestamp=2026-12-22T03:38:30.181Z level=INFO run=a1239da7 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:38:30.249Z level=INFO run=a1239da7 message="database schema bootstrap completed" migrations=79 durationMs=68 role=server
+timestamp=2026-12-22T03:38:30.442Z level=INFO run=a1239da7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-22T03:38:30.443Z level=INFO run=a1239da7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T03:38:30.443Z level=INFO run=a1239da7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T03:38:30.443Z level=INFO run=a1239da7 message="watcher started" path=/tmp/verify-cdNmlG type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-22T03:38:30.444Z level=INFO run=a1239da7 message="watcher started" path=/tmp/verify-cdNmlG/u type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-22T03:38:30.462Z level=INFO run=a1239da7 message="watcher started" path=/tmp/verify-cdNmlG/u/.config/opencode type=directory backend=inotify ignores=6 http.span=123 role=server
+timestamp=2026-12-22T03:38:30.470Z level=INFO run=a1239da7 message="location services booted" directory=/tmp/verify-cdNmlG/u workspaceID=undefined durationMs=61 http.span=131 role=server

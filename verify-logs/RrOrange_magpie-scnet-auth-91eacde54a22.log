@@ -1,0 +1,25 @@
+spec: RrOrange/magpie-scnet-auth#91eacde54a226ae186875a3c3d8c41d3ef423ee5
+apiNames: RrOrange/magpie-scnet-auth, magpie-scnet-auth, rrorange/magpie-scnet-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-lj8545/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41083
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:37:57.010Z level=INFO run=6ecc55fa message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"RrOrange/magpie-scnet-auth#91eacde54a226ae186875a3c3d8c41d3ef423ee5\"]" role=cli
+timestamp=2026-12-22T03:37:57.911Z level=INFO run=9b4e3998 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41083\"]" role=cli
+timestamp=2026-12-22T03:37:58.186Z level=INFO run=9b4e3998 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:37:58.210Z level=INFO run=9b4e3998 message="database schema bootstrap completed" migrations=79 durationMs=24 role=server
+timestamp=2026-12-22T03:37:58.414Z level=INFO run=9b4e3998 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:37:58.414Z level=INFO run=9b4e3998 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T03:37:58.415Z level=INFO run=9b4e3998 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T03:37:58.415Z level=INFO run=9b4e3998 message="watcher started" path=/tmp/verify-lj8545 type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T03:37:58.416Z level=INFO run=9b4e3998 message="watcher started" path=/tmp/verify-lj8545/u type=entries backend=node ignores=0 http.span=96 role=server
+timestamp=2026-12-22T03:37:58.450Z level=INFO run=9b4e3998 message="watcher started" path=/tmp/verify-lj8545/u/.config/opencode type=directory backend=inotify ignores=6 http.span=130 role=server
+timestamp=2026-12-22T03:37:58.464Z level=INFO run=9b4e3998 message="location services booted" directory=/tmp/verify-lj8545/u workspaceID=undefined durationMs=82 http.span=144 role=server
+timestamp=2026-12-22T03:37:58.475Z level=INFO run=9b4e3998 msg="loading plugin" id=RrOrange/magpie-scnet-auth#91eacde54a226ae186875a3c3d8c41d3ef423ee5 entrypoint=file:///tmp/verify-lj8545/u/cache/opencode/npm/git-magpie-scnet-auth-877a5c541a31/1797910677619/node_modules/magpie-scnet-auth/index.mjs http.span=155 role=server
+timestamp=2026-12-22T03:37:58.478Z level=WARN run=9b4e3998 message="failed to load plugin" target=RrOrange/magpie-scnet-auth#91eacde54a226ae186875a3c3d8c41d3ef423ee5 ref=err_91a7ca69 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=158 role=server

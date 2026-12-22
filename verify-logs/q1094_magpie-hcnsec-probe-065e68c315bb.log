@@ -1,0 +1,27 @@
+spec: q1094/magpie-hcnsec-probe#065e68c315bbdb3796286c4e31885995490bec22
+apiNames: q1094/magpie-hcnsec-probe, magpie-hcnsec-probe
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-JGsHAw/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46799
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T03:37:48.415Z level=INFO run=385b17e6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"q1094/magpie-hcnsec-probe#065e68c315bbdb3796286c4e31885995490bec22\"]" role=cli
+timestamp=2026-12-22T03:37:51.558Z level=INFO run=c70f3d16 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46799\"]" role=cli
+timestamp=2026-12-22T03:37:51.875Z level=INFO run=c70f3d16 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:37:52.621Z level=INFO run=c70f3d16 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T03:37:53.134Z level=INFO run=c70f3d16 message="database schema bootstrap completed" migrations=79 durationMs=513 role=server
+timestamp=2026-12-22T03:37:53.152Z level=INFO run=c70f3d16 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T03:37:53.628Z level=INFO run=c70f3d16 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=202 role=server
+timestamp=2026-12-22T03:37:53.629Z level=INFO run=c70f3d16 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=203 role=server
+timestamp=2026-12-22T03:37:53.630Z level=INFO run=c70f3d16 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=204 role=server
+timestamp=2026-12-22T03:37:53.630Z level=INFO run=c70f3d16 message="watcher started" path=/tmp/verify-JGsHAw type=entries backend=node ignores=0 http.span=204 role=server
+timestamp=2026-12-22T03:37:53.631Z level=INFO run=c70f3d16 message="watcher started" path=/tmp/verify-JGsHAw/u type=entries backend=node ignores=0 http.span=205 role=server
+timestamp=2026-12-22T03:37:53.661Z level=INFO run=c70f3d16 message="watcher started" path=/tmp/verify-JGsHAw/u/.config/opencode type=directory backend=inotify ignores=6 http.span=235 role=server
+timestamp=2026-12-22T03:37:53.675Z level=INFO run=c70f3d16 message="location services booted" directory=/tmp/verify-JGsHAw/u workspaceID=undefined durationMs=140 http.span=249 role=server
+timestamp=2026-12-22T03:37:53.679Z level=INFO run=c70f3d16 msg="loading plugin" id=q1094/magpie-hcnsec-probe#065e68c315bbdb3796286c4e31885995490bec22 entrypoint=file:///tmp/verify-JGsHAw/u/cache/opencode/npm/git-magpie-hcnsec-probe-6be912d3d277/1797910669214/node_modules/magpie-hcnsec-probe/index.mjs http.span=253 role=server
+timestamp=2026-12-22T03:37:53.683Z level=WARN run=c70f3d16 message="failed to load plugin" target=q1094/magpie-hcnsec-probe#065e68c315bbdb3796286c4e31885995490bec22 ref=err_57ea4eaf cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=257 role=server
