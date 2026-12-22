@@ -1,0 +1,47 @@
+spec: @mholtzscher/opencode-workflow-tools@2.0.0
+apiNames: @mholtzscher/opencode-workflow-tools, opencode-workflow-tools
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-fdvIvt/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45913
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T18:45:55.531Z level=INFO run=835802e8 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@mholtzscher/opencode-workflow-tools@2.0.0\"]" role=cli
+timestamp=2026-12-22T18:46:14.424Z level=INFO run=bb6b2601 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"45913\"]" role=cli
+timestamp=2026-12-22T18:46:14.896Z level=INFO run=bb6b2601 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T18:46:14.954Z level=INFO run=bb6b2601 message="database schema bootstrap completed" migrations=79 durationMs=58 role=server
+timestamp=2026-12-22T18:46:15.416Z level=INFO run=bb6b2601 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=293 role=server
+timestamp=2026-12-22T18:46:15.417Z level=INFO run=bb6b2601 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=294 role=server
+timestamp=2026-12-22T18:46:15.420Z level=INFO run=bb6b2601 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=297 role=server
+timestamp=2026-12-22T18:46:15.421Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt type=entries backend=node ignores=0 http.span=298 role=server
+timestamp=2026-12-22T18:46:15.421Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u type=entries backend=node ignores=0 http.span=298 role=server
+timestamp=2026-12-22T18:46:15.469Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/.config/opencode type=directory backend=inotify ignores=6 http.span=346 role=server
+timestamp=2026-12-22T18:46:15.503Z level=INFO run=bb6b2601 message="location services booted" directory=/tmp/verify-fdvIvt/u workspaceID=undefined durationMs=249 http.span=380 role=server
+timestamp=2026-12-22T18:46:15.517Z level=INFO run=bb6b2601 msg="loading plugin" id=@mholtzscher/opencode-workflow-tools@2.0.0 entrypoint=file:///tmp/verify-fdvIvt/u/cache/opencode/npm/@mholtzscher/opencode-workflow-tools@2.0.0/1797965174001/node_modules/@mholtzscher/opencode-workflow-tools/index.ts http.span=394 role=server
+timestamp=2026-12-22T18:46:15.605Z level=WARN run=bb6b2601 message="failed to load plugin" target=@mholtzscher/opencode-workflow-tools@2.0.0 ref=err_c36f1a74 cause="Cause([Die(Error: Cannot load \"effect/dist/unstable/process/index.js\" from plugin node_modules: \"effect/dist/unstable/process/index.js\" is not provided by OpenCode; plugins must use the host's \"effect\" and \"@opencode/plugin\" modules.)])" http.span=482 role=server
+timestamp=2026-12-22T18:46:16.624Z level=ERROR run=bb6b2601 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1501 role=server
+timestamp=2026-12-22T18:46:17.184Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:17.185Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:17.186Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:17.235Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:17.238Z level=INFO run=bb6b2601 message="watcher started" path=/tmp/verify-fdvIvt/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:17.313Z level=INFO run=bb6b2601 message=event event.id=evt_29f1361e0001huwR2TmeNjzTYs event.created=1797965177313 event.type=provider.updated event.location.directory=/tmp/verify-fdvIvt/u event.location.workspaceID=undefined event.data={} http.span=2190 role=server
+timestamp=2026-12-22T18:46:17.391Z level=INFO run=bb6b2601 message=event event.id=evt_29f13622f001slSHHKqZ1VRDUK event.created=1797965177391 event.type=model.updated event.location.directory=/tmp/verify-fdvIvt/u event.location.workspaceID=undefined event.data={} http.span=2268 role=server
+timestamp=2026-12-22T18:46:17.441Z level=INFO run=bb6b2601 message=event event.id=evt_29f136261001atXAk6sKJAX31p event.created=1797965177441 event.type=agent.updated event.location.directory=/tmp/verify-fdvIvt/u event.location.workspaceID=undefined event.data={} http.span=2318 role=server
+timestamp=2026-12-22T18:46:17.442Z level=INFO run=bb6b2601 message=event event.id=evt_29f136262001DXql32e24Frqz2 event.created=1797965177442 event.type=command.updated event.location.directory=/tmp/verify-fdvIvt/u event.location.workspaceID=undefined event.data={} http.span=2319 role=server
+timestamp=2026-12-22T18:46:17.826Z level=INFO run=bb6b2601 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T18:46:17.826Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T18:46:17.826Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T18:46:17.837Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T18:46:17.837Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T18:46:17.840Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T18:46:17.919Z level=INFO run=bb6b2601 message="watcher stopped" path=/etc type=entries http.span=2796 role=server
+timestamp=2026-12-22T18:46:17.919Z level=INFO run=bb6b2601 message="watcher stopped" path=/ type=entries http.span=2796 role=server
+timestamp=2026-12-22T18:46:17.919Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp type=entries http.span=2796 role=server
+timestamp=2026-12-22T18:46:17.919Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt type=entries http.span=2796 role=server
+timestamp=2026-12-22T18:46:17.919Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u type=entries http.span=2796 role=server
+timestamp=2026-12-22T18:46:17.928Z level=INFO run=bb6b2601 message="watcher stopped" path=/tmp/verify-fdvIvt/u/.config/opencode type=directory http.span=2805 role=server

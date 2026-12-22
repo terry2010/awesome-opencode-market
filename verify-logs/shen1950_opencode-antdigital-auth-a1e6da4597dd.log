@@ -1,0 +1,25 @@
+spec: shen1950/opencode-antdigital-auth#a1e6da4597ddce3dd0dace9f80066c9762de9a18
+apiNames: shen1950/opencode-antdigital-auth, opencode-antdigital-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-aGLGpr/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36379
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T18:46:32.654Z level=INFO run=d52e8ad4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"shen1950/opencode-antdigital-auth#a1e6da4597ddce3dd0dace9f80066c9762de9a18\"]" role=cli
+timestamp=2026-12-22T18:46:33.456Z level=INFO run=f9348c51 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"36379\"]" role=cli
+timestamp=2026-12-22T18:46:33.662Z level=INFO run=f9348c51 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T18:46:33.681Z level=INFO run=f9348c51 message="database schema bootstrap completed" migrations=79 durationMs=19 role=server
+timestamp=2026-12-22T18:46:33.926Z level=INFO run=f9348c51 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-22T18:46:33.927Z level=INFO run=f9348c51 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T18:46:33.927Z level=INFO run=f9348c51 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-22T18:46:33.929Z level=INFO run=f9348c51 message="watcher started" path=/tmp/verify-aGLGpr type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2026-12-22T18:46:33.930Z level=INFO run=f9348c51 message="watcher started" path=/tmp/verify-aGLGpr/u type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2026-12-22T18:46:33.955Z level=INFO run=f9348c51 message="watcher started" path=/tmp/verify-aGLGpr/u/.config/opencode type=directory backend=inotify ignores=6 http.span=123 role=server
+timestamp=2026-12-22T18:46:33.971Z level=INFO run=f9348c51 message="location services booted" directory=/tmp/verify-aGLGpr/u workspaceID=undefined durationMs=86 http.span=139 role=server
+timestamp=2026-12-22T18:46:33.975Z level=INFO run=f9348c51 msg="loading plugin" id=shen1950/opencode-antdigital-auth#a1e6da4597ddce3dd0dace9f80066c9762de9a18 entrypoint=file:///tmp/verify-aGLGpr/u/cache/opencode/npm/git-opencode-antdigital-auth-433659ca0d96/1797965193208/node_modules/opencode-antdigital-auth/magpie.mjs http.span=143 role=server
+timestamp=2026-12-22T18:46:33.985Z level=WARN run=f9348c51 message="failed to load plugin" target=shen1950/opencode-antdigital-auth#a1e6da4597ddce3dd0dace9f80066c9762de9a18 ref=err_329d1313 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=153 role=server

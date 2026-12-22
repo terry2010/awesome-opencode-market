@@ -1,0 +1,25 @@
+spec: @igorvelho/opencode-dashboard-plugin@0.6.7
+apiNames: @igorvelho/opencode-dashboard-plugin, opencode-dashboard-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-1UmvzO/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44163
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T18:46:08.978Z level=INFO run=62db4fff message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@igorvelho/opencode-dashboard-plugin@0.6.7\"]" role=cli
+timestamp=2026-12-22T18:46:15.206Z level=INFO run=33904c11 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44163\"]" role=cli
+timestamp=2026-12-22T18:46:15.517Z level=INFO run=33904c11 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T18:46:15.552Z level=INFO run=33904c11 message="database schema bootstrap completed" migrations=79 durationMs=35 role=server
+timestamp=2026-12-22T18:46:15.702Z level=INFO run=33904c11 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-22T18:46:15.702Z level=INFO run=33904c11 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=72 role=server
+timestamp=2026-12-22T18:46:15.703Z level=INFO run=33904c11 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=73 role=server
+timestamp=2026-12-22T18:46:15.706Z level=INFO run=33904c11 message="watcher started" path=/tmp/verify-1UmvzO type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T18:46:15.706Z level=INFO run=33904c11 message="watcher started" path=/tmp/verify-1UmvzO/u type=entries backend=node ignores=0 http.span=76 role=server
+timestamp=2026-12-22T18:46:15.724Z level=INFO run=33904c11 message="watcher started" path=/tmp/verify-1UmvzO/u/.config/opencode type=directory backend=inotify ignores=6 http.span=94 role=server
+timestamp=2026-12-22T18:46:15.732Z level=INFO run=33904c11 message="location services booted" directory=/tmp/verify-1UmvzO/u workspaceID=undefined durationMs=64 http.span=102 role=server
+timestamp=2026-12-22T18:46:15.751Z level=INFO run=33904c11 msg="loading plugin" id=@igorvelho/opencode-dashboard-plugin@0.6.7 entrypoint=file:///tmp/verify-1UmvzO/u/cache/opencode/npm/@igorvelho/opencode-dashboard-plugin@0.6.7/1797965174985/node_modules/@igorvelho/opencode-dashboard-plugin/index.js http.span=121 role=server
+timestamp=2026-12-22T18:46:15.755Z level=WARN run=33904c11 message="failed to load plugin" target=@igorvelho/opencode-dashboard-plugin@0.6.7 ref=err_9dcad166 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=125 role=server

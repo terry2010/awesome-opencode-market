@@ -1,0 +1,46 @@
+spec: szaffarano/org-mcp-server#2e8dc8c33d0b8fcfcb749c201d81a50ef6268760
+apiNames: szaffarano/org-mcp-server, org-mcp-server
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-KF9lrd/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33219
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T18:46:34.174Z level=INFO run=483a57d3 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"szaffarano/org-mcp-server#2e8dc8c33d0b8fcfcb749c201d81a50ef6268760\"]" role=cli
+timestamp=2026-12-22T18:46:35.420Z level=INFO run=2c40d8e5 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33219\"]" role=cli
+timestamp=2026-12-22T18:46:35.536Z level=INFO run=2c40d8e5 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T18:46:35.548Z level=INFO run=2c40d8e5 message="database schema bootstrap completed" migrations=79 durationMs=12 role=server
+timestamp=2026-12-22T18:46:35.664Z level=INFO run=2c40d8e5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=60 role=server
+timestamp=2026-12-22T18:46:35.664Z level=INFO run=2c40d8e5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=60 role=server
+timestamp=2026-12-22T18:46:35.665Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2026-12-22T18:46:35.665Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2026-12-22T18:46:35.665Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2026-12-22T18:46:35.679Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/.config/opencode type=directory backend=inotify ignores=6 http.span=75 role=server
+timestamp=2026-12-22T18:46:35.684Z level=INFO run=2c40d8e5 message="location services booted" directory=/tmp/verify-KF9lrd/u workspaceID=undefined durationMs=41 http.span=80 role=server
+timestamp=2026-12-22T18:46:35.692Z level=INFO run=2c40d8e5 msg="loading plugin" id=szaffarano/org-mcp-server#2e8dc8c33d0b8fcfcb749c201d81a50ef6268760 entrypoint=file:///tmp/verify-KF9lrd/u/cache/opencode/npm/git-org-mcp-server-a4092932dafb/1797965195300/node_modules/org-mcp-server/.opencode/plugins/org-mcp-server.js http.span=88 role=server
+timestamp=2026-12-22T18:46:35.692Z level=WARN run=2c40d8e5 message="failed to load plugin" target=szaffarano/org-mcp-server#2e8dc8c33d0b8fcfcb749c201d81a50ef6268760 ref=err_ec0ad26a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=88 role=server
+timestamp=2026-12-22T18:46:36.032Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:36.033Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:36.033Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:36.051Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:36.052Z level=INFO run=2c40d8e5 message="watcher started" path=/tmp/verify-KF9lrd/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T18:46:36.071Z level=INFO run=2c40d8e5 message=event event.id=evt_29f13ab27001wURo7DNeVmu4xZ event.created=1797965196071 event.type=provider.updated event.location.directory=/tmp/verify-KF9lrd/u event.location.workspaceID=undefined event.data={} http.span=467 role=server
+timestamp=2026-12-22T18:46:36.085Z level=INFO run=2c40d8e5 message=event event.id=evt_29f13ab35001xmf8v4Whm60z41 event.created=1797965196085 event.type=model.updated event.location.directory=/tmp/verify-KF9lrd/u event.location.workspaceID=undefined event.data={} http.span=481 role=server
+timestamp=2026-12-22T18:46:36.091Z level=INFO run=2c40d8e5 message=event event.id=evt_29f13ab3b001Io0IO1nFTjt2y1 event.created=1797965196091 event.type=agent.updated event.location.directory=/tmp/verify-KF9lrd/u event.location.workspaceID=undefined event.data={} http.span=487 role=server
+timestamp=2026-12-22T18:46:36.091Z level=INFO run=2c40d8e5 message=event event.id=evt_29f13ab3b002czjtwvXasWGCUp event.created=1797965196091 event.type=command.updated event.location.directory=/tmp/verify-KF9lrd/u event.location.workspaceID=undefined event.data={} http.span=487 role=server
+timestamp=2026-12-22T18:46:36.286Z level=INFO run=2c40d8e5 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T18:46:36.286Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T18:46:36.287Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T18:46:36.289Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T18:46:36.290Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T18:46:36.290Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T18:46:36.303Z level=INFO run=2c40d8e5 message="watcher stopped" path=/etc type=entries http.span=699 role=server
+timestamp=2026-12-22T18:46:36.303Z level=INFO run=2c40d8e5 message="watcher stopped" path=/ type=entries http.span=699 role=server
+timestamp=2026-12-22T18:46:36.303Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp type=entries http.span=699 role=server
+timestamp=2026-12-22T18:46:36.303Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd type=entries http.span=699 role=server
+timestamp=2026-12-22T18:46:36.303Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u type=entries http.span=699 role=server
+timestamp=2026-12-22T18:46:36.305Z level=INFO run=2c40d8e5 message="watcher stopped" path=/tmp/verify-KF9lrd/u/.config/opencode type=directory http.span=701 role=server
