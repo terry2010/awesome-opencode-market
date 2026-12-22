@@ -1,0 +1,25 @@
+spec: @openagentsy/core@0.2.4
+apiNames: @openagentsy/core, core
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-nTM5LL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37831
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:23:32.535Z level=INFO run=5f6d1656 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@openagentsy/core@0.2.4\"]" role=cli
+timestamp=2026-12-22T11:23:42.762Z level=INFO run=4aa23e5d message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37831\"]" role=cli
+timestamp=2026-12-22T11:23:42.971Z level=INFO run=4aa23e5d message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:23:43.001Z level=INFO run=4aa23e5d message="database schema bootstrap completed" migrations=79 durationMs=30 role=server
+timestamp=2026-12-22T11:23:43.250Z level=INFO run=4aa23e5d message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T11:23:43.250Z level=INFO run=4aa23e5d message="watcher started" path=/ type=entries backend=node ignores=0 http.span=77 role=server
+timestamp=2026-12-22T11:23:43.251Z level=INFO run=4aa23e5d message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T11:23:43.251Z level=INFO run=4aa23e5d message="watcher started" path=/tmp/verify-nTM5LL type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-22T11:23:43.252Z level=INFO run=4aa23e5d message="watcher started" path=/tmp/verify-nTM5LL/u type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-22T11:23:43.276Z level=INFO run=4aa23e5d message="watcher started" path=/tmp/verify-nTM5LL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=103 role=server
+timestamp=2026-12-22T11:23:43.287Z level=INFO run=4aa23e5d message="location services booted" directory=/tmp/verify-nTM5LL/u workspaceID=undefined durationMs=68 http.span=114 role=server
+timestamp=2026-12-22T11:23:43.308Z level=INFO run=4aa23e5d msg="loading plugin" id=@openagentsy/core@0.2.4 entrypoint=file:///tmp/verify-nTM5LL/u/cache/opencode/npm/@openagentsy/core@0.2.4/1797938622493/node_modules/@openagentsy/core/dist/index.js http.span=135 role=server
+timestamp=2026-12-22T11:23:43.491Z level=WARN run=4aa23e5d message="failed to load plugin" target=@openagentsy/core@0.2.4 ref=err_999a734a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=318 role=server

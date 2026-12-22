@@ -1,0 +1,47 @@
+spec: opencode-cau-maas-auth@0.1.2
+apiNames: opencode-cau-maas-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-VUiSEY/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37735
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:24:06.777Z level=INFO run=09001405 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-cau-maas-auth@0.1.2\"]" role=cli
+timestamp=2026-12-22T11:24:07.090Z level=INFO run=05078662 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"37735\"]" role=cli
+timestamp=2026-12-22T11:24:07.278Z level=INFO run=05078662 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:24:07.293Z level=INFO run=05078662 message="database schema bootstrap completed" migrations=79 durationMs=15 role=server
+timestamp=2026-12-22T11:24:07.554Z level=INFO run=05078662 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T11:24:07.554Z level=INFO run=05078662 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T11:24:07.555Z level=INFO run=05078662 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-22T11:24:07.555Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-22T11:24:07.556Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-22T11:24:07.578Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/.config/opencode type=directory backend=inotify ignores=6 http.span=107 role=server
+timestamp=2026-12-22T11:24:07.585Z level=INFO run=05078662 message="location services booted" directory=/tmp/verify-VUiSEY/u workspaceID=undefined durationMs=56 http.span=114 role=server
+timestamp=2026-12-22T11:24:07.596Z level=INFO run=05078662 msg="loading plugin" id=opencode-cau-maas-auth@0.1.2 entrypoint=file:///tmp/verify-VUiSEY/u/cache/opencode/npm/opencode-cau-maas-auth@0.1.2/1797938646875/node_modules/opencode-cau-maas-auth/src/index.ts http.span=125 role=server
+timestamp=2026-12-22T11:24:07.599Z level=WARN run=05078662 message="failed to load plugin" target=opencode-cau-maas-auth@0.1.2 ref=err_0bfa537b cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=128 role=server
+timestamp=2026-12-22T11:24:08.148Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:24:08.149Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:24:08.149Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:24:08.173Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:24:08.175Z level=INFO run=05078662 message="watcher started" path=/tmp/verify-VUiSEY/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:24:08.194Z level=INFO run=05078662 message=event event.id=evt_29d7e9482001s6DZLq29w79waw event.created=1797938648194 event.type=provider.updated event.location.directory=/tmp/verify-VUiSEY/u event.location.workspaceID=undefined event.data={} http.span=723 role=server
+timestamp=2026-12-22T11:24:08.215Z level=INFO run=05078662 message=event event.id=evt_29d7e9497001BVjMpcVt5WhFNo event.created=1797938648215 event.type=model.updated event.location.directory=/tmp/verify-VUiSEY/u event.location.workspaceID=undefined event.data={} http.span=744 role=server
+timestamp=2026-12-22T11:24:08.224Z level=INFO run=05078662 message=event event.id=evt_29d7e94a0001525l4vbwNZkRHn event.created=1797938648224 event.type=agent.updated event.location.directory=/tmp/verify-VUiSEY/u event.location.workspaceID=undefined event.data={} http.span=753 role=server
+timestamp=2026-12-22T11:24:08.224Z level=INFO run=05078662 message=event event.id=evt_29d7e94a0002rhZg2U2mHg3xWC event.created=1797938648224 event.type=command.updated event.location.directory=/tmp/verify-VUiSEY/u event.location.workspaceID=undefined event.data={} http.span=753 role=server
+timestamp=2026-12-22T11:24:08.403Z level=ERROR run=05078662 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=932 role=server
+timestamp=2026-12-22T11:24:08.579Z level=INFO run=05078662 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:24:08.579Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:24:08.579Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:24:08.582Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:24:08.582Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:24:08.582Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:24:08.597Z level=INFO run=05078662 message="watcher stopped" path=/etc type=entries http.span=1126 role=server
+timestamp=2026-12-22T11:24:08.598Z level=INFO run=05078662 message="watcher stopped" path=/ type=entries http.span=1127 role=server
+timestamp=2026-12-22T11:24:08.598Z level=INFO run=05078662 message="watcher stopped" path=/tmp type=entries http.span=1127 role=server
+timestamp=2026-12-22T11:24:08.598Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY type=entries http.span=1127 role=server
+timestamp=2026-12-22T11:24:08.598Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u type=entries http.span=1127 role=server
+timestamp=2026-12-22T11:24:08.598Z level=INFO run=05078662 message="watcher stopped" path=/tmp/verify-VUiSEY/u/.config/opencode type=directory http.span=1127 role=server

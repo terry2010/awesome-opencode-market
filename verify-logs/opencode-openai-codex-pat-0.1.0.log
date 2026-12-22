@@ -1,0 +1,25 @@
+spec: opencode-openai-codex-pat@0.1.0
+apiNames: opencode-openai-codex-pat
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-zrhEUx/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46479
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:23:45.110Z level=INFO run=a465f0c6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-openai-codex-pat@0.1.0\"]" role=cli
+timestamp=2026-12-22T11:23:45.880Z level=INFO run=87093006 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46479\"]" role=cli
+timestamp=2026-12-22T11:23:46.104Z level=INFO run=87093006 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:23:46.120Z level=INFO run=87093006 message="database schema bootstrap completed" migrations=79 durationMs=16 role=server
+timestamp=2026-12-22T11:23:46.346Z level=INFO run=87093006 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T11:23:46.346Z level=INFO run=87093006 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-22T11:23:46.347Z level=INFO run=87093006 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T11:23:46.347Z level=INFO run=87093006 message="watcher started" path=/tmp/verify-zrhEUx type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T11:23:46.347Z level=INFO run=87093006 message="watcher started" path=/tmp/verify-zrhEUx/u type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T11:23:46.377Z level=INFO run=87093006 message="watcher started" path=/tmp/verify-zrhEUx/u/.config/opencode type=directory backend=inotify ignores=6 http.span=148 role=server
+timestamp=2026-12-22T11:23:46.387Z level=INFO run=87093006 message="location services booted" directory=/tmp/verify-zrhEUx/u workspaceID=undefined durationMs=100 http.span=158 role=server
+timestamp=2026-12-22T11:23:46.399Z level=INFO run=87093006 msg="loading plugin" id=opencode-openai-codex-pat@0.1.0 entrypoint=file:///tmp/verify-zrhEUx/u/cache/opencode/npm/opencode-openai-codex-pat@0.1.0/1797938625494/node_modules/opencode-openai-codex-pat/dist/index.js http.span=170 role=server
+timestamp=2026-12-22T11:23:46.404Z level=WARN run=87093006 message="failed to load plugin" target=opencode-openai-codex-pat@0.1.0 ref=err_832142e7 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=175 role=server
