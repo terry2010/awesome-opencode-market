@@ -1,0 +1,48 @@
+spec: @joe-broadhead/opencode-granola@0.0.9
+apiNames: @joe-broadhead/opencode-granola, opencode-granola
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-lfVtYa/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40305
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:06:25.799Z level=INFO run=e3252f6a message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@joe-broadhead/opencode-granola@0.0.9\"]" role=cli
+timestamp=2026-12-22T11:06:26.594Z level=INFO run=62ca084c message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40305\"]" role=cli
+timestamp=2026-12-22T11:06:26.899Z level=INFO run=62ca084c message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:06:27.019Z level=INFO run=62ca084c message="database schema bootstrap completed" migrations=79 durationMs=121 role=server
+timestamp=2026-12-22T11:06:27.039Z level=INFO run=62ca084c message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:06:27.548Z level=INFO run=62ca084c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=236 role=server
+timestamp=2026-12-22T11:06:27.550Z level=INFO run=62ca084c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=238 role=server
+timestamp=2026-12-22T11:06:27.552Z level=INFO run=62ca084c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=240 role=server
+timestamp=2026-12-22T11:06:27.552Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa type=entries backend=node ignores=0 http.span=240 role=server
+timestamp=2026-12-22T11:06:27.553Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u type=entries backend=node ignores=0 http.span=241 role=server
+timestamp=2026-12-22T11:06:27.576Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/.config/opencode type=directory backend=inotify ignores=6 http.span=264 role=server
+timestamp=2026-12-22T11:06:27.586Z level=INFO run=62ca084c message="location services booted" directory=/tmp/verify-lfVtYa/u workspaceID=undefined durationMs=172 http.span=274 role=server
+timestamp=2026-12-22T11:06:27.599Z level=INFO run=62ca084c msg="loading plugin" id=@joe-broadhead/opencode-granola@0.0.9 entrypoint=file:///tmp/verify-lfVtYa/u/cache/opencode/npm/@joe-broadhead/opencode-granola@0.0.9/1797937586223/node_modules/@joe-broadhead/opencode-granola/dist/index.js http.span=287 role=server
+timestamp=2026-12-22T11:06:28.254Z level=ERROR run=62ca084c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=942 role=server
+timestamp=2026-12-22T11:06:28.717Z level=WARN run=62ca084c message="failed to load plugin" plugin.id=granola.meetings cause="Cause([Die(GranolaError: HOST_UNTESTED: The Granola plugin supports OpenCode >=2.2.3 <2.3.0, found 2.6.6. Next step: Use OpenCode >=2.2.3 <2.3.0, or set the plugin option allowUntestedHost to true to run anyway.)])" http.span=1405 role=server
+timestamp=2026-12-22T11:06:28.719Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:28.720Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:28.721Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:28.763Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:28.764Z level=INFO run=62ca084c message="watcher started" path=/tmp/verify-lfVtYa/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:28.801Z level=INFO run=62ca084c message=event event.id=evt_29d6e6a41001bkdfcmcmcvFTip event.created=1797937588801 event.type=provider.updated event.location.directory=/tmp/verify-lfVtYa/u event.location.workspaceID=undefined event.data={} http.span=1489 role=server
+timestamp=2026-12-22T11:06:28.845Z level=INFO run=62ca084c message=event event.id=evt_29d6e6a6c001DD0GaorreCie4J event.created=1797937588845 event.type=model.updated event.location.directory=/tmp/verify-lfVtYa/u event.location.workspaceID=undefined event.data={} http.span=1533 role=server
+timestamp=2026-12-22T11:06:28.859Z level=INFO run=62ca084c message=event event.id=evt_29d6e6a7b001SKBlFH3S4oCwS6 event.created=1797937588859 event.type=agent.updated event.location.directory=/tmp/verify-lfVtYa/u event.location.workspaceID=undefined event.data={} http.span=1547 role=server
+timestamp=2026-12-22T11:06:28.862Z level=INFO run=62ca084c message=event event.id=evt_29d6e6a7e001deXN94rRqy69X1 event.created=1797937588862 event.type=command.updated event.location.directory=/tmp/verify-lfVtYa/u event.location.workspaceID=undefined event.data={} http.span=1550 role=server
+timestamp=2026-12-22T11:06:29.046Z level=INFO run=62ca084c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:06:29.047Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:06:29.047Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:06:29.055Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:06:29.056Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:06:29.058Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:06:29.110Z level=INFO run=62ca084c message="watcher stopped" path=/etc type=entries http.span=1798 role=server
+timestamp=2026-12-22T11:06:29.110Z level=INFO run=62ca084c message="watcher stopped" path=/ type=entries http.span=1798 role=server
+timestamp=2026-12-22T11:06:29.111Z level=INFO run=62ca084c message="watcher stopped" path=/tmp type=entries http.span=1799 role=server
+timestamp=2026-12-22T11:06:29.111Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa type=entries http.span=1799 role=server
+timestamp=2026-12-22T11:06:29.111Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u type=entries http.span=1799 role=server
+timestamp=2026-12-22T11:06:29.115Z level=INFO run=62ca084c message="watcher stopped" path=/tmp/verify-lfVtYa/u/.config/opencode type=directory http.span=1803 role=server

@@ -1,0 +1,24 @@
+spec: @joe-broadhead/opencode-tavily@0.0.7
+apiNames: @joe-broadhead/opencode-tavily, opencode-tavily
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-uXBVYJ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44985
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:06:19.916Z level=INFO run=86eeab71 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@joe-broadhead/opencode-tavily@0.0.7\"]" role=cli
+timestamp=2026-12-22T11:06:20.505Z level=INFO run=84b5fad4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44985\"]" role=cli
+timestamp=2026-12-22T11:06:20.701Z level=INFO run=84b5fad4 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:06:20.739Z level=INFO run=84b5fad4 message="database schema bootstrap completed" migrations=79 durationMs=38 role=server
+timestamp=2026-12-22T11:06:20.976Z level=INFO run=84b5fad4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=114 role=server
+timestamp=2026-12-22T11:06:20.980Z level=INFO run=84b5fad4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-22T11:06:20.982Z level=INFO run=84b5fad4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-22T11:06:20.983Z level=INFO run=84b5fad4 message="watcher started" path=/tmp/verify-uXBVYJ type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T11:06:20.983Z level=INFO run=84b5fad4 message="watcher started" path=/tmp/verify-uXBVYJ/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-22T11:06:21.024Z level=INFO run=84b5fad4 message="watcher started" path=/tmp/verify-uXBVYJ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=162 role=server
+timestamp=2026-12-22T11:06:21.050Z level=INFO run=84b5fad4 message="location services booted" directory=/tmp/verify-uXBVYJ/u workspaceID=undefined durationMs=125 http.span=188 role=server
+timestamp=2026-12-22T11:06:21.060Z level=INFO run=84b5fad4 msg="loading plugin" id=@joe-broadhead/opencode-tavily@0.0.7 entrypoint=file:///tmp/verify-uXBVYJ/u/cache/opencode/npm/@joe-broadhead/opencode-tavily@0.0.7/1797937580196/node_modules/@joe-broadhead/opencode-tavily/dist/index.js http.span=198 role=server

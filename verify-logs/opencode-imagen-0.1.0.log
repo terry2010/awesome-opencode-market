@@ -1,0 +1,27 @@
+spec: opencode-imagen@0.1.0
+apiNames: opencode-imagen
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-bIT2xU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41913
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:06:57.701Z level=INFO run=0b914017 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-imagen@0.1.0\"]" role=cli
+timestamp=2026-12-22T11:07:11.023Z level=INFO run=f8322394 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41913\"]" role=cli
+timestamp=2026-12-22T11:07:11.248Z level=INFO run=f8322394 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:07:11.285Z level=INFO run=f8322394 message="database schema bootstrap completed" migrations=79 durationMs=37 role=server
+timestamp=2026-12-22T11:07:11.504Z level=INFO run=f8322394 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-22T11:07:11.505Z level=INFO run=f8322394 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T11:07:11.505Z level=INFO run=f8322394 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-22T11:07:11.506Z level=INFO run=f8322394 message="watcher started" path=/tmp/verify-bIT2xU type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T11:07:11.506Z level=INFO run=f8322394 message="watcher started" path=/tmp/verify-bIT2xU/u type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-22T11:07:11.522Z level=INFO run=f8322394 message="watcher started" path=/tmp/verify-bIT2xU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=84 role=server
+timestamp=2026-12-22T11:07:11.529Z level=INFO run=f8322394 message="location services booted" directory=/tmp/verify-bIT2xU/u workspaceID=undefined durationMs=51 http.span=91 role=server
+timestamp=2026-12-22T11:07:11.537Z level=INFO run=f8322394 msg="loading plugin" id=opencode-imagen@0.1.0 entrypoint=file:///tmp/verify-bIT2xU/u/cache/opencode/npm/opencode-imagen@0.1.0/1797937630744/node_modules/opencode-imagen/dist/index.js http.span=99 role=server
+timestamp=2026-12-22T11:07:11.652Z level=WARN run=f8322394 message="failed to load plugin" target=opencode-imagen@0.1.0 ref=err_52d6923d cause="Cause([Die(Error: Cannot load \"effect/dist/Encoding.js\" from plugin node_modules: \"effect/dist/Encoding.js\" is not provided by OpenCode; plugins must use the host's \"effect\" and \"@opencode/plugin\" modules.)])" http.span=214 role=server

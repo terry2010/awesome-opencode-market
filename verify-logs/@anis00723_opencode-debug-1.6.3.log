@@ -1,0 +1,28 @@
+spec: @anis00723/opencode-debug@1.6.3
+apiNames: @anis00723/opencode-debug, opencode-debug
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-QPE8OV/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43269
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:07:01.200Z level=INFO run=2ee0679c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@anis00723/opencode-debug@1.6.3\"]" role=cli
+timestamp=2026-12-22T11:07:06.699Z level=INFO run=4f2ef3fc message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43269\"]" role=cli
+timestamp=2026-12-22T11:07:07.100Z level=INFO run=4f2ef3fc message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:07:07.170Z level=INFO run=4f2ef3fc message="database schema bootstrap completed" migrations=79 durationMs=69 role=server
+timestamp=2026-12-22T11:07:07.185Z level=INFO run=4f2ef3fc message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:07:07.521Z level=INFO run=4f2ef3fc message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T11:07:07.521Z level=INFO run=4f2ef3fc message="watcher started" path=/ type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-22T11:07:07.522Z level=INFO run=4f2ef3fc message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T11:07:07.522Z level=INFO run=4f2ef3fc message="watcher started" path=/tmp/verify-QPE8OV type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-22T11:07:07.523Z level=INFO run=4f2ef3fc message="watcher started" path=/tmp/verify-QPE8OV/u type=entries backend=node ignores=0 http.span=71 role=server
+timestamp=2026-12-22T11:07:07.549Z level=INFO run=4f2ef3fc message="watcher started" path=/tmp/verify-QPE8OV/u/.config/opencode type=directory backend=inotify ignores=6 http.span=97 role=server
+timestamp=2026-12-22T11:07:07.593Z level=INFO run=4f2ef3fc message="location services booted" directory=/tmp/verify-QPE8OV/u workspaceID=undefined durationMs=99 http.span=141 role=server
+timestamp=2026-12-22T11:07:07.608Z level=INFO run=4f2ef3fc msg="loading plugin" id=@anis00723/opencode-debug@1.6.3 entrypoint=file:///tmp/verify-QPE8OV/u/cache/opencode/npm/@anis00723/opencode-debug@1.6.3/1797937626304/node_modules/@anis00723/opencode-debug/dist/index.js http.span=156 role=server
+timestamp=2026-12-22T11:07:07.645Z level=WARN run=4f2ef3fc message="failed to load plugin" target=@anis00723/opencode-debug@1.6.3 ref=err_175f4244 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=193 role=server

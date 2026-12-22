@@ -1,0 +1,48 @@
+spec: @kungfusaini/opencode-vim-mode@0.1.3
+apiNames: @kungfusaini/opencode-vim-mode, opencode-vim-mode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-qo6NmL/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44361
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T11:06:33.993Z level=INFO run=a263d4e6 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@kungfusaini/opencode-vim-mode@0.1.3\"]" role=cli
+timestamp=2026-12-22T11:06:41.331Z level=INFO run=1940c516 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"44361\"]" role=cli
+timestamp=2026-12-22T11:06:41.639Z level=INFO run=1940c516 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T11:06:41.662Z level=INFO run=1940c516 message="database schema bootstrap completed" migrations=79 durationMs=23 role=server
+timestamp=2026-12-22T11:06:41.675Z level=INFO run=1940c516 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T11:06:42.189Z level=INFO run=1940c516 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=215 role=server
+timestamp=2026-12-22T11:06:42.194Z level=INFO run=1940c516 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=220 role=server
+timestamp=2026-12-22T11:06:42.195Z level=INFO run=1940c516 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=221 role=server
+timestamp=2026-12-22T11:06:42.196Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL type=entries backend=node ignores=0 http.span=222 role=server
+timestamp=2026-12-22T11:06:42.197Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u type=entries backend=node ignores=0 http.span=223 role=server
+timestamp=2026-12-22T11:06:42.245Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/.config/opencode type=directory backend=inotify ignores=6 http.span=271 role=server
+timestamp=2026-12-22T11:06:42.258Z level=INFO run=1940c516 message="location services booted" directory=/tmp/verify-qo6NmL/u workspaceID=undefined durationMs=177 http.span=284 role=server
+timestamp=2026-12-22T11:06:42.292Z level=INFO run=1940c516 msg="loading plugin" id=@kungfusaini/opencode-vim-mode@0.1.3 entrypoint=file:///tmp/verify-qo6NmL/u/cache/opencode/npm/@kungfusaini/opencode-vim-mode@0.1.3/1797937600829/node_modules/@kungfusaini/opencode-vim-mode/src/index.js http.span=318 role=server
+timestamp=2026-12-22T11:06:42.395Z level=WARN run=1940c516 message="failed to load plugin" target=@kungfusaini/opencode-vim-mode@0.1.3 ref=err_2fa861a5 cause="Cause([Die(Error: Environment variable \"OPENTUI_FORCE_WCWIDTH\" is already registered with different configuration. Existing: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations when the variable is present\",\"type\":\"string\",\"required\":false}, New: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations\",\"type\":\"boolean\",\"default\":false})])" http.span=421 role=server
+timestamp=2026-12-22T11:06:43.175Z level=ERROR run=1940c516 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1201 role=server
+timestamp=2026-12-22T11:06:43.652Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:43.657Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:43.658Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:43.747Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:43.750Z level=INFO run=1940c516 message="watcher started" path=/tmp/verify-qo6NmL/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T11:06:43.806Z level=INFO run=1940c516 message=event event.id=evt_29d6ea4dc001khhUwR6MAI6F1l event.created=1797937603804 event.type=provider.updated event.location.directory=/tmp/verify-qo6NmL/u event.location.workspaceID=undefined event.data={} http.span=1832 role=server
+timestamp=2026-12-22T11:06:43.883Z level=INFO run=1940c516 message=event event.id=evt_29d6ea52a001jxMQvlux3b47gS event.created=1797937603883 event.type=model.updated event.location.directory=/tmp/verify-qo6NmL/u event.location.workspaceID=undefined event.data={} http.span=1909 role=server
+timestamp=2026-12-22T11:06:43.918Z level=INFO run=1940c516 message=event event.id=evt_29d6ea54e001gp7XtPR8pbmhQb event.created=1797937603918 event.type=agent.updated event.location.directory=/tmp/verify-qo6NmL/u event.location.workspaceID=undefined event.data={} http.span=1944 role=server
+timestamp=2026-12-22T11:06:43.919Z level=INFO run=1940c516 message=event event.id=evt_29d6ea54f001R2S4TWqTl55CLt event.created=1797937603919 event.type=command.updated event.location.directory=/tmp/verify-qo6NmL/u event.location.workspaceID=undefined event.data={} http.span=1945 role=server
+timestamp=2026-12-22T11:06:44.275Z level=INFO run=1940c516 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T11:06:44.275Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T11:06:44.276Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T11:06:44.286Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T11:06:44.287Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:06:44.287Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T11:06:44.361Z level=INFO run=1940c516 message="watcher stopped" path=/etc type=entries http.span=2387 role=server
+timestamp=2026-12-22T11:06:44.361Z level=INFO run=1940c516 message="watcher stopped" path=/ type=entries http.span=2387 role=server
+timestamp=2026-12-22T11:06:44.361Z level=INFO run=1940c516 message="watcher stopped" path=/tmp type=entries http.span=2387 role=server
+timestamp=2026-12-22T11:06:44.361Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL type=entries http.span=2387 role=server
+timestamp=2026-12-22T11:06:44.361Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u type=entries http.span=2387 role=server
+timestamp=2026-12-22T11:06:44.372Z level=INFO run=1940c516 message="watcher stopped" path=/tmp/verify-qo6NmL/u/.config/opencode type=directory http.span=2398 role=server
