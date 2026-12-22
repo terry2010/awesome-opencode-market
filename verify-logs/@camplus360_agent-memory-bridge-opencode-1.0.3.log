@@ -1,0 +1,48 @@
+spec: @camplus360/agent-memory-bridge-opencode@1.0.3
+apiNames: @camplus360/agent-memory-bridge-opencode, agent-memory-bridge-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-nsLdwU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40603
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T12:03:27.538Z level=INFO run=688ebd6c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@camplus360/agent-memory-bridge-opencode@1.0.3\"]" role=cli
+timestamp=2026-12-22T12:03:28.722Z level=INFO run=b23ddb97 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"40603\"]" role=cli
+timestamp=2026-12-22T12:03:29.218Z level=INFO run=b23ddb97 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T12:03:29.241Z level=INFO run=b23ddb97 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T12:03:29.813Z level=INFO run=b23ddb97 message="database schema bootstrap completed" migrations=79 durationMs=595 role=server
+timestamp=2026-12-22T12:03:30.184Z level=INFO run=b23ddb97 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=268 role=server
+timestamp=2026-12-22T12:03:30.185Z level=INFO run=b23ddb97 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=269 role=server
+timestamp=2026-12-22T12:03:30.186Z level=INFO run=b23ddb97 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=270 role=server
+timestamp=2026-12-22T12:03:30.186Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU type=entries backend=node ignores=0 http.span=270 role=server
+timestamp=2026-12-22T12:03:30.186Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u type=entries backend=node ignores=0 http.span=270 role=server
+timestamp=2026-12-22T12:03:30.240Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=324 role=server
+timestamp=2026-12-22T12:03:30.256Z level=INFO run=b23ddb97 message="location services booted" directory=/tmp/verify-nsLdwU/u workspaceID=undefined durationMs=214 http.span=340 role=server
+timestamp=2026-12-22T12:03:30.276Z level=INFO run=b23ddb97 msg="loading plugin" id=@camplus360/agent-memory-bridge-opencode@1.0.3 entrypoint=file:///tmp/verify-nsLdwU/u/cache/opencode/npm/@camplus360/agent-memory-bridge-opencode@1.0.3/1797941008057/node_modules/@camplus360/agent-memory-bridge-opencode/index.js http.span=360 role=server
+timestamp=2026-12-22T12:03:30.288Z level=WARN run=b23ddb97 message="failed to load plugin" target=@camplus360/agent-memory-bridge-opencode@1.0.3 ref=err_d2317fd7 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=372 role=server
+timestamp=2026-12-22T12:03:31.015Z level=ERROR run=b23ddb97 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1099 role=server
+timestamp=2026-12-22T12:03:31.376Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T12:03:31.377Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T12:03:31.380Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T12:03:31.461Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T12:03:31.465Z level=INFO run=b23ddb97 message="watcher started" path=/tmp/verify-nsLdwU/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T12:03:31.535Z level=INFO run=b23ddb97 message=event event.id=evt_29da2a44f00146NxCZ4G4nGTZW event.created=1797941011535 event.type=provider.updated event.location.directory=/tmp/verify-nsLdwU/u event.location.workspaceID=undefined event.data={} http.span=1619 role=server
+timestamp=2026-12-22T12:03:31.598Z level=INFO run=b23ddb97 message=event event.id=evt_29da2a488001qOrjm72YWqqxYr event.created=1797941011598 event.type=model.updated event.location.directory=/tmp/verify-nsLdwU/u event.location.workspaceID=undefined event.data={} http.span=1682 role=server
+timestamp=2026-12-22T12:03:31.644Z level=INFO run=b23ddb97 message=event event.id=evt_29da2a4bc001ZVdHyjvDICuDdp event.created=1797941011644 event.type=agent.updated event.location.directory=/tmp/verify-nsLdwU/u event.location.workspaceID=undefined event.data={} http.span=1728 role=server
+timestamp=2026-12-22T12:03:31.645Z level=INFO run=b23ddb97 message=event event.id=evt_29da2a4bc002h0IvtYbG0AtqD4 event.created=1797941011645 event.type=command.updated event.location.directory=/tmp/verify-nsLdwU/u event.location.workspaceID=undefined event.data={} http.span=1729 role=server
+timestamp=2026-12-22T12:03:31.918Z level=INFO run=b23ddb97 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T12:03:31.919Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T12:03:31.919Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T12:03:31.938Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T12:03:31.939Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T12:03:31.939Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T12:03:31.974Z level=INFO run=b23ddb97 message="watcher stopped" path=/etc type=entries http.span=2058 role=server
+timestamp=2026-12-22T12:03:31.974Z level=INFO run=b23ddb97 message="watcher stopped" path=/ type=entries http.span=2058 role=server
+timestamp=2026-12-22T12:03:31.974Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp type=entries http.span=2058 role=server
+timestamp=2026-12-22T12:03:31.974Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU type=entries http.span=2058 role=server
+timestamp=2026-12-22T12:03:31.975Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u type=entries http.span=2059 role=server
+timestamp=2026-12-22T12:03:31.981Z level=INFO run=b23ddb97 message="watcher stopped" path=/tmp/verify-nsLdwU/u/.config/opencode type=directory http.span=2065 role=server
