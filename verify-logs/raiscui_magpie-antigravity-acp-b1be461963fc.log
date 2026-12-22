@@ -1,0 +1,34 @@
+spec: raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6
+apiNames: raiscui/magpie-antigravity-acp, magpie-antigravity-acp
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Q7Jv2J/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43157
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.2s  layer @opencode/Worktree releasing
+  0.2s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer @opencode/PermissionSaved releasing
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:02:15.289Z level=INFO run=2e9b2e12 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6\"]" role=cli
+timestamp=2026-12-22T04:02:16.370Z level=INFO run=ce639e25 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43157\"]" role=cli
+timestamp=2026-12-22T04:02:16.612Z level=INFO run=ce639e25 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:02:16.657Z level=INFO run=ce639e25 message="database schema bootstrap completed" migrations=79 durationMs=45 role=server
+timestamp=2026-12-22T04:02:16.670Z level=INFO run=ce639e25 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:02:17.089Z level=INFO run=ce639e25 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=141 role=server
+timestamp=2026-12-22T04:02:17.090Z level=INFO run=ce639e25 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=142 role=server
+timestamp=2026-12-22T04:02:17.091Z level=INFO run=ce639e25 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T04:02:17.091Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J type=entries backend=node ignores=0 http.span=143 role=server
+timestamp=2026-12-22T04:02:17.092Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u type=entries backend=node ignores=0 http.span=144 role=server
+timestamp=2026-12-22T04:02:17.138Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/.config/opencode type=directory backend=inotify ignores=6 http.span=190 role=server
+timestamp=2026-12-22T04:02:17.203Z level=INFO run=ce639e25 message="location services booted" directory=/tmp/verify-Q7Jv2J/u workspaceID=undefined durationMs=172 http.span=255 role=server
+timestamp=2026-12-22T04:02:17.231Z level=INFO run=ce639e25 msg="loading plugin" id=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 entrypoint=file:///tmp/verify-Q7Jv2J/u/cache/opencode/npm/git-magpie-antigravity-acp-6156a19d79bd/1797912136011/node_modules/magpie-antigravity-acp/index.mjs http.span=283 role=server
+timestamp=2026-12-22T04:02:17.253Z level=WARN run=ce639e25 message="failed to load plugin" target=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 ref=err_601d8a41 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=305 role=server
+timestamp=2026-12-22T04:02:18.018Z level=ERROR run=ce639e25 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1070 role=server
+timestamp=2026-12-22T04:02:18.341Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:18.342Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:18.343Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/CLAUDE.md type=file backend=node ignores=0 role=server

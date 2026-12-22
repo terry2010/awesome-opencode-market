@@ -1,0 +1,28 @@
+spec: am94an/muse-mcp#c5c6511fa82336b86a449f633d830ef1cf323e28
+apiNames: am94an/muse-mcp, muse-mcp
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ITwNzy/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43013
+[muse-mcp] restored missing environment variables: TMPDIR
+[muse-mcp] ready. url=https://muse.ai/ accounts: default=/tmp/verify-ITwNzy/u/cache/opencode/npm/git-muse-mcp-3dd556b369a7/1797912134217/node_modules/muse-mcp/browser-profile default=default headless=false timeout=180000ms
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:02:10.310Z level=INFO run=e53176ab message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"am94an/muse-mcp#c5c6511fa82336b86a449f633d830ef1cf323e28\"]" role=cli
+timestamp=2026-12-22T04:02:14.590Z level=INFO run=c570c144 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43013\"]" role=cli
+timestamp=2026-12-22T04:02:15.354Z level=INFO run=c570c144 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:02:15.491Z level=INFO run=c570c144 message="database schema bootstrap completed" migrations=79 durationMs=137 role=server
+timestamp=2026-12-22T04:02:15.622Z level=INFO run=c570c144 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=81 role=server
+timestamp=2026-12-22T04:02:15.623Z level=INFO run=c570c144 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T04:02:15.623Z level=INFO run=c570c144 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-22T04:02:15.624Z level=INFO run=c570c144 message="watcher started" path=/tmp/verify-ITwNzy type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T04:02:15.624Z level=INFO run=c570c144 message="watcher started" path=/tmp/verify-ITwNzy/u type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-22T04:02:15.646Z level=INFO run=c570c144 message="watcher started" path=/tmp/verify-ITwNzy/u/.config/opencode type=directory backend=inotify ignores=6 http.span=105 role=server
+timestamp=2026-12-22T04:02:15.653Z level=INFO run=c570c144 message="location services booted" directory=/tmp/verify-ITwNzy/u workspaceID=undefined durationMs=57 http.span=112 role=server
+timestamp=2026-12-22T04:02:15.668Z level=INFO run=c570c144 msg="loading plugin" id=am94an/muse-mcp#c5c6511fa82336b86a449f633d830ef1cf323e28 entrypoint=file:///tmp/verify-ITwNzy/u/cache/opencode/npm/git-muse-mcp-3dd556b369a7/1797912134217/node_modules/muse-mcp/server.js http.span=127 role=server
+timestamp=2026-12-22T04:02:16.186Z level=WARN run=c570c144 message="failed to load plugin" target=am94an/muse-mcp#c5c6511fa82336b86a449f633d830ef1cf323e28 ref=err_496b6a06 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=645 role=server
+timestamp=2026-12-22T04:02:16.642Z level=ERROR run=c570c144 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1101 role=server

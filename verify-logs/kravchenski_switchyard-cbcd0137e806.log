@@ -1,0 +1,47 @@
+spec: kravchenski/switchyard#cbcd0137e8061bec16658520278229831e079b1b
+apiNames: kravchenski/switchyard, switchyard
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-84OxmW/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34547
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:02:29.719Z level=INFO run=8373130d message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"kravchenski/switchyard#cbcd0137e8061bec16658520278229831e079b1b\"]" role=cli
+timestamp=2026-12-22T04:02:37.240Z level=INFO run=ece31415 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34547\"]" role=cli
+timestamp=2026-12-22T04:02:37.781Z level=INFO run=ece31415 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:02:37.812Z level=INFO run=ece31415 message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
+timestamp=2026-12-22T04:02:38.037Z level=INFO run=ece31415 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=122 role=server
+timestamp=2026-12-22T04:02:38.038Z level=INFO run=ece31415 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=123 role=server
+timestamp=2026-12-22T04:02:38.038Z level=INFO run=ece31415 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=123 role=server
+timestamp=2026-12-22T04:02:38.038Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW type=entries backend=node ignores=0 http.span=123 role=server
+timestamp=2026-12-22T04:02:38.039Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-22T04:02:38.078Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/.config/opencode type=directory backend=inotify ignores=6 http.span=163 role=server
+timestamp=2026-12-22T04:02:38.144Z level=INFO run=ece31415 message="location services booted" directory=/tmp/verify-84OxmW/u workspaceID=undefined durationMs=166 http.span=229 role=server
+timestamp=2026-12-22T04:02:38.164Z level=INFO run=ece31415 msg="loading plugin" id=kravchenski/switchyard#cbcd0137e8061bec16658520278229831e079b1b entrypoint=file:///tmp/verify-84OxmW/u/cache/opencode/npm/git-switchyard-0a63c5878a22/1797912156917/node_modules/switchyard/src/unified/server.ts http.span=249 role=server
+timestamp=2026-12-22T04:02:38.424Z level=WARN run=ece31415 message="failed to load plugin" target=kravchenski/switchyard#cbcd0137e8061bec16658520278229831e079b1b ref=err_1311fc6e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=509 role=server
+timestamp=2026-12-22T04:02:39.224Z level=ERROR run=ece31415 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1309 role=server
+timestamp=2026-12-22T04:02:39.594Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:39.598Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:39.599Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:39.644Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:39.648Z level=INFO run=ece31415 message="watcher started" path=/tmp/verify-84OxmW/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:39.694Z level=INFO run=ece31415 message=event event.id=evt_29bea65ce001YFlgdf61x7DeDd event.created=1797912159694 event.type=provider.updated event.location.directory=/tmp/verify-84OxmW/u event.location.workspaceID=undefined event.data={} http.span=1779 role=server
+timestamp=2026-12-22T04:02:39.727Z level=INFO run=ece31415 message=event event.id=evt_29bea65ef0013rE66VP6nAav0x event.created=1797912159727 event.type=model.updated event.location.directory=/tmp/verify-84OxmW/u event.location.workspaceID=undefined event.data={} http.span=1812 role=server
+timestamp=2026-12-22T04:02:39.757Z level=INFO run=ece31415 message=event event.id=evt_29bea660c001Uwg8s7seNXSYrC event.created=1797912159757 event.type=agent.updated event.location.directory=/tmp/verify-84OxmW/u event.location.workspaceID=undefined event.data={} http.span=1842 role=server
+timestamp=2026-12-22T04:02:39.758Z level=INFO run=ece31415 message=event event.id=evt_29bea660d001426fd6XtMM6N5G event.created=1797912159758 event.type=command.updated event.location.directory=/tmp/verify-84OxmW/u event.location.workspaceID=undefined event.data={} http.span=1843 role=server
+timestamp=2026-12-22T04:02:39.942Z level=INFO run=ece31415 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:02:39.942Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:02:39.942Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:02:39.954Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:02:39.954Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:39.954Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:40.055Z level=INFO run=ece31415 message="watcher stopped" path=/etc type=entries http.span=2140 role=server
+timestamp=2026-12-22T04:02:40.055Z level=INFO run=ece31415 message="watcher stopped" path=/ type=entries http.span=2140 role=server
+timestamp=2026-12-22T04:02:40.055Z level=INFO run=ece31415 message="watcher stopped" path=/tmp type=entries http.span=2140 role=server
+timestamp=2026-12-22T04:02:40.057Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW type=entries http.span=2142 role=server
+timestamp=2026-12-22T04:02:40.057Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u type=entries http.span=2142 role=server
+timestamp=2026-12-22T04:02:40.059Z level=INFO run=ece31415 message="watcher stopped" path=/tmp/verify-84OxmW/u/.config/opencode type=directory http.span=2144 role=server

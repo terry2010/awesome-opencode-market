@@ -1,0 +1,47 @@
+spec: duruoxian/xingchi-magpie-bridge#220325d819e9d1d242308dc66de41f8d5b50e8c5
+apiNames: duruoxian/xingchi-magpie-bridge, xingchi-magpie-bridge
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-s8rg15/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:35097
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:02:26.691Z level=INFO run=5d20990e message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"duruoxian/xingchi-magpie-bridge#220325d819e9d1d242308dc66de41f8d5b50e8c5\"]" role=cli
+timestamp=2026-12-22T04:02:27.496Z level=INFO run=ee66ca78 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"35097\"]" role=cli
+timestamp=2026-12-22T04:02:27.764Z level=INFO run=ee66ca78 message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:02:27.813Z level=INFO run=ee66ca78 message="database schema bootstrap completed" migrations=79 durationMs=49 role=server
+timestamp=2026-12-22T04:02:28.115Z level=INFO run=ee66ca78 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=182 role=server
+timestamp=2026-12-22T04:02:28.116Z level=INFO run=ee66ca78 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=183 role=server
+timestamp=2026-12-22T04:02:28.117Z level=INFO run=ee66ca78 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=184 role=server
+timestamp=2026-12-22T04:02:28.118Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15 type=entries backend=node ignores=0 http.span=185 role=server
+timestamp=2026-12-22T04:02:28.119Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u type=entries backend=node ignores=0 http.span=186 role=server
+timestamp=2026-12-22T04:02:28.160Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/.config/opencode type=directory backend=inotify ignores=6 http.span=227 role=server
+timestamp=2026-12-22T04:02:28.194Z level=INFO run=ee66ca78 message="location services booted" directory=/tmp/verify-s8rg15/u workspaceID=undefined durationMs=150 http.span=261 role=server
+timestamp=2026-12-22T04:02:28.211Z level=INFO run=ee66ca78 msg="loading plugin" id=duruoxian/xingchi-magpie-bridge#220325d819e9d1d242308dc66de41f8d5b50e8c5 entrypoint=file:///tmp/verify-s8rg15/u/cache/opencode/npm/git-xingchi-magpie-bridge-ad7762e551d4/1797912147166/node_modules/xingchi-magpie-bridge/index.mjs http.span=278 role=server
+timestamp=2026-12-22T04:02:28.227Z level=WARN run=ee66ca78 message="failed to load plugin" target=duruoxian/xingchi-magpie-bridge#220325d819e9d1d242308dc66de41f8d5b50e8c5 ref=err_bdb41b2e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=294 role=server
+timestamp=2026-12-22T04:02:29.270Z level=ERROR run=ee66ca78 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1337 role=server
+timestamp=2026-12-22T04:02:29.589Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:29.592Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:29.593Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:29.716Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:29.724Z level=INFO run=ee66ca78 message="watcher started" path=/tmp/verify-s8rg15/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:29.786Z level=INFO run=ee66ca78 message=event event.id=evt_29bea3f1a001bmJ7M5W5qyRgsf event.created=1797912149786 event.type=provider.updated event.location.directory=/tmp/verify-s8rg15/u event.location.workspaceID=undefined event.data={} http.span=1853 role=server
+timestamp=2026-12-22T04:02:29.825Z level=INFO run=ee66ca78 message=event event.id=evt_29bea3f410010uJZfVBJpocfBB event.created=1797912149825 event.type=model.updated event.location.directory=/tmp/verify-s8rg15/u event.location.workspaceID=undefined event.data={} http.span=1892 role=server
+timestamp=2026-12-22T04:02:29.855Z level=INFO run=ee66ca78 message=event event.id=evt_29bea3f5f001DzxVTAL1A7ACR7 event.created=1797912149855 event.type=agent.updated event.location.directory=/tmp/verify-s8rg15/u event.location.workspaceID=undefined event.data={} http.span=1922 role=server
+timestamp=2026-12-22T04:02:29.856Z level=INFO run=ee66ca78 message=event event.id=evt_29bea3f60001kFgakfo7jVEGrW event.created=1797912149856 event.type=command.updated event.location.directory=/tmp/verify-s8rg15/u event.location.workspaceID=undefined event.data={} http.span=1923 role=server
+timestamp=2026-12-22T04:02:30.291Z level=INFO run=ee66ca78 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:02:30.294Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:02:30.294Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:02:30.303Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:02:30.304Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:30.307Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:30.380Z level=INFO run=ee66ca78 message="watcher stopped" path=/etc type=entries http.span=2447 role=server
+timestamp=2026-12-22T04:02:30.380Z level=INFO run=ee66ca78 message="watcher stopped" path=/ type=entries http.span=2447 role=server
+timestamp=2026-12-22T04:02:30.380Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp type=entries http.span=2447 role=server
+timestamp=2026-12-22T04:02:30.380Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15 type=entries http.span=2447 role=server
+timestamp=2026-12-22T04:02:30.380Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u type=entries http.span=2447 role=server
+timestamp=2026-12-22T04:02:30.385Z level=INFO run=ee66ca78 message="watcher stopped" path=/tmp/verify-s8rg15/u/.config/opencode type=directory http.span=2452 role=server

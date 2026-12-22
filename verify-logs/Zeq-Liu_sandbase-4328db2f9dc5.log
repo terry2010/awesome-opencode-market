@@ -1,0 +1,48 @@
+spec: Zeq-Liu/sandbase#4328db2f9dc5d0e2637ab0179e2e14832dd16b5d
+apiNames: Zeq-Liu/sandbase, sandbase, zeq-liu/sandbase
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-dCjb3Z/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33577
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-22T04:02:16.490Z level=INFO run=8632ff8b message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"Zeq-Liu/sandbase#4328db2f9dc5d0e2637ab0179e2e14832dd16b5d\"]" role=cli
+timestamp=2026-12-22T04:02:17.259Z level=INFO run=bb3476bb message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"33577\"]" role=cli
+timestamp=2026-12-22T04:02:17.533Z level=INFO run=bb3476bb message="database schema bootstrap started" migrations=79 role=server
+timestamp=2026-12-22T04:02:17.630Z level=INFO run=bb3476bb message="database schema bootstrap completed" migrations=79 durationMs=97 role=server
+timestamp=2026-12-22T04:02:17.658Z level=INFO run=bb3476bb message="Sent HTTP response" http.span=8 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-22T04:02:18.170Z level=INFO run=bb3476bb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=236 role=server
+timestamp=2026-12-22T04:02:18.171Z level=INFO run=bb3476bb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=237 role=server
+timestamp=2026-12-22T04:02:18.174Z level=INFO run=bb3476bb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=240 role=server
+timestamp=2026-12-22T04:02:18.174Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z type=entries backend=node ignores=0 http.span=240 role=server
+timestamp=2026-12-22T04:02:18.174Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u type=entries backend=node ignores=0 http.span=240 role=server
+timestamp=2026-12-22T04:02:18.221Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/.config/opencode type=directory backend=inotify ignores=6 http.span=287 role=server
+timestamp=2026-12-22T04:02:18.248Z level=INFO run=bb3476bb message="location services booted" directory=/tmp/verify-dCjb3Z/u workspaceID=undefined durationMs=202 http.span=314 role=server
+timestamp=2026-12-22T04:02:18.265Z level=INFO run=bb3476bb msg="loading plugin" id=Zeq-Liu/sandbase#4328db2f9dc5d0e2637ab0179e2e14832dd16b5d entrypoint=file:///tmp/verify-dCjb3Z/u/cache/opencode/npm/git-sandbase-8393f9b759b9/1797912136979/node_modules/magpie-sandbase-auth/index.mjs http.span=331 role=server
+timestamp=2026-12-22T04:02:18.272Z level=WARN run=bb3476bb message="failed to load plugin" target=Zeq-Liu/sandbase#4328db2f9dc5d0e2637ab0179e2e14832dd16b5d ref=err_1c5d670e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=338 role=server
+timestamp=2026-12-22T04:02:19.160Z level=ERROR run=bb3476bb message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1226 role=server
+timestamp=2026-12-22T04:02:19.364Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:19.366Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:19.383Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:19.426Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:19.427Z level=INFO run=bb3476bb message="watcher started" path=/tmp/verify-dCjb3Z/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-22T04:02:19.483Z level=INFO run=bb3476bb message=event event.id=evt_29bea16db001n29S24Dr2RRqW0 event.created=1797912139483 event.type=provider.updated event.location.directory=/tmp/verify-dCjb3Z/u event.location.workspaceID=undefined event.data={} http.span=1549 role=server
+timestamp=2026-12-22T04:02:19.568Z level=INFO run=bb3476bb message=event event.id=evt_29bea172f00112GNcPuidjody3 event.created=1797912139568 event.type=model.updated event.location.directory=/tmp/verify-dCjb3Z/u event.location.workspaceID=undefined event.data={} http.span=1634 role=server
+timestamp=2026-12-22T04:02:19.594Z level=INFO run=bb3476bb message=event event.id=evt_29bea174a001OKEB0Vsz4g8bmE event.created=1797912139594 event.type=agent.updated event.location.directory=/tmp/verify-dCjb3Z/u event.location.workspaceID=undefined event.data={} http.span=1660 role=server
+timestamp=2026-12-22T04:02:19.594Z level=INFO run=bb3476bb message=event event.id=evt_29bea174a0027Ib01cXqqgDuS0 event.created=1797912139594 event.type=command.updated event.location.directory=/tmp/verify-dCjb3Z/u event.location.workspaceID=undefined event.data={} http.span=1660 role=server
+timestamp=2026-12-22T04:02:19.921Z level=INFO run=bb3476bb message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-22T04:02:19.922Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-22T04:02:19.923Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-22T04:02:19.932Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/CLAUDE.md type=file role=server
+timestamp=2026-12-22T04:02:19.933Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:19.934Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-22T04:02:19.971Z level=INFO run=bb3476bb message="watcher stopped" path=/etc type=entries http.span=2037 role=server
+timestamp=2026-12-22T04:02:19.971Z level=INFO run=bb3476bb message="watcher stopped" path=/ type=entries http.span=2037 role=server
+timestamp=2026-12-22T04:02:19.971Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp type=entries http.span=2037 role=server
+timestamp=2026-12-22T04:02:19.971Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z type=entries http.span=2037 role=server
+timestamp=2026-12-22T04:02:19.971Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u type=entries http.span=2037 role=server
+timestamp=2026-12-22T04:02:19.972Z level=INFO run=bb3476bb message="watcher stopped" path=/tmp/verify-dCjb3Z/u/.config/opencode type=directory http.span=2038 role=server
