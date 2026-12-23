@@ -3,47 +3,29 @@ apiNames: mimo-free-opencode-plugin
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-byMJJA/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-qHg99j/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:46175
+server listening on http://127.0.0.1:43365
 Fetching proxy list from https://raw.githubusercontent.com/TheSpeedX/PROXY-List/refs/heads/master/http.txt...
-Testing 2085 proxy candidates (connect timeout 3000ms)...
+Testing 2093 proxy candidates (connect timeout 3000ms)...
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.0s  layer @opencode/Worktree releasing
+  0.0s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer plugin-supervisor releasing
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T03:38:09.882Z level=INFO run=6c510ed9 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"mimo-free-opencode-plugin@0.2.1\"]" role=cli
-timestamp=2026-12-22T03:38:12.551Z level=INFO run=d3e42e29 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"46175\"]" role=cli
-timestamp=2026-12-22T03:38:12.650Z level=INFO run=d3e42e29 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T03:38:12.661Z level=INFO run=d3e42e29 message="database schema bootstrap completed" migrations=79 durationMs=11 role=server
-timestamp=2026-12-22T03:38:12.783Z level=INFO run=d3e42e29 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=52 role=server
-timestamp=2026-12-22T03:38:12.783Z level=INFO run=d3e42e29 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=52 role=server
-timestamp=2026-12-22T03:38:12.783Z level=INFO run=d3e42e29 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=52 role=server
-timestamp=2026-12-22T03:38:12.784Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA type=entries backend=node ignores=0 http.span=53 role=server
-timestamp=2026-12-22T03:38:12.784Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u type=entries backend=node ignores=0 http.span=53 role=server
-timestamp=2026-12-22T03:38:12.797Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/.config/opencode type=directory backend=inotify ignores=6 http.span=66 role=server
-timestamp=2026-12-22T03:38:12.801Z level=INFO run=d3e42e29 message="location services booted" directory=/tmp/verify-byMJJA/u workspaceID=undefined durationMs=36 http.span=70 role=server
-timestamp=2026-12-22T03:38:12.809Z level=INFO run=d3e42e29 msg="loading plugin" id=mimo-free-opencode-plugin@0.2.1 entrypoint=file:///tmp/verify-byMJJA/u/cache/opencode/npm/mimo-free-opencode-plugin@0.2.1/1797910692419/node_modules/mimo-free-opencode-plugin/dist/index.js http.span=78 role=server
-timestamp=2026-12-22T03:38:12.811Z level=WARN run=d3e42e29 message="failed to load plugin" target=mimo-free-opencode-plugin@0.2.1 ref=err_9e025020 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=80 role=server
-timestamp=2026-12-22T03:38:13.337Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:13.338Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:13.338Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:15.465Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:16.113Z level=ERROR run=d3e42e29 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=3382 role=server
-timestamp=2026-12-22T03:38:16.115Z level=INFO run=d3e42e29 message="watcher started" path=/tmp/verify-byMJJA/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:16.147Z level=INFO run=d3e42e29 message=event event.id=evt_29bd410d3001M3chPcqIFru6HD event.created=1797910696147 event.type=provider.updated event.location.directory=/tmp/verify-byMJJA/u event.location.workspaceID=undefined event.data={} http.span=3416 role=server
-timestamp=2026-12-22T03:38:16.180Z level=INFO run=d3e42e29 message=event event.id=evt_29bd410f4001ZNyvNpehExS5js event.created=1797910696180 event.type=model.updated event.location.directory=/tmp/verify-byMJJA/u event.location.workspaceID=undefined event.data={} http.span=3449 role=server
-timestamp=2026-12-22T03:38:16.195Z level=INFO run=d3e42e29 message=event event.id=evt_29bd4110300198u03IVs3fEdnz event.created=1797910696195 event.type=agent.updated event.location.directory=/tmp/verify-byMJJA/u event.location.workspaceID=undefined event.data={} http.span=3464 role=server
-timestamp=2026-12-22T03:38:16.195Z level=INFO run=d3e42e29 message=event event.id=evt_29bd411030024G75toJI1ttCOk event.created=1797910696195 event.type=command.updated event.location.directory=/tmp/verify-byMJJA/u event.location.workspaceID=undefined event.data={} http.span=3464 role=server
-timestamp=2026-12-22T03:38:17.438Z level=INFO run=d3e42e29 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T03:38:17.438Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T03:38:17.438Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T03:38:17.441Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T03:38:17.441Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:38:17.441Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:38:17.463Z level=INFO run=d3e42e29 message="watcher stopped" path=/etc type=entries http.span=4732 role=server
-timestamp=2026-12-22T03:38:17.463Z level=INFO run=d3e42e29 message="watcher stopped" path=/ type=entries http.span=4732 role=server
-timestamp=2026-12-22T03:38:17.463Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp type=entries http.span=4732 role=server
-timestamp=2026-12-22T03:38:17.463Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA type=entries http.span=4732 role=server
-timestamp=2026-12-22T03:38:17.463Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u type=entries http.span=4732 role=server
-timestamp=2026-12-22T03:38:18.140Z level=INFO run=d3e42e29 message="watcher stopped" path=/tmp/verify-byMJJA/u/.config/opencode type=directory http.span=5409 role=server
+timestamp=2026-12-23T11:38:17.159Z level=INFO run=099b2646 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"mimo-free-opencode-plugin@0.2.1\"]" role=cli
+timestamp=2026-12-23T11:38:21.202Z level=INFO run=6da4538c message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"43365\"]" role=cli
+timestamp=2026-12-23T11:38:21.398Z level=INFO run=6da4538c message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T11:38:21.423Z level=INFO run=6da4538c message="database schema bootstrap completed" migrations=80 durationMs=25 role=server
+timestamp=2026-12-23T11:38:21.705Z level=INFO run=6da4538c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-23T11:38:21.706Z level=INFO run=6da4538c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-23T11:38:21.706Z level=INFO run=6da4538c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-23T11:38:21.707Z level=INFO run=6da4538c message="watcher started" path=/tmp/verify-qHg99j type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-23T11:38:21.707Z level=INFO run=6da4538c message="watcher started" path=/tmp/verify-qHg99j/u type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-23T11:38:21.730Z level=INFO run=6da4538c message="watcher started" path=/tmp/verify-qHg99j/u/.config/opencode type=directory backend=inotify ignores=6 http.span=108 role=server
+timestamp=2026-12-23T11:38:21.737Z level=INFO run=6da4538c message="location services booted" directory=/tmp/verify-qHg99j/u workspaceID=undefined durationMs=67 http.span=115 role=server
+timestamp=2026-12-23T11:38:21.755Z level=INFO run=6da4538c msg="loading plugin" id=mimo-free-opencode-plugin@0.2.1 entrypoint=file:///tmp/verify-qHg99j/u/cache/opencode/npm/mimo-free-opencode-plugin@0.2.1/1798025900969/node_modules/mimo-free-opencode-plugin/dist/index.js http.span=133 role=server
+timestamp=2026-12-23T11:38:21.759Z level=WARN run=6da4538c message="failed to load plugin" target=mimo-free-opencode-plugin@0.2.1 ref=err_80956e8f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=137 role=server

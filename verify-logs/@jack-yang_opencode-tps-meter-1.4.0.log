@@ -3,46 +3,26 @@ apiNames: @jack-yang/opencode-tps-meter, opencode-tps-meter
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-sGdPIc/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-OKxJeU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:34163
+server listening on http://127.0.0.1:38159
+received SIGTERM again during shutdown; exiting. Still pending:
+  0.0s  layer @opencode/Worktree releasing
+  0.0s  layer @opencode/example/LocationServiceMap releasing
+  0.0s  layer plugin-supervisor releasing
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T03:37:54.614Z level=INFO run=145bdd9c message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@jack-yang/opencode-tps-meter@1.4.0\"]" role=cli
-timestamp=2026-12-22T03:38:04.934Z level=INFO run=8d27aad4 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"34163\"]" role=cli
-timestamp=2026-12-22T03:38:05.319Z level=INFO run=8d27aad4 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T03:38:05.350Z level=INFO run=8d27aad4 message="database schema bootstrap completed" migrations=79 durationMs=31 role=server
-timestamp=2026-12-22T03:38:05.364Z level=INFO run=8d27aad4 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-22T03:38:05.832Z level=INFO run=8d27aad4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=190 role=server
-timestamp=2026-12-22T03:38:05.833Z level=INFO run=8d27aad4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=191 role=server
-timestamp=2026-12-22T03:38:05.833Z level=INFO run=8d27aad4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=191 role=server
-timestamp=2026-12-22T03:38:05.833Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc type=entries backend=node ignores=0 http.span=191 role=server
-timestamp=2026-12-22T03:38:05.834Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u type=entries backend=node ignores=0 http.span=192 role=server
-timestamp=2026-12-22T03:38:05.852Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/.config/opencode type=directory backend=inotify ignores=6 http.span=210 role=server
-timestamp=2026-12-22T03:38:05.858Z level=INFO run=8d27aad4 message="location services booted" directory=/tmp/verify-sGdPIc/u workspaceID=undefined durationMs=135 http.span=216 role=server
-timestamp=2026-12-22T03:38:05.884Z level=INFO run=8d27aad4 msg="loading plugin" id=@jack-yang/opencode-tps-meter@1.4.0 entrypoint=file:///tmp/verify-sGdPIc/u/cache/opencode/npm/@jack-yang/opencode-tps-meter@1.4.0/1797910684467/node_modules/@jack-yang/opencode-tps-meter/tui.tsx http.span=242 role=server
-timestamp=2026-12-22T03:38:06.730Z level=ERROR run=8d27aad4 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1088 role=server
-timestamp=2026-12-22T03:38:07.029Z level=WARN run=8d27aad4 message="failed to load plugin" plugin.id=opencode-tps-meter cause="Cause([Die(TypeError: undefined is not an object (evaluating 'ctx.data.on'))])" http.span=1387 role=server
-timestamp=2026-12-22T03:38:07.033Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:07.035Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:07.035Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:07.061Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:07.063Z level=INFO run=8d27aad4 message="watcher started" path=/tmp/verify-sGdPIc/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:38:07.104Z level=INFO run=8d27aad4 message=event event.id=evt_29bd3ed7f001d1k2iM7h7pP3LP event.created=1797910687104 event.type=provider.updated event.location.directory=/tmp/verify-sGdPIc/u event.location.workspaceID=undefined event.data={} http.span=1462 role=server
-timestamp=2026-12-22T03:38:07.131Z level=INFO run=8d27aad4 message=event event.id=evt_29bd3ed9b001409qr75EjMopZ3 event.created=1797910687131 event.type=model.updated event.location.directory=/tmp/verify-sGdPIc/u event.location.workspaceID=undefined event.data={} http.span=1489 role=server
-timestamp=2026-12-22T03:38:07.143Z level=INFO run=8d27aad4 message=event event.id=evt_29bd3eda7001iUwiFsq2r3AGSw event.created=1797910687143 event.type=agent.updated event.location.directory=/tmp/verify-sGdPIc/u event.location.workspaceID=undefined event.data={} http.span=1501 role=server
-timestamp=2026-12-22T03:38:07.144Z level=INFO run=8d27aad4 message=event event.id=evt_29bd3eda80010n6ZysC3Ck8O7D event.created=1797910687144 event.type=command.updated event.location.directory=/tmp/verify-sGdPIc/u event.location.workspaceID=undefined event.data={} http.span=1502 role=server
-timestamp=2026-12-22T03:38:07.329Z level=INFO run=8d27aad4 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T03:38:07.329Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T03:38:07.330Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T03:38:07.334Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T03:38:07.335Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:38:07.335Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:38:07.354Z level=INFO run=8d27aad4 message="watcher stopped" path=/etc type=entries http.span=1712 role=server
-timestamp=2026-12-22T03:38:07.354Z level=INFO run=8d27aad4 message="watcher stopped" path=/ type=entries http.span=1712 role=server
-timestamp=2026-12-22T03:38:07.354Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp type=entries http.span=1712 role=server
-timestamp=2026-12-22T03:38:07.354Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc type=entries http.span=1712 role=server
-timestamp=2026-12-22T03:38:07.354Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u type=entries http.span=1712 role=server
-timestamp=2026-12-22T03:38:07.355Z level=INFO run=8d27aad4 message="watcher stopped" path=/tmp/verify-sGdPIc/u/.config/opencode type=directory http.span=1713 role=server
+timestamp=2026-12-23T11:38:13.017Z level=INFO run=914e983f message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@jack-yang/opencode-tps-meter@1.4.0\"]" role=cli
+timestamp=2026-12-23T11:38:22.213Z level=INFO run=18fb5fb2 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"38159\"]" role=cli
+timestamp=2026-12-23T11:38:22.410Z level=INFO run=18fb5fb2 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T11:38:22.442Z level=INFO run=18fb5fb2 message="database schema bootstrap completed" migrations=80 durationMs=32 role=server
+timestamp=2026-12-23T11:38:22.701Z level=INFO run=18fb5fb2 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-23T11:38:22.702Z level=INFO run=18fb5fb2 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-23T11:38:22.703Z level=INFO run=18fb5fb2 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-23T11:38:22.703Z level=INFO run=18fb5fb2 message="watcher started" path=/tmp/verify-OKxJeU type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-23T11:38:22.703Z level=INFO run=18fb5fb2 message="watcher started" path=/tmp/verify-OKxJeU/u type=entries backend=node ignores=0 http.span=107 role=server
+timestamp=2026-12-23T11:38:22.735Z level=INFO run=18fb5fb2 message="watcher started" path=/tmp/verify-OKxJeU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=139 role=server
+timestamp=2026-12-23T11:38:22.753Z level=INFO run=18fb5fb2 message="location services booted" directory=/tmp/verify-OKxJeU/u workspaceID=undefined durationMs=88 http.span=157 role=server
+timestamp=2026-12-23T11:38:22.758Z level=INFO run=18fb5fb2 msg="loading plugin" id=@jack-yang/opencode-tps-meter@1.4.0 entrypoint=file:///tmp/verify-OKxJeU/u/cache/opencode/npm/@jack-yang/opencode-tps-meter@1.4.0/1798025901853/node_modules/@jack-yang/opencode-tps-meter/tui.tsx http.span=162 role=server
