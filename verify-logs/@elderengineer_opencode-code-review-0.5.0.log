@@ -3,45 +3,36 @@ apiNames: @elderengineer/opencode-code-review, opencode-code-review
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-wpJqP0/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-LggWEH/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:41245
+server listening on http://127.0.0.1:45075
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T03:44:47.804Z level=INFO run=965d098f message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"@elderengineer/opencode-code-review@0.5.0\"]" role=cli
-timestamp=2026-12-22T03:44:52.737Z level=INFO run=34d2471a message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"41245\"]" role=cli
-timestamp=2026-12-22T03:44:53.056Z level=INFO run=34d2471a message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T03:44:53.072Z level=INFO run=34d2471a message="database schema bootstrap completed" migrations=79 durationMs=16 role=server
-timestamp=2026-12-22T03:44:53.254Z level=INFO run=34d2471a message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=86 role=server
-timestamp=2026-12-22T03:44:53.255Z level=INFO run=34d2471a message="watcher started" path=/ type=entries backend=node ignores=0 http.span=87 role=server
-timestamp=2026-12-22T03:44:53.256Z level=INFO run=34d2471a message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=88 role=server
-timestamp=2026-12-22T03:44:53.256Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0 type=entries backend=node ignores=0 http.span=88 role=server
-timestamp=2026-12-22T03:44:53.257Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u type=entries backend=node ignores=0 http.span=89 role=server
-timestamp=2026-12-22T03:44:53.284Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/.config/opencode type=directory backend=inotify ignores=6 http.span=116 role=server
-timestamp=2026-12-22T03:44:53.295Z level=INFO run=34d2471a message="location services booted" directory=/tmp/verify-wpJqP0/u workspaceID=undefined durationMs=91 http.span=127 role=server
-timestamp=2026-12-22T03:44:53.316Z level=INFO run=34d2471a msg="loading plugin" id=@elderengineer/opencode-code-review@0.5.0 entrypoint=file:///tmp/verify-wpJqP0/u/cache/opencode/npm/@elderengineer/opencode-code-review@0.5.0/1797911092447/node_modules/@elderengineer/opencode-code-review/plugin.ts http.span=148 role=server
-timestamp=2026-12-22T03:44:53.374Z level=WARN run=34d2471a message="failed to load plugin" target=@elderengineer/opencode-code-review@0.5.0 ref=err_c90cb3b6 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=206 role=server
-timestamp=2026-12-22T03:44:54.052Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:44:54.053Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:44:54.053Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:44:54.091Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:44:54.097Z level=INFO run=34d2471a message="watcher started" path=/tmp/verify-wpJqP0/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T03:44:54.132Z level=INFO run=34d2471a message=event event.id=evt_29bda2374001c8re4BhdTlxOVO event.created=1797911094132 event.type=provider.updated event.location.directory=/tmp/verify-wpJqP0/u event.location.workspaceID=undefined event.data={} http.span=964 role=server
-timestamp=2026-12-22T03:44:54.158Z level=INFO run=34d2471a message=event event.id=evt_29bda238e001KToJ78bq0kTU3m event.created=1797911094158 event.type=model.updated event.location.directory=/tmp/verify-wpJqP0/u event.location.workspaceID=undefined event.data={} http.span=990 role=server
-timestamp=2026-12-22T03:44:54.170Z level=INFO run=34d2471a message=event event.id=evt_29bda239a001jr6OJE7j1wrfeH event.created=1797911094170 event.type=agent.updated event.location.directory=/tmp/verify-wpJqP0/u event.location.workspaceID=undefined event.data={} http.span=1002 role=server
-timestamp=2026-12-22T03:44:54.173Z level=INFO run=34d2471a message=event event.id=evt_29bda239c001DZpxLgSt7uyapk event.created=1797911094172 event.type=command.updated event.location.directory=/tmp/verify-wpJqP0/u event.location.workspaceID=undefined event.data={} http.span=1005 role=server
-timestamp=2026-12-22T03:44:54.326Z level=ERROR run=34d2471a message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1158 role=server
-timestamp=2026-12-22T03:44:54.559Z level=INFO run=34d2471a message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-22T03:44:54.560Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-22T03:44:54.560Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-22T03:44:54.580Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/CLAUDE.md type=file role=server
-timestamp=2026-12-22T03:44:54.580Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:44:54.583Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-22T03:44:54.620Z level=INFO run=34d2471a message="watcher stopped" path=/etc type=entries http.span=1452 role=server
-timestamp=2026-12-22T03:44:54.620Z level=INFO run=34d2471a message="watcher stopped" path=/ type=entries http.span=1452 role=server
-timestamp=2026-12-22T03:44:54.620Z level=INFO run=34d2471a message="watcher stopped" path=/tmp type=entries http.span=1452 role=server
-timestamp=2026-12-22T03:44:54.620Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0 type=entries http.span=1452 role=server
-timestamp=2026-12-22T03:44:54.620Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u type=entries http.span=1452 role=server
-timestamp=2026-12-22T03:44:54.623Z level=INFO run=34d2471a message="watcher stopped" path=/tmp/verify-wpJqP0/u/.config/opencode type=directory http.span=1455 role=server
+timestamp=2026-12-23T11:41:37.300Z level=INFO run=84da2227 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@elderengineer/opencode-code-review@0.5.0\"]" role=cli
+timestamp=2026-12-23T11:41:41.790Z level=INFO run=85759694 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45075\"]" role=cli
+timestamp=2026-12-23T11:41:42.431Z level=INFO run=85759694 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T11:41:42.465Z level=INFO run=85759694 message="database schema bootstrap completed" migrations=80 durationMs=34 role=server
+timestamp=2026-12-23T11:41:42.488Z level=INFO run=85759694 message="Sent HTTP response" http.span=6 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-23T11:41:42.849Z level=INFO run=85759694 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=82 role=server
+timestamp=2026-12-23T11:41:42.850Z level=INFO run=85759694 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-23T11:41:42.850Z level=INFO run=85759694 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-23T11:41:42.851Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-23T11:41:42.851Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-23T11:41:42.877Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/.config/opencode type=directory backend=inotify ignores=6 http.span=110 role=server
+timestamp=2026-12-23T11:41:42.887Z level=INFO run=85759694 msg="loading plugin" id=@elderengineer/opencode-code-review@0.5.0 entrypoint=file:///tmp/verify-LggWEH/u/cache/opencode/npm/@elderengineer/opencode-code-review@0.5.0/1798026101473/node_modules/@elderengineer/opencode-code-review/plugin.ts http.span=120 role=server
+timestamp=2026-12-23T11:41:42.922Z level=WARN run=85759694 message="failed to load plugin" target=@elderengineer/opencode-code-review@0.5.0 ref=err_8f3bc0e8 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=155 role=server
+timestamp=2026-12-23T11:41:42.933Z level=INFO run=85759694 message="location services booted" directory=/tmp/verify-LggWEH/u workspaceID=undefined durationMs=135 http.span=166 role=server
+timestamp=2026-12-23T11:41:43.591Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:41:43.592Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:41:43.592Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:41:43.607Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:41:43.608Z level=INFO run=85759694 message="watcher started" path=/tmp/verify-LggWEH/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:41:43.626Z level=INFO run=85759694 message=event event.id=evt_2a2b50b4a001bPAwKGbUNnwP6Z event.created=1798026103626 event.type=provider.updated event.location.directory=/tmp/verify-LggWEH/u event.location.workspaceID=undefined event.data={} http.span=859 role=server
+timestamp=2026-12-23T11:41:43.645Z level=INFO run=85759694 message=event event.id=evt_2a2b50b5d001QdRjgAqEIH1nPZ event.created=1798026103645 event.type=model.updated event.location.directory=/tmp/verify-LggWEH/u event.location.workspaceID=undefined event.data={} http.span=878 role=server
+timestamp=2026-12-23T11:41:43.649Z level=INFO run=85759694 message=event event.id=evt_2a2b50b61001GeEThKeKFw8GBs event.created=1798026103649 event.type=agent.updated event.location.directory=/tmp/verify-LggWEH/u event.location.workspaceID=undefined event.data={} http.span=882 role=server
+timestamp=2026-12-23T11:41:43.650Z level=INFO run=85759694 message=event event.id=evt_2a2b50b62001uG5bxpW9Yzr2zD event.created=1798026103650 event.type=command.updated event.location.directory=/tmp/verify-LggWEH/u event.location.workspaceID=undefined event.data={} http.span=883 role=server
+timestamp=2026-12-23T11:41:43.771Z level=ERROR run=85759694 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1004 role=server
