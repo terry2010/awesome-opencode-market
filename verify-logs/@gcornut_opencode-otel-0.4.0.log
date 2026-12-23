@@ -3,46 +3,45 @@ apiNames: @gcornut/opencode-otel, opencode-otel
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-qyW3uG/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-P6kWiq/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:44587
+server listening on http://127.0.0.1:45099
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-23T12:08:39.207Z level=INFO run=071e9729 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@gcornut/opencode-otel@0.4.0\"]" role=cli
-timestamp=2026-12-23T12:08:39.824Z level=INFO run=390bd239 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"44587\"]" role=cli
-timestamp=2026-12-23T12:08:40.105Z level=INFO run=390bd239 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-23T12:08:40.311Z level=INFO run=390bd239 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-23T12:08:40.446Z level=INFO run=390bd239 message="database schema bootstrap completed" migrations=80 durationMs=135 role=server
-timestamp=2026-12-23T12:08:40.555Z level=INFO run=390bd239 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=57 role=server
-timestamp=2026-12-23T12:08:40.555Z level=INFO run=390bd239 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=57 role=server
-timestamp=2026-12-23T12:08:40.556Z level=INFO run=390bd239 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=58 role=server
-timestamp=2026-12-23T12:08:40.556Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG type=entries backend=node ignores=0 http.span=58 role=server
-timestamp=2026-12-23T12:08:40.557Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u type=entries backend=node ignores=0 http.span=59 role=server
-timestamp=2026-12-23T12:08:40.591Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/.config/opencode type=directory backend=inotify ignores=6 http.span=93 role=server
-timestamp=2026-12-23T12:08:40.597Z level=INFO run=390bd239 message="location services booted" directory=/tmp/verify-qyW3uG/u workspaceID=undefined durationMs=67 http.span=99 role=server
-timestamp=2026-12-23T12:08:40.611Z level=INFO run=390bd239 msg="loading plugin" id=@gcornut/opencode-otel@0.4.0 entrypoint=file:///tmp/verify-qyW3uG/u/cache/opencode/npm/@gcornut/opencode-otel@0.4.0/1798027719386/node_modules/@gcornut/opencode-otel/dist/index.js http.span=113 role=server
-timestamp=2026-12-23T12:08:40.769Z level=WARN run=390bd239 message="failed to load plugin" target=@gcornut/opencode-otel@0.4.0 ref=err_d763aa7a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=271 role=server
-timestamp=2026-12-23T12:08:41.164Z level=ERROR run=390bd239 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=666 role=server
-timestamp=2026-12-23T12:08:41.419Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-23T12:08:41.421Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-23T12:08:41.421Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-23T12:08:41.438Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-23T12:08:41.438Z level=INFO run=390bd239 message="watcher started" path=/tmp/verify-qyW3uG/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-23T12:08:41.457Z level=INFO run=390bd239 message=event event.id=evt_2a2cdbaf1001USSv9zevblrI6j event.created=1798027721457 event.type=provider.updated event.location.directory=/tmp/verify-qyW3uG/u event.location.workspaceID=undefined event.data={} http.span=959 role=server
-timestamp=2026-12-23T12:08:41.475Z level=INFO run=390bd239 message=event event.id=evt_2a2cdbb03001WWLKJaH9W1sHBS event.created=1798027721475 event.type=model.updated event.location.directory=/tmp/verify-qyW3uG/u event.location.workspaceID=undefined event.data={} http.span=977 role=server
-timestamp=2026-12-23T12:08:41.480Z level=INFO run=390bd239 message=event event.id=evt_2a2cdbb08001F1nU7U62sBeg82 event.created=1798027721480 event.type=agent.updated event.location.directory=/tmp/verify-qyW3uG/u event.location.workspaceID=undefined event.data={} http.span=982 role=server
-timestamp=2026-12-23T12:08:41.480Z level=INFO run=390bd239 message=event event.id=evt_2a2cdbb08002OvnTlaVLJHE0d8 event.created=1798027721480 event.type=command.updated event.location.directory=/tmp/verify-qyW3uG/u event.location.workspaceID=undefined event.data={} http.span=982 role=server
-timestamp=2026-12-23T12:08:41.901Z level=INFO run=390bd239 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-23T12:08:41.901Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-23T12:08:41.901Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-23T12:08:41.907Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/CLAUDE.md type=file role=server
-timestamp=2026-12-23T12:08:41.908Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/AGENTS.md type=file role=server
-timestamp=2026-12-23T12:08:41.908Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-23T12:08:41.929Z level=INFO run=390bd239 message="watcher stopped" path=/etc type=entries http.span=1431 role=server
-timestamp=2026-12-23T12:08:41.929Z level=INFO run=390bd239 message="watcher stopped" path=/ type=entries http.span=1431 role=server
-timestamp=2026-12-23T12:08:41.929Z level=INFO run=390bd239 message="watcher stopped" path=/tmp type=entries http.span=1431 role=server
-timestamp=2026-12-23T12:08:41.930Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG type=entries http.span=1432 role=server
-timestamp=2026-12-23T12:08:41.930Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u type=entries http.span=1432 role=server
-timestamp=2026-12-23T12:08:41.931Z level=INFO run=390bd239 message="watcher stopped" path=/tmp/verify-qyW3uG/u/.config/opencode type=directory http.span=1433 role=server
+timestamp=2026-12-23T12:11:33.668Z level=INFO run=24160f07 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@gcornut/opencode-otel@0.4.0\"]" role=cli
+timestamp=2026-12-23T12:11:34.471Z level=INFO run=6334b905 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45099\"]" role=cli
+timestamp=2026-12-23T12:11:34.690Z level=INFO run=6334b905 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T12:11:34.714Z level=INFO run=6334b905 message="database schema bootstrap completed" migrations=80 durationMs=24 role=server
+timestamp=2026-12-23T12:11:34.926Z level=INFO run=6334b905 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=133 role=server
+timestamp=2026-12-23T12:11:34.932Z level=INFO run=6334b905 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-23T12:11:34.932Z level=INFO run=6334b905 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=139 role=server
+timestamp=2026-12-23T12:11:34.933Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-23T12:11:34.933Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u type=entries backend=node ignores=0 http.span=140 role=server
+timestamp=2026-12-23T12:11:34.990Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/.config/opencode type=directory backend=inotify ignores=6 http.span=197 role=server
+timestamp=2026-12-23T12:11:35.008Z level=INFO run=6334b905 message="location services booted" directory=/tmp/verify-P6kWiq/u workspaceID=undefined durationMs=141 http.span=215 role=server
+timestamp=2026-12-23T12:11:35.023Z level=INFO run=6334b905 msg="loading plugin" id=@gcornut/opencode-otel@0.4.0 entrypoint=file:///tmp/verify-P6kWiq/u/cache/opencode/npm/@gcornut/opencode-otel@0.4.0/1798027894034/node_modules/@gcornut/opencode-otel/dist/index.js http.span=230 role=server
+timestamp=2026-12-23T12:11:35.181Z level=WARN run=6334b905 message="failed to load plugin" target=@gcornut/opencode-otel@0.4.0 ref=err_37747b5a cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=388 role=server
+timestamp=2026-12-23T12:11:35.805Z level=ERROR run=6334b905 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1012 role=server
+timestamp=2026-12-23T12:11:36.103Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T12:11:36.104Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T12:11:36.105Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T12:11:36.126Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T12:11:36.127Z level=INFO run=6334b905 message="watcher started" path=/tmp/verify-P6kWiq/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T12:11:36.150Z level=INFO run=6334b905 message=event event.id=evt_2a2d06556001Fi9IRiIbuyt31l event.created=1798027896150 event.type=provider.updated event.location.directory=/tmp/verify-P6kWiq/u event.location.workspaceID=undefined event.data={} http.span=1357 role=server
+timestamp=2026-12-23T12:11:36.173Z level=INFO run=6334b905 message=event event.id=evt_2a2d0656d001nt2Z2ZtQFJgqrB event.created=1798027896173 event.type=model.updated event.location.directory=/tmp/verify-P6kWiq/u event.location.workspaceID=undefined event.data={} http.span=1380 role=server
+timestamp=2026-12-23T12:11:36.182Z level=INFO run=6334b905 message=event event.id=evt_2a2d06575001rRB0a8w2G7vUJu event.created=1798027896181 event.type=agent.updated event.location.directory=/tmp/verify-P6kWiq/u event.location.workspaceID=undefined event.data={} http.span=1389 role=server
+timestamp=2026-12-23T12:11:36.182Z level=INFO run=6334b905 message=event event.id=evt_2a2d06576001RutdYnNicv3gTz event.created=1798027896182 event.type=command.updated event.location.directory=/tmp/verify-P6kWiq/u event.location.workspaceID=undefined event.data={} http.span=1389 role=server
+timestamp=2026-12-23T12:11:36.593Z level=INFO run=6334b905 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-23T12:11:36.593Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-23T12:11:36.593Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-23T12:11:36.601Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/CLAUDE.md type=file role=server
+timestamp=2026-12-23T12:11:36.602Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/AGENTS.md type=file role=server
+timestamp=2026-12-23T12:11:36.602Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-23T12:11:36.636Z level=INFO run=6334b905 message="watcher stopped" path=/etc type=entries http.span=1843 role=server
+timestamp=2026-12-23T12:11:36.636Z level=INFO run=6334b905 message="watcher stopped" path=/ type=entries http.span=1843 role=server
+timestamp=2026-12-23T12:11:36.636Z level=INFO run=6334b905 message="watcher stopped" path=/tmp type=entries http.span=1843 role=server
+timestamp=2026-12-23T12:11:36.636Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq type=entries http.span=1843 role=server
+timestamp=2026-12-23T12:11:36.636Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u type=entries http.span=1843 role=server
+timestamp=2026-12-23T12:11:36.638Z level=INFO run=6334b905 message="watcher stopped" path=/tmp/verify-P6kWiq/u/.config/opencode type=directory http.span=1845 role=server
