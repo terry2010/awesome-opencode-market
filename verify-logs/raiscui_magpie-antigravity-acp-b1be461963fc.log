@@ -3,32 +3,46 @@ apiNames: raiscui/magpie-antigravity-acp, magpie-antigravity-acp
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-Q7Jv2J/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-EhNoJt/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:43157
-received SIGTERM again during shutdown; exiting. Still pending:
-  0.2s  layer @opencode/Worktree releasing
-  0.2s  layer @opencode/example/LocationServiceMap releasing
-  0.0s  layer @opencode/PermissionSaved releasing
+server listening on http://127.0.0.1:32907
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-22T04:02:15.289Z level=INFO run=2e9b2e12 message="cli starting" version=2.6.6 channel=latest local=false args="[\"plugin\",\"add\",\"raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6\"]" role=cli
-timestamp=2026-12-22T04:02:16.370Z level=INFO run=ce639e25 message="cli starting" version=2.6.6 channel=latest local=false args="[\"serve\",\"--port\",\"43157\"]" role=cli
-timestamp=2026-12-22T04:02:16.612Z level=INFO run=ce639e25 message="database schema bootstrap started" migrations=79 role=server
-timestamp=2026-12-22T04:02:16.657Z level=INFO run=ce639e25 message="database schema bootstrap completed" migrations=79 durationMs=45 role=server
-timestamp=2026-12-22T04:02:16.670Z level=INFO run=ce639e25 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-22T04:02:17.089Z level=INFO run=ce639e25 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=141 role=server
-timestamp=2026-12-22T04:02:17.090Z level=INFO run=ce639e25 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=142 role=server
-timestamp=2026-12-22T04:02:17.091Z level=INFO run=ce639e25 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=143 role=server
-timestamp=2026-12-22T04:02:17.091Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J type=entries backend=node ignores=0 http.span=143 role=server
-timestamp=2026-12-22T04:02:17.092Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u type=entries backend=node ignores=0 http.span=144 role=server
-timestamp=2026-12-22T04:02:17.138Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/.config/opencode type=directory backend=inotify ignores=6 http.span=190 role=server
-timestamp=2026-12-22T04:02:17.203Z level=INFO run=ce639e25 message="location services booted" directory=/tmp/verify-Q7Jv2J/u workspaceID=undefined durationMs=172 http.span=255 role=server
-timestamp=2026-12-22T04:02:17.231Z level=INFO run=ce639e25 msg="loading plugin" id=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 entrypoint=file:///tmp/verify-Q7Jv2J/u/cache/opencode/npm/git-magpie-antigravity-acp-6156a19d79bd/1797912136011/node_modules/magpie-antigravity-acp/index.mjs http.span=283 role=server
-timestamp=2026-12-22T04:02:17.253Z level=WARN run=ce639e25 message="failed to load plugin" target=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 ref=err_601d8a41 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=305 role=server
-timestamp=2026-12-22T04:02:18.018Z level=ERROR run=ce639e25 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1070 role=server
-timestamp=2026-12-22T04:02:18.341Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T04:02:18.342Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-22T04:02:18.343Z level=INFO run=ce639e25 message="watcher started" path=/tmp/verify-Q7Jv2J/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:27.387Z level=INFO run=1cb4d388 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6\"]" role=cli
+timestamp=2026-12-23T11:53:28.675Z level=INFO run=24a9a5a3 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"32907\"]" role=cli
+timestamp=2026-12-23T11:53:29.035Z level=INFO run=24a9a5a3 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T11:53:29.069Z level=INFO run=24a9a5a3 message="Sent HTTP response" http.span=3 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-23T11:53:29.097Z level=INFO run=24a9a5a3 message="database schema bootstrap completed" migrations=80 durationMs=62 role=server
+timestamp=2026-12-23T11:53:29.625Z level=INFO run=24a9a5a3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=258 role=server
+timestamp=2026-12-23T11:53:29.626Z level=INFO run=24a9a5a3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=259 role=server
+timestamp=2026-12-23T11:53:29.627Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=260 role=server
+timestamp=2026-12-23T11:53:29.627Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt type=entries backend=node ignores=0 http.span=260 role=server
+timestamp=2026-12-23T11:53:29.628Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u type=entries backend=node ignores=0 http.span=261 role=server
+timestamp=2026-12-23T11:53:29.658Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/.config/opencode type=directory backend=inotify ignores=6 http.span=291 role=server
+timestamp=2026-12-23T11:53:29.667Z level=INFO run=24a9a5a3 message="location services booted" directory=/tmp/verify-EhNoJt/u workspaceID=undefined durationMs=123 http.span=300 role=server
+timestamp=2026-12-23T11:53:29.682Z level=INFO run=24a9a5a3 msg="loading plugin" id=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 entrypoint=file:///tmp/verify-EhNoJt/u/cache/opencode/npm/git-magpie-antigravity-acp-6156a19d79bd/1798026808212/node_modules/magpie-antigravity-acp/index.mjs http.span=315 role=server
+timestamp=2026-12-23T11:53:29.724Z level=WARN run=24a9a5a3 message="failed to load plugin" target=raiscui/magpie-antigravity-acp#b1be461963fc35ceab7dcdcc071c69f584a13bc6 ref=err_2c1aeb96 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=357 role=server
+timestamp=2026-12-23T11:53:30.306Z level=ERROR run=24a9a5a3 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=939 role=server
+timestamp=2026-12-23T11:53:30.647Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:30.648Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:30.648Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:30.691Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:30.693Z level=INFO run=24a9a5a3 message="watcher started" path=/tmp/verify-EhNoJt/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T11:53:30.738Z level=INFO run=24a9a5a3 message=event event.id=evt_2a2bfd57200180eUXFPOcaKgJs event.created=1798026810738 event.type=provider.updated event.location.directory=/tmp/verify-EhNoJt/u event.location.workspaceID=undefined event.data={} http.span=1371 role=server
+timestamp=2026-12-23T11:53:30.789Z level=INFO run=24a9a5a3 message=event event.id=evt_2a2bfd5a5001CgaONqlxVrl1Y7 event.created=1798026810789 event.type=model.updated event.location.directory=/tmp/verify-EhNoJt/u event.location.workspaceID=undefined event.data={} http.span=1422 role=server
+timestamp=2026-12-23T11:53:30.801Z level=INFO run=24a9a5a3 message=event event.id=evt_2a2bfd5b1001cgz3owCUNY3p3R event.created=1798026810801 event.type=agent.updated event.location.directory=/tmp/verify-EhNoJt/u event.location.workspaceID=undefined event.data={} http.span=1434 role=server
+timestamp=2026-12-23T11:53:30.802Z level=INFO run=24a9a5a3 message=event event.id=evt_2a2bfd5b1002oP9x8bm4do4HZg event.created=1798026810801 event.type=command.updated event.location.directory=/tmp/verify-EhNoJt/u event.location.workspaceID=undefined event.data={} http.span=1435 role=server
+timestamp=2026-12-23T11:53:31.117Z level=INFO run=24a9a5a3 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-23T11:53:31.117Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-23T11:53:31.117Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-23T11:53:31.127Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/CLAUDE.md type=file role=server
+timestamp=2026-12-23T11:53:31.127Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/AGENTS.md type=file role=server
+timestamp=2026-12-23T11:53:31.127Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-23T11:53:31.162Z level=INFO run=24a9a5a3 message="watcher stopped" path=/etc type=entries http.span=1795 role=server
+timestamp=2026-12-23T11:53:31.162Z level=INFO run=24a9a5a3 message="watcher stopped" path=/ type=entries http.span=1795 role=server
+timestamp=2026-12-23T11:53:31.162Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp type=entries http.span=1795 role=server
+timestamp=2026-12-23T11:53:31.162Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt type=entries http.span=1795 role=server
+timestamp=2026-12-23T11:53:31.163Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u type=entries http.span=1796 role=server
+timestamp=2026-12-23T11:53:31.163Z level=INFO run=24a9a5a3 message="watcher stopped" path=/tmp/verify-EhNoJt/u/.config/opencode type=directory http.span=1796 role=server
