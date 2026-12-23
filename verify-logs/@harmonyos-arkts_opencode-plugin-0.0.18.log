@@ -1,0 +1,25 @@
+spec: @harmonyos-arkts/opencode-plugin@0.0.18
+apiNames: @harmonyos-arkts/opencode-plugin, opencode-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-G2VaAU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36919
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-23T18:43:57.490Z level=INFO run=f0d25d5f message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@harmonyos-arkts/opencode-plugin@0.0.18\"]" role=cli
+timestamp=2026-12-23T18:43:59.355Z level=INFO run=53123487 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36919\"]" role=cli
+timestamp=2026-12-23T18:43:59.719Z level=INFO run=53123487 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T18:43:59.833Z level=INFO run=53123487 message="database schema bootstrap completed" migrations=80 durationMs=114 role=server
+timestamp=2026-12-23T18:43:59.991Z level=INFO run=53123487 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-23T18:43:59.992Z level=INFO run=53123487 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-23T18:43:59.992Z level=INFO run=53123487 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-23T18:43:59.992Z level=INFO run=53123487 message="watcher started" path=/tmp/verify-G2VaAU type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-23T18:43:59.993Z level=INFO run=53123487 message="watcher started" path=/tmp/verify-G2VaAU/u type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-23T18:44:00.013Z level=INFO run=53123487 message="watcher started" path=/tmp/verify-G2VaAU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=89 role=server
+timestamp=2026-12-23T18:44:00.020Z level=INFO run=53123487 message="location services booted" directory=/tmp/verify-G2VaAU/u workspaceID=undefined durationMs=55 http.span=96 role=server
+timestamp=2026-12-23T18:44:00.045Z level=INFO run=53123487 msg="loading plugin" id=@harmonyos-arkts/opencode-plugin@0.0.18 entrypoint=file:///tmp/verify-G2VaAU/u/cache/opencode/npm/@harmonyos-arkts/opencode-plugin@0.0.18/1798051439100/node_modules/@harmonyos-arkts/opencode-plugin/dist/index.js http.span=121 role=server
+timestamp=2026-12-23T18:44:00.168Z level=WARN run=53123487 message="failed to load plugin" target=@harmonyos-arkts/opencode-plugin@0.0.18 ref=err_b29ed5ce cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=244 role=server

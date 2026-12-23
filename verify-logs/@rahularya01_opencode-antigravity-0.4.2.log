@@ -1,0 +1,48 @@
+spec: @rahularya01/opencode-antigravity@0.4.2
+apiNames: @rahularya01/opencode-antigravity, opencode-antigravity
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-KMJPJT/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38377
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-23T18:43:57.465Z level=INFO run=e003235f message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@rahularya01/opencode-antigravity@0.4.2\"]" role=cli
+timestamp=2026-12-23T18:44:02.068Z level=INFO run=4cafe743 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"38377\"]" role=cli
+timestamp=2026-12-23T18:44:02.290Z level=INFO run=4cafe743 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-23T18:44:02.309Z level=INFO run=4cafe743 message="database schema bootstrap completed" migrations=80 durationMs=19 role=server
+timestamp=2026-12-23T18:44:02.316Z level=INFO run=4cafe743 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-23T18:44:02.642Z level=INFO run=4cafe743 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-23T18:44:02.642Z level=INFO run=4cafe743 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2026-12-23T18:44:02.643Z level=INFO run=4cafe743 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=65 role=server
+timestamp=2026-12-23T18:44:02.643Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT type=entries backend=node ignores=0 http.span=65 role=server
+timestamp=2026-12-23T18:44:02.644Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-23T18:44:02.666Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/.config/opencode type=directory backend=inotify ignores=6 http.span=88 role=server
+timestamp=2026-12-23T18:44:02.672Z level=INFO run=4cafe743 message="location services booted" directory=/tmp/verify-KMJPJT/u workspaceID=undefined durationMs=62 http.span=94 role=server
+timestamp=2026-12-23T18:44:02.682Z level=INFO run=4cafe743 msg="loading plugin" id=@rahularya01/opencode-antigravity@0.4.2 entrypoint=file:///tmp/verify-KMJPJT/u/cache/opencode/npm/@rahularya01/opencode-antigravity@0.4.2/1798051441586/node_modules/@rahularya01/opencode-antigravity/dist/plugin.js http.span=104 role=server
+timestamp=2026-12-23T18:44:02.686Z level=WARN run=4cafe743 message="failed to load plugin" target=@rahularya01/opencode-antigravity@0.4.2 ref=err_8d7299b3 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=108 role=server
+timestamp=2026-12-23T18:44:03.235Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T18:44:03.236Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T18:44:03.236Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T18:44:03.249Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T18:44:03.250Z level=INFO run=4cafe743 message="watcher started" path=/tmp/verify-KMJPJT/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-23T18:44:03.267Z level=INFO run=4cafe743 message=event event.id=evt_2a437b243001QpT7YGrPybyY3i event.created=1798051443267 event.type=provider.updated event.location.directory=/tmp/verify-KMJPJT/u event.location.workspaceID=undefined event.data={} http.span=689 role=server
+timestamp=2026-12-23T18:44:03.282Z level=INFO run=4cafe743 message=event event.id=evt_2a437b252001PVGDenJAuzUoac event.created=1798051443282 event.type=model.updated event.location.directory=/tmp/verify-KMJPJT/u event.location.workspaceID=undefined event.data={} http.span=704 role=server
+timestamp=2026-12-23T18:44:03.289Z level=INFO run=4cafe743 message=event event.id=evt_2a437b259001m3DqtC1bokjTEP event.created=1798051443289 event.type=agent.updated event.location.directory=/tmp/verify-KMJPJT/u event.location.workspaceID=undefined event.data={} http.span=711 role=server
+timestamp=2026-12-23T18:44:03.289Z level=INFO run=4cafe743 message=event event.id=evt_2a437b2590025tiyGIigIiJKD0 event.created=1798051443289 event.type=command.updated event.location.directory=/tmp/verify-KMJPJT/u event.location.workspaceID=undefined event.data={} http.span=711 role=server
+timestamp=2026-12-23T18:44:03.453Z level=ERROR run=4cafe743 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=875 role=server
+timestamp=2026-12-23T18:44:03.607Z level=INFO run=4cafe743 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-23T18:44:03.607Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-23T18:44:03.607Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-23T18:44:03.614Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/CLAUDE.md type=file role=server
+timestamp=2026-12-23T18:44:03.614Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/AGENTS.md type=file role=server
+timestamp=2026-12-23T18:44:03.614Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-23T18:44:03.655Z level=INFO run=4cafe743 message="watcher stopped" path=/etc type=entries http.span=1077 role=server
+timestamp=2026-12-23T18:44:03.655Z level=INFO run=4cafe743 message="watcher stopped" path=/ type=entries http.span=1077 role=server
+timestamp=2026-12-23T18:44:03.655Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp type=entries http.span=1077 role=server
+timestamp=2026-12-23T18:44:03.655Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT type=entries http.span=1077 role=server
+timestamp=2026-12-23T18:44:03.655Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u type=entries http.span=1077 role=server
+timestamp=2026-12-23T18:44:03.659Z level=INFO run=4cafe743 message="watcher stopped" path=/tmp/verify-KMJPJT/u/.config/opencode type=directory http.span=1081 role=server
