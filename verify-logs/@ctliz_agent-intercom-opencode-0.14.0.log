@@ -3,45 +3,23 @@ apiNames: @ctliz/agent-intercom-opencode, agent-intercom-opencode
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-jevVZD/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-WZQWd8/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:34377
+server listening on http://127.0.0.1:35359
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-24T00:08:02.678Z level=INFO run=8039a0d6 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@ctliz/agent-intercom-opencode@0.14.0\"]" role=cli
-timestamp=2026-12-24T00:08:03.608Z level=INFO run=15a939ae message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"34377\"]" role=cli
-timestamp=2026-12-24T00:08:04.371Z level=INFO run=15a939ae message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-24T00:08:04.533Z level=INFO run=15a939ae message="database schema bootstrap completed" migrations=80 durationMs=162 role=server
-timestamp=2026-12-24T00:08:04.663Z level=INFO run=15a939ae message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=63 role=server
-timestamp=2026-12-24T00:08:04.664Z level=INFO run=15a939ae message="watcher started" path=/ type=entries backend=node ignores=0 http.span=64 role=server
-timestamp=2026-12-24T00:08:04.664Z level=INFO run=15a939ae message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=64 role=server
-timestamp=2026-12-24T00:08:04.664Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD type=entries backend=node ignores=0 http.span=64 role=server
-timestamp=2026-12-24T00:08:04.665Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u type=entries backend=node ignores=0 http.span=65 role=server
-timestamp=2026-12-24T00:08:04.685Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/.config/opencode type=directory backend=inotify ignores=6 http.span=85 role=server
-timestamp=2026-12-24T00:08:04.699Z level=INFO run=15a939ae message="location services booted" directory=/tmp/verify-jevVZD/u workspaceID=undefined durationMs=63 http.span=99 role=server
-timestamp=2026-12-24T00:08:04.707Z level=INFO run=15a939ae msg="loading plugin" id=@ctliz/agent-intercom-opencode@0.14.0 entrypoint=file:///tmp/verify-jevVZD/u/cache/opencode/npm/@ctliz/agent-intercom-opencode@0.14.0/1798070883372/node_modules/@ctliz/agent-intercom-opencode/dist/plugin.mjs http.span=107 role=server
-timestamp=2026-12-24T00:08:04.799Z level=WARN run=15a939ae message="failed to load plugin" target=@ctliz/agent-intercom-opencode@0.14.0 ref=err_82794f10 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=199 role=server
-timestamp=2026-12-24T00:08:05.384Z level=ERROR run=15a939ae message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=784 role=server
-timestamp=2026-12-24T00:08:05.596Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-24T00:08:05.597Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-24T00:08:05.597Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-24T00:08:05.615Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-24T00:08:05.618Z level=INFO run=15a939ae message="watcher started" path=/tmp/verify-jevVZD/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-24T00:08:05.636Z level=INFO run=15a939ae message=event event.id=evt_2a5605d04001fJqv3CX6MiuLQr event.created=1798070885636 event.type=provider.updated event.location.directory=/tmp/verify-jevVZD/u event.location.workspaceID=undefined event.data={} http.span=1036 role=server
-timestamp=2026-12-24T00:08:05.654Z level=INFO run=15a939ae message=event event.id=evt_2a5605d160010x1qZH96eCErS0 event.created=1798070885654 event.type=model.updated event.location.directory=/tmp/verify-jevVZD/u event.location.workspaceID=undefined event.data={} http.span=1054 role=server
-timestamp=2026-12-24T00:08:05.661Z level=INFO run=15a939ae message=event event.id=evt_2a5605d1c001JnNjHDIoCV5ZQc event.created=1798070885661 event.type=agent.updated event.location.directory=/tmp/verify-jevVZD/u event.location.workspaceID=undefined event.data={} http.span=1061 role=server
-timestamp=2026-12-24T00:08:05.661Z level=INFO run=15a939ae message=event event.id=evt_2a5605d1d001gFrLXgB7zmoei1 event.created=1798070885661 event.type=command.updated event.location.directory=/tmp/verify-jevVZD/u event.location.workspaceID=undefined event.data={} http.span=1061 role=server
-timestamp=2026-12-24T00:08:05.956Z level=INFO run=15a939ae message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-24T00:08:05.956Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-24T00:08:05.956Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-24T00:08:05.965Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/CLAUDE.md type=file role=server
-timestamp=2026-12-24T00:08:05.965Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/AGENTS.md type=file role=server
-timestamp=2026-12-24T00:08:05.967Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-24T00:08:06.009Z level=INFO run=15a939ae message="watcher stopped" path=/etc type=entries http.span=1409 role=server
-timestamp=2026-12-24T00:08:06.009Z level=INFO run=15a939ae message="watcher stopped" path=/ type=entries http.span=1409 role=server
-timestamp=2026-12-24T00:08:06.009Z level=INFO run=15a939ae message="watcher stopped" path=/tmp type=entries http.span=1409 role=server
-timestamp=2026-12-24T00:08:06.009Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD type=entries http.span=1409 role=server
-timestamp=2026-12-24T00:08:06.009Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u type=entries http.span=1409 role=server
-timestamp=2026-12-24T00:08:06.015Z level=INFO run=15a939ae message="watcher stopped" path=/tmp/verify-jevVZD/u/.config/opencode type=directory http.span=1415 role=server
+timestamp=2026-12-24T00:12:02.373Z level=INFO run=02d4a877 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@ctliz/agent-intercom-opencode@0.14.0\"]" role=cli
+timestamp=2026-12-24T00:12:03.121Z level=INFO run=d0b90908 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"35359\"]" role=cli
+timestamp=2026-12-24T00:12:03.660Z level=INFO run=d0b90908 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-24T00:12:03.800Z level=INFO run=d0b90908 message="database schema bootstrap completed" migrations=80 durationMs=140 role=server
+timestamp=2026-12-24T00:12:03.906Z level=INFO run=d0b90908 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-24T00:12:03.906Z level=INFO run=d0b90908 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-24T00:12:03.906Z level=INFO run=d0b90908 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-24T00:12:03.907Z level=INFO run=d0b90908 message="watcher started" path=/tmp/verify-WZQWd8 type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-24T00:12:03.907Z level=INFO run=d0b90908 message="watcher started" path=/tmp/verify-WZQWd8/u type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-24T00:12:03.922Z level=INFO run=d0b90908 message="watcher started" path=/tmp/verify-WZQWd8/u/.config/opencode type=directory backend=inotify ignores=6 http.span=73 role=server
+timestamp=2026-12-24T00:12:03.927Z level=INFO run=d0b90908 message="location services booted" directory=/tmp/verify-WZQWd8/u workspaceID=undefined durationMs=49 http.span=78 role=server
+timestamp=2026-12-24T00:12:03.934Z level=INFO run=d0b90908 msg="loading plugin" id=@ctliz/agent-intercom-opencode@0.14.0 entrypoint=file:///tmp/verify-WZQWd8/u/cache/opencode/npm/@ctliz/agent-intercom-opencode@0.14.0/1798071122786/node_modules/@ctliz/agent-intercom-opencode/dist/plugin.mjs http.span=85 role=server
+timestamp=2026-12-24T00:12:03.992Z level=WARN run=d0b90908 message="failed to load plugin" target=@ctliz/agent-intercom-opencode@0.14.0 ref=err_f3594966 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=143 role=server
