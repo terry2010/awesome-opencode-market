@@ -1,0 +1,46 @@
+spec: @naxodev/opencode-vim@0.2.0
+apiNames: @naxodev/opencode-vim, opencode-vim
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-dP1Ugz/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:39185
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-24T18:27:38.419Z level=INFO run=71f6f411 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@naxodev/opencode-vim@0.2.0\"]" role=cli
+timestamp=2026-12-24T18:27:40.319Z level=INFO run=7c37e924 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"39185\"]" role=cli
+timestamp=2026-12-24T18:27:40.523Z level=INFO run=7c37e924 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-24T18:27:40.549Z level=INFO run=7c37e924 message="database schema bootstrap completed" migrations=80 durationMs=26 role=server
+timestamp=2026-12-24T18:27:40.775Z level=INFO run=7c37e924 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-24T18:27:40.775Z level=INFO run=7c37e924 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=78 role=server
+timestamp=2026-12-24T18:27:40.776Z level=INFO run=7c37e924 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-24T18:27:40.776Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz type=entries backend=node ignores=0 http.span=79 role=server
+timestamp=2026-12-24T18:27:40.777Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u type=entries backend=node ignores=0 http.span=80 role=server
+timestamp=2026-12-24T18:27:40.801Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/.config/opencode type=directory backend=inotify ignores=6 http.span=104 role=server
+timestamp=2026-12-24T18:27:40.809Z level=INFO run=7c37e924 message="location services booted" directory=/tmp/verify-dP1Ugz/u workspaceID=undefined durationMs=68 http.span=112 role=server
+timestamp=2026-12-24T18:27:40.829Z level=INFO run=7c37e924 msg="loading plugin" id=@naxodev/opencode-vim@0.2.0 entrypoint=file:///tmp/verify-dP1Ugz/u/cache/opencode/npm/@naxodev/opencode-vim@0.2.0/1798136859957/node_modules/@naxodev/opencode-vim/dist/index.js http.span=132 role=server
+timestamp=2026-12-24T18:27:40.831Z level=WARN run=7c37e924 message="failed to load plugin" target=@naxodev/opencode-vim@0.2.0 ref=err_129fca5f cause="Cause([Die(ResolveMessage: Cannot find package '@opentui/solid' imported from /tmp/verify-dP1Ugz/u/cache/opencode/npm/@naxodev/opencode-vim@0.2.0/1798136859957/node_modules/@naxodev/opencode-vim/dist/index.js)])" http.span=134 role=server
+timestamp=2026-12-24T18:27:41.395Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T18:27:41.396Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T18:27:41.397Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T18:27:41.413Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T18:27:41.414Z level=INFO run=7c37e924 message="watcher started" path=/tmp/verify-dP1Ugz/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T18:27:41.431Z level=INFO run=7c37e924 message=event event.id=evt_2a94f12f7001RmsbIvtHmSajP3 event.created=1798136861431 event.type=provider.updated event.location.directory=/tmp/verify-dP1Ugz/u event.location.workspaceID=undefined event.data={} http.span=734 role=server
+timestamp=2026-12-24T18:27:41.450Z level=INFO run=7c37e924 message=event event.id=evt_2a94f130a0018HwnpjT8EievsP event.created=1798136861450 event.type=model.updated event.location.directory=/tmp/verify-dP1Ugz/u event.location.workspaceID=undefined event.data={} http.span=753 role=server
+timestamp=2026-12-24T18:27:41.455Z level=INFO run=7c37e924 message=event event.id=evt_2a94f130f001YlPv1dh1COBz1v event.created=1798136861455 event.type=agent.updated event.location.directory=/tmp/verify-dP1Ugz/u event.location.workspaceID=undefined event.data={} http.span=758 role=server
+timestamp=2026-12-24T18:27:41.455Z level=INFO run=7c37e924 message=event event.id=evt_2a94f130f002vlOSCFR2rdkOhq event.created=1798136861455 event.type=command.updated event.location.directory=/tmp/verify-dP1Ugz/u event.location.workspaceID=undefined event.data={} http.span=758 role=server
+timestamp=2026-12-24T18:27:41.555Z level=INFO run=7c37e924 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-24T18:27:41.555Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-24T18:27:41.555Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-24T18:27:41.559Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/CLAUDE.md type=file role=server
+timestamp=2026-12-24T18:27:41.559Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/AGENTS.md type=file role=server
+timestamp=2026-12-24T18:27:41.559Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-24T18:27:41.576Z level=INFO run=7c37e924 message="watcher stopped" path=/etc type=entries http.span=879 role=server
+timestamp=2026-12-24T18:27:41.576Z level=INFO run=7c37e924 message="watcher stopped" path=/ type=entries http.span=879 role=server
+timestamp=2026-12-24T18:27:41.576Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp type=entries http.span=879 role=server
+timestamp=2026-12-24T18:27:41.576Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz type=entries http.span=879 role=server
+timestamp=2026-12-24T18:27:41.576Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u type=entries http.span=879 role=server
+timestamp=2026-12-24T18:27:41.580Z level=INFO run=7c37e924 message="watcher stopped" path=/tmp/verify-dP1Ugz/u/.config/opencode type=directory http.span=883 role=server
