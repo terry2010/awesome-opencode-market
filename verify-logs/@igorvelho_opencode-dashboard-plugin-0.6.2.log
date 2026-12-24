@@ -1,0 +1,35 @@
+spec: @igorvelho/opencode-dashboard-plugin@0.6.2
+apiNames: @igorvelho/opencode-dashboard-plugin, opencode-dashboard-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vqIY3W/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46623
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-24T00:08:00.511Z level=INFO run=72a9245b message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@igorvelho/opencode-dashboard-plugin@0.6.2\"]" role=cli
+timestamp=2026-12-24T00:08:08.674Z level=INFO run=dd420456 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46623\"]" role=cli
+timestamp=2026-12-24T00:08:08.817Z level=INFO run=dd420456 message="Sent HTTP response" http.span=4 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-24T00:08:09.620Z level=INFO run=dd420456 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-24T00:08:09.761Z level=INFO run=dd420456 message="database schema bootstrap completed" migrations=80 durationMs=141 role=server
+timestamp=2026-12-24T00:08:10.006Z level=INFO run=dd420456 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=153 role=server
+timestamp=2026-12-24T00:08:10.006Z level=INFO run=dd420456 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=153 role=server
+timestamp=2026-12-24T00:08:10.006Z level=INFO run=dd420456 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=153 role=server
+timestamp=2026-12-24T00:08:10.007Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W type=entries backend=node ignores=0 http.span=154 role=server
+timestamp=2026-12-24T00:08:10.007Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u type=entries backend=node ignores=0 http.span=154 role=server
+timestamp=2026-12-24T00:08:10.057Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/.config/opencode type=directory backend=inotify ignores=6 http.span=204 role=server
+timestamp=2026-12-24T00:08:10.078Z level=INFO run=dd420456 message="location services booted" directory=/tmp/verify-vqIY3W/u workspaceID=undefined durationMs=147 http.span=225 role=server
+timestamp=2026-12-24T00:08:10.090Z level=INFO run=dd420456 msg="loading plugin" id=@igorvelho/opencode-dashboard-plugin@0.6.2 entrypoint=file:///tmp/verify-vqIY3W/u/cache/opencode/npm/@igorvelho/opencode-dashboard-plugin@0.6.2/1798070888254/node_modules/@igorvelho/opencode-dashboard-plugin/index.js http.span=237 role=server
+timestamp=2026-12-24T00:08:10.095Z level=WARN run=dd420456 message="failed to load plugin" target=@igorvelho/opencode-dashboard-plugin@0.6.2 ref=err_9c393e01 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=242 role=server
+timestamp=2026-12-24T00:08:10.834Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T00:08:10.835Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T00:08:10.835Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T00:08:10.849Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T00:08:10.850Z level=INFO run=dd420456 message="watcher started" path=/tmp/verify-vqIY3W/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-24T00:08:10.864Z level=INFO run=dd420456 message=event event.id=evt_2a5607170001vfEENJpfz748Jp event.created=1798070890864 event.type=provider.updated event.location.directory=/tmp/verify-vqIY3W/u event.location.workspaceID=undefined event.data={} http.span=1011 role=server
+timestamp=2026-12-24T00:08:10.879Z level=INFO run=dd420456 message=event event.id=evt_2a560717f001cfiogZzJUt7t50 event.created=1798070890879 event.type=model.updated event.location.directory=/tmp/verify-vqIY3W/u event.location.workspaceID=undefined event.data={} http.span=1026 role=server
+timestamp=2026-12-24T00:08:10.885Z level=INFO run=dd420456 message=event event.id=evt_2a5607185001mYxWGngpN4bUQU event.created=1798070890885 event.type=agent.updated event.location.directory=/tmp/verify-vqIY3W/u event.location.workspaceID=undefined event.data={} http.span=1032 role=server
+timestamp=2026-12-24T00:08:10.886Z level=INFO run=dd420456 message=event event.id=evt_2a5607186001VF1zIruuNNBCe5 event.created=1798070890886 event.type=command.updated event.location.directory=/tmp/verify-vqIY3W/u event.location.workspaceID=undefined event.data={} http.span=1033 role=server
