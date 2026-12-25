@@ -1,0 +1,50 @@
+spec: @aundal/ill-be-back@1.0.4
+apiNames: @aundal/ill-be-back, ill-be-back
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-uVp6HN/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38085
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-25T18:05:30.677Z level=INFO run=0d00119b message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@aundal/ill-be-back@1.0.4\"]" role=cli
+timestamp=2026-12-25T18:05:40.493Z level=INFO run=78fba345 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"38085\"]" role=cli
+timestamp=2026-12-25T18:05:40.848Z level=INFO run=78fba345 message="Sent HTTP response" http.span=5 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-25T18:05:40.887Z level=INFO run=78fba345 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-25T18:05:40.913Z level=INFO run=78fba345 message="database schema bootstrap completed" migrations=80 durationMs=26 role=server
+timestamp=2026-12-25T18:05:41.265Z level=INFO run=78fba345 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=115 role=server
+timestamp=2026-12-25T18:05:41.267Z level=INFO run=78fba345 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-25T18:05:41.268Z level=INFO run=78fba345 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-25T18:05:41.268Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-25T18:05:41.268Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-25T18:05:41.291Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/.config/opencode type=directory backend=inotify ignores=6 http.span=141 role=server
+timestamp=2026-12-25T18:05:41.304Z level=INFO run=78fba345 message="location services booted" directory=/tmp/verify-uVp6HN/u workspaceID=undefined durationMs=79 http.span=154 role=server
+timestamp=2026-12-25T18:05:41.328Z level=INFO run=78fba345 msg="loading plugin" id=@aundal/ill-be-back@1.0.4 entrypoint=file:///tmp/verify-uVp6HN/u/cache/opencode/npm/@aundal/ill-be-back@1.0.4/1798221940010/node_modules/@aundal/ill-be-back/src/server.ts http.span=178 role=server
+timestamp=2026-12-25T18:05:41.485Z level=WARN run=78fba345 message="failed to load plugin" target=@aundal/ill-be-back@1.0.4 ref=err_4da2d2b4 cause="Cause([Die(Error: Environment variable \"OPENTUI_FORCE_WCWIDTH\" is already registered with different configuration. Existing: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations when the variable is present\",\"type\":\"string\",\"required\":false}, New: {\"name\":\"OPENTUI_FORCE_WCWIDTH\",\"description\":\"Use wcwidth for character width calculations\",\"type\":\"boolean\",\"default\":false})])" http.span=335 role=server
+timestamp=2026-12-25T18:05:42.116Z level=ERROR run=78fba345 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=966 role=server
+timestamp=2026-12-25T18:05:42.469Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T18:05:42.470Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T18:05:42.470Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T18:05:42.497Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T18:05:42.501Z level=INFO run=78fba345 message="watcher started" path=/tmp/verify-uVp6HN/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T18:05:42.552Z level=INFO run=78fba345 message=event event.id=evt_2ae614f18001OH957LWZMrsZQe event.created=1798221942552 event.type=provider.updated event.location.directory=/tmp/verify-uVp6HN/u event.location.workspaceID=undefined event.data={} http.span=1402 role=server
+timestamp=2026-12-25T18:05:42.583Z level=INFO run=78fba345 message=event event.id=evt_2ae614f36001J6jacV1m577Rag event.created=1798221942582 event.type=model.updated event.location.directory=/tmp/verify-uVp6HN/u event.location.workspaceID=undefined event.data={} http.span=1433 role=server
+timestamp=2026-12-25T18:05:42.593Z level=INFO run=78fba345 message=event event.id=evt_2ae614f41001ObU4rCSp34nBdo event.created=1798221942593 event.type=agent.updated event.location.directory=/tmp/verify-uVp6HN/u event.location.workspaceID=undefined event.data={} http.span=1443 role=server
+timestamp=2026-12-25T18:05:42.593Z level=INFO run=78fba345 message=event event.id=evt_2ae614f41002hAZJdy30ONlKlP event.created=1798221942593 event.type=command.updated event.location.directory=/tmp/verify-uVp6HN/u event.location.workspaceID=undefined event.data={} http.span=1443 role=server
+timestamp=2026-12-25T18:05:42.918Z level=INFO run=78fba345 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-25T18:05:42.918Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-25T18:05:42.918Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-25T18:05:42.927Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/CLAUDE.md type=file role=server
+timestamp=2026-12-25T18:05:42.928Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/AGENTS.md type=file role=server
+timestamp=2026-12-25T18:05:42.928Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-25T18:05:42.996Z level=INFO run=78fba345 message="watcher stopped" path=/etc type=entries http.span=1846 role=server
+timestamp=2026-12-25T18:05:42.996Z level=INFO run=78fba345 message="watcher stopped" path=/ type=entries http.span=1846 role=server
+timestamp=2026-12-25T18:05:42.997Z level=INFO run=78fba345 message="watcher stopped" path=/tmp type=entries http.span=1847 role=server
+timestamp=2026-12-25T18:05:42.997Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN type=entries http.span=1847 role=server
+timestamp=2026-12-25T18:05:42.998Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u type=entries http.span=1848 role=server
+timestamp=2026-12-25T18:05:43.002Z level=INFO run=78fba345 message="watcher stopped" path=/tmp/verify-uVp6HN/u/.config/opencode type=directory http.span=1852 role=server
