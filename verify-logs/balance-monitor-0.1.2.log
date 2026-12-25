@@ -1,0 +1,49 @@
+spec: balance-monitor@0.1.2
+apiNames: balance-monitor
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-OSCFly/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33757
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-25T22:42:44.557Z level=INFO run=aea6a87c message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"balance-monitor@0.1.2\"]" role=cli
+timestamp=2026-12-25T22:42:48.608Z level=INFO run=3689a9b9 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"33757\"]" role=cli
+timestamp=2026-12-25T22:42:49.133Z level=INFO run=3689a9b9 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-25T22:42:49.292Z level=INFO run=3689a9b9 message="database schema bootstrap completed" migrations=80 durationMs=159 role=server
+timestamp=2026-12-25T22:42:49.388Z level=INFO run=3689a9b9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=50 role=server
+timestamp=2026-12-25T22:42:49.388Z level=INFO run=3689a9b9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=50 role=server
+timestamp=2026-12-25T22:42:49.389Z level=INFO run=3689a9b9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2026-12-25T22:42:49.389Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2026-12-25T22:42:49.389Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2026-12-25T22:42:49.405Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/.config/opencode type=directory backend=inotify ignores=6 http.span=67 role=server
+timestamp=2026-12-25T22:42:49.415Z level=INFO run=3689a9b9 message="location services booted" directory=/tmp/verify-OSCFly/u workspaceID=undefined durationMs=49 http.span=77 role=server
+timestamp=2026-12-25T22:42:49.421Z level=INFO run=3689a9b9 msg="loading plugin" id=balance-monitor@0.1.2 entrypoint=file:///tmp/verify-OSCFly/u/cache/opencode/npm/balance-monitor@0.1.2/1798238568375/node_modules/balance-monitor/index.js http.span=83 role=server
+timestamp=2026-12-25T22:42:49.422Z level=WARN run=3689a9b9 message="failed to load plugin" target=balance-monitor@0.1.2 ref=err_5515d5de cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-OSCFly/u/cache/opencode/npm/balance-monitor@0.1.2/1798238568375/node_modules/balance-monitor/index.js)])" http.span=84 role=server
+timestamp=2026-12-25T22:42:49.803Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T22:42:49.804Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T22:42:49.804Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T22:42:49.814Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T22:42:49.815Z level=INFO run=3689a9b9 message="watcher started" path=/tmp/verify-OSCFly/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T22:42:49.830Z level=INFO run=3689a9b9 message=event event.id=evt_2af5f0566001VkDmV2IZM7ExIj event.created=1798238569830 event.type=provider.updated event.location.directory=/tmp/verify-OSCFly/u event.location.workspaceID=undefined event.data={} http.span=492 role=server
+timestamp=2026-12-25T22:42:49.843Z level=INFO run=3689a9b9 message=event event.id=evt_2af5f0573001SRNnuE5UfHsFtD event.created=1798238569843 event.type=model.updated event.location.directory=/tmp/verify-OSCFly/u event.location.workspaceID=undefined event.data={} http.span=505 role=server
+timestamp=2026-12-25T22:42:49.847Z level=INFO run=3689a9b9 message=event event.id=evt_2af5f0577001aeoWmV1xPZqVTl event.created=1798238569847 event.type=agent.updated event.location.directory=/tmp/verify-OSCFly/u event.location.workspaceID=undefined event.data={} http.span=509 role=server
+timestamp=2026-12-25T22:42:49.847Z level=INFO run=3689a9b9 message=event event.id=evt_2af5f0577002MrmJRNuX27c58X event.created=1798238569847 event.type=command.updated event.location.directory=/tmp/verify-OSCFly/u event.location.workspaceID=undefined event.data={} http.span=509 role=server
+timestamp=2026-12-25T22:42:50.125Z level=ERROR run=3689a9b9 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=787 role=server
+timestamp=2026-12-25T22:42:50.271Z level=INFO run=3689a9b9 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-25T22:42:50.271Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-25T22:42:50.272Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-25T22:42:50.285Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/CLAUDE.md type=file role=server
+timestamp=2026-12-25T22:42:50.285Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/AGENTS.md type=file role=server
+timestamp=2026-12-25T22:42:50.287Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-25T22:42:50.310Z level=INFO run=3689a9b9 message="watcher stopped" path=/etc type=entries http.span=972 role=server
+timestamp=2026-12-25T22:42:50.310Z level=INFO run=3689a9b9 message="watcher stopped" path=/ type=entries http.span=972 role=server
+timestamp=2026-12-25T22:42:50.310Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp type=entries http.span=972 role=server
+timestamp=2026-12-25T22:42:50.310Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly type=entries http.span=972 role=server
+timestamp=2026-12-25T22:42:50.310Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u type=entries http.span=972 role=server
+timestamp=2026-12-25T22:42:50.318Z level=INFO run=3689a9b9 message="watcher stopped" path=/tmp/verify-OSCFly/u/.config/opencode type=directory http.span=980 role=server
