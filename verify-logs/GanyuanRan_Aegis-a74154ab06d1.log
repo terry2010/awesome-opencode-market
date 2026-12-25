@@ -1,0 +1,47 @@
+spec: GanyuanRan/Aegis#a74154ab06d19bd31ab1cfb27365d790be0afa32
+apiNames: GanyuanRan/Aegis, Aegis, ganyuanran/aegis, aegis
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-S9VG2a/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46121
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-25T10:48:11.584Z level=INFO run=30d28776 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"GanyuanRan/Aegis#a74154ab06d19bd31ab1cfb27365d790be0afa32\"]" role=cli
+timestamp=2026-12-25T10:48:20.858Z level=INFO run=35975dc8 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46121\"]" role=cli
+timestamp=2026-12-25T10:48:21.111Z level=INFO run=35975dc8 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-25T10:48:21.132Z level=INFO run=35975dc8 message="database schema bootstrap completed" migrations=80 durationMs=21 role=server
+timestamp=2026-12-25T10:48:21.387Z level=INFO run=35975dc8 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=126 role=server
+timestamp=2026-12-25T10:48:21.388Z level=INFO run=35975dc8 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=127 role=server
+timestamp=2026-12-25T10:48:21.389Z level=INFO run=35975dc8 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2026-12-25T10:48:21.389Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2026-12-25T10:48:21.393Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u type=entries backend=node ignores=0 http.span=132 role=server
+timestamp=2026-12-25T10:48:21.422Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/.config/opencode type=directory backend=inotify ignores=6 http.span=161 role=server
+timestamp=2026-12-25T10:48:21.432Z level=INFO run=35975dc8 message="location services booted" directory=/tmp/verify-S9VG2a/u workspaceID=undefined durationMs=100 http.span=171 role=server
+timestamp=2026-12-25T10:48:21.451Z level=INFO run=35975dc8 msg="loading plugin" id=GanyuanRan/Aegis#a74154ab06d19bd31ab1cfb27365d790be0afa32 entrypoint=file:///tmp/verify-S9VG2a/u/cache/opencode/npm/git-Aegis-f907056ac93e/1798195700625/node_modules/aegis/.opencode/plugins/aegis.js http.span=190 role=server
+timestamp=2026-12-25T10:48:21.455Z level=WARN run=35975dc8 message="failed to load plugin" target=GanyuanRan/Aegis#a74154ab06d19bd31ab1cfb27365d790be0afa32 ref=err_70ce427d cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=194 role=server
+timestamp=2026-12-25T10:48:22.234Z level=ERROR run=35975dc8 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=973 role=server
+timestamp=2026-12-25T10:48:22.236Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:22.238Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:22.238Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:22.268Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:22.269Z level=INFO run=35975dc8 message="watcher started" path=/tmp/verify-S9VG2a/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:22.310Z level=INFO run=35975dc8 message=event event.id=evt_2acd0ea25001X5w82Ni6XJdnoU event.created=1798195702310 event.type=provider.updated event.location.directory=/tmp/verify-S9VG2a/u event.location.workspaceID=undefined event.data={} http.span=1049 role=server
+timestamp=2026-12-25T10:48:22.344Z level=INFO run=35975dc8 message=event event.id=evt_2acd0ea470013Yl3U0WK1fbR45 event.created=1798195702344 event.type=model.updated event.location.directory=/tmp/verify-S9VG2a/u event.location.workspaceID=undefined event.data={} http.span=1083 role=server
+timestamp=2026-12-25T10:48:22.363Z level=INFO run=35975dc8 message=event event.id=evt_2acd0ea5b001fa2Ydgcrro4WKg event.created=1798195702363 event.type=agent.updated event.location.directory=/tmp/verify-S9VG2a/u event.location.workspaceID=undefined event.data={} http.span=1102 role=server
+timestamp=2026-12-25T10:48:22.363Z level=INFO run=35975dc8 message=event event.id=evt_2acd0ea5b002VO7QAaY5F6NOz4 event.created=1798195702363 event.type=command.updated event.location.directory=/tmp/verify-S9VG2a/u event.location.workspaceID=undefined event.data={} http.span=1102 role=server
+timestamp=2026-12-25T10:48:22.562Z level=INFO run=35975dc8 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-25T10:48:22.562Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-25T10:48:22.562Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-25T10:48:22.567Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/CLAUDE.md type=file role=server
+timestamp=2026-12-25T10:48:22.567Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/AGENTS.md type=file role=server
+timestamp=2026-12-25T10:48:22.568Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/etc type=entries http.span=1325 role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/ type=entries http.span=1325 role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp type=entries http.span=1325 role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a type=entries http.span=1325 role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u type=entries http.span=1325 role=server
+timestamp=2026-12-25T10:48:22.586Z level=INFO run=35975dc8 message="watcher stopped" path=/tmp/verify-S9VG2a/u/.config/opencode type=directory http.span=1325 role=server

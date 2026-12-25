@@ -1,0 +1,47 @@
+spec: llm-cny@1.0.42
+apiNames: llm-cny
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-cTMREk/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40855
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-25T10:47:57.557Z level=INFO run=7e5f10dd message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"llm-cny@1.0.42\"]" role=cli
+timestamp=2026-12-25T10:48:04.299Z level=INFO run=aa9adf4c message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"40855\"]" role=cli
+timestamp=2026-12-25T10:48:04.481Z level=INFO run=aa9adf4c message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-25T10:48:04.501Z level=INFO run=aa9adf4c message="database schema bootstrap completed" migrations=80 durationMs=20 role=server
+timestamp=2026-12-25T10:48:04.776Z level=INFO run=aa9adf4c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2026-12-25T10:48:04.776Z level=INFO run=aa9adf4c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2026-12-25T10:48:04.777Z level=INFO run=aa9adf4c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-25T10:48:04.777Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2026-12-25T10:48:04.778Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u type=entries backend=node ignores=0 http.span=118 role=server
+timestamp=2026-12-25T10:48:04.799Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/.config/opencode type=directory backend=inotify ignores=6 http.span=139 role=server
+timestamp=2026-12-25T10:48:04.812Z level=INFO run=aa9adf4c msg="loading plugin" id=llm-cny@1.0.42 entrypoint=file:///tmp/verify-cTMREk/u/cache/opencode/npm/llm-cny@1.0.42/1798195684011/node_modules/llm-cny/dist/index.js http.span=152 role=server
+timestamp=2026-12-25T10:48:04.815Z level=WARN run=aa9adf4c message="failed to load plugin" target=llm-cny@1.0.42 ref=err_573004b4 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=155 role=server
+timestamp=2026-12-25T10:48:04.827Z level=INFO run=aa9adf4c message="location services booted" directory=/tmp/verify-cTMREk/u workspaceID=undefined durationMs=96 http.span=167 role=server
+timestamp=2026-12-25T10:48:05.457Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:05.458Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:05.459Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:05.482Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:05.485Z level=INFO run=aa9adf4c message="watcher started" path=/tmp/verify-cTMREk/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T10:48:05.510Z level=INFO run=aa9adf4c message=event event.id=evt_2acd0a8860019cVflnW13jXjGh event.created=1798195685510 event.type=provider.updated event.location.directory=/tmp/verify-cTMREk/u event.location.workspaceID=undefined event.data={} http.span=850 role=server
+timestamp=2026-12-25T10:48:05.531Z level=INFO run=aa9adf4c message=event event.id=evt_2acd0a89b001gPLabGHsgA9UCI event.created=1798195685531 event.type=model.updated event.location.directory=/tmp/verify-cTMREk/u event.location.workspaceID=undefined event.data={} http.span=871 role=server
+timestamp=2026-12-25T10:48:05.538Z level=INFO run=aa9adf4c message=event event.id=evt_2acd0a8a1001FCsuq4mI6oshT0 event.created=1798195685538 event.type=agent.updated event.location.directory=/tmp/verify-cTMREk/u event.location.workspaceID=undefined event.data={} http.span=878 role=server
+timestamp=2026-12-25T10:48:05.538Z level=INFO run=aa9adf4c message=event event.id=evt_2acd0a8a2001xEkDjiLLZ8doOd event.created=1798195685538 event.type=command.updated event.location.directory=/tmp/verify-cTMREk/u event.location.workspaceID=undefined event.data={} http.span=878 role=server
+timestamp=2026-12-25T10:48:05.649Z level=ERROR run=aa9adf4c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=989 role=server
+timestamp=2026-12-25T10:48:05.855Z level=INFO run=aa9adf4c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-25T10:48:05.855Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-25T10:48:05.856Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-25T10:48:05.862Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/CLAUDE.md type=file role=server
+timestamp=2026-12-25T10:48:05.862Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/AGENTS.md type=file role=server
+timestamp=2026-12-25T10:48:05.863Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-25T10:48:05.884Z level=INFO run=aa9adf4c message="watcher stopped" path=/etc type=entries http.span=1224 role=server
+timestamp=2026-12-25T10:48:05.884Z level=INFO run=aa9adf4c message="watcher stopped" path=/ type=entries http.span=1224 role=server
+timestamp=2026-12-25T10:48:05.884Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp type=entries http.span=1224 role=server
+timestamp=2026-12-25T10:48:05.884Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk type=entries http.span=1224 role=server
+timestamp=2026-12-25T10:48:05.884Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u type=entries http.span=1224 role=server
+timestamp=2026-12-25T10:48:05.886Z level=INFO run=aa9adf4c message="watcher stopped" path=/tmp/verify-cTMREk/u/.config/opencode type=directory http.span=1226 role=server
