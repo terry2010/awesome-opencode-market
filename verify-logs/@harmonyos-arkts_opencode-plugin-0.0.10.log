@@ -3,45 +3,23 @@ apiNames: @harmonyos-arkts/opencode-plugin, opencode-plugin
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-JZhf82/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-4os97O/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:45681
+server listening on http://127.0.0.1:36341
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-25T18:09:12.097Z level=INFO run=57bd9359 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@harmonyos-arkts/opencode-plugin@0.0.10\"]" role=cli
-timestamp=2026-12-25T18:09:13.571Z level=INFO run=e8a45593 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45681\"]" role=cli
-timestamp=2026-12-25T18:09:13.884Z level=INFO run=e8a45593 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-25T18:09:13.926Z level=INFO run=e8a45593 message="database schema bootstrap completed" migrations=80 durationMs=42 role=server
-timestamp=2026-12-25T18:09:14.233Z level=INFO run=e8a45593 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=138 role=server
-timestamp=2026-12-25T18:09:14.235Z level=INFO run=e8a45593 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=140 role=server
-timestamp=2026-12-25T18:09:14.235Z level=INFO run=e8a45593 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=140 role=server
-timestamp=2026-12-25T18:09:14.237Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82 type=entries backend=node ignores=0 http.span=142 role=server
-timestamp=2026-12-25T18:09:14.237Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u type=entries backend=node ignores=0 http.span=142 role=server
-timestamp=2026-12-25T18:09:14.268Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/.config/opencode type=directory backend=inotify ignores=6 http.span=173 role=server
-timestamp=2026-12-25T18:09:14.281Z level=INFO run=e8a45593 message="location services booted" directory=/tmp/verify-JZhf82/u workspaceID=undefined durationMs=87 http.span=186 role=server
-timestamp=2026-12-25T18:09:14.297Z level=INFO run=e8a45593 msg="loading plugin" id=@harmonyos-arkts/opencode-plugin@0.0.10 entrypoint=file:///tmp/verify-JZhf82/u/cache/opencode/npm/@harmonyos-arkts/opencode-plugin@0.0.10/1798222153330/node_modules/@harmonyos-arkts/opencode-plugin/dist/index.js http.span=202 role=server
-timestamp=2026-12-25T18:09:14.492Z level=WARN run=e8a45593 message="failed to load plugin" target=@harmonyos-arkts/opencode-plugin@0.0.10 ref=err_e283e855 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=397 role=server
-timestamp=2026-12-25T18:09:15.120Z level=ERROR run=e8a45593 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1025 role=server
-timestamp=2026-12-25T18:09:15.387Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-25T18:09:15.388Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-25T18:09:15.388Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-25T18:09:15.428Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-25T18:09:15.429Z level=INFO run=e8a45593 message="watcher started" path=/tmp/verify-JZhf82/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-25T18:09:15.463Z level=INFO run=e8a45593 message=event event.id=evt_2ae648ec7001qd4AuvqynX1Ef8 event.created=1798222155463 event.type=provider.updated event.location.directory=/tmp/verify-JZhf82/u event.location.workspaceID=undefined event.data={} http.span=1368 role=server
-timestamp=2026-12-25T18:09:15.518Z level=INFO run=e8a45593 message=event event.id=evt_2ae648efe001XrB8kdCv4W3GcW event.created=1798222155518 event.type=model.updated event.location.directory=/tmp/verify-JZhf82/u event.location.workspaceID=undefined event.data={} http.span=1423 role=server
-timestamp=2026-12-25T18:09:15.554Z level=INFO run=e8a45593 message=event event.id=evt_2ae648f22001NkokvgqEwIAB2e event.created=1798222155554 event.type=agent.updated event.location.directory=/tmp/verify-JZhf82/u event.location.workspaceID=undefined event.data={} http.span=1459 role=server
-timestamp=2026-12-25T18:09:15.555Z level=INFO run=e8a45593 message=event event.id=evt_2ae648f22002TYnK9jV7C56k0N event.created=1798222155555 event.type=command.updated event.location.directory=/tmp/verify-JZhf82/u event.location.workspaceID=undefined event.data={} http.span=1460 role=server
-timestamp=2026-12-25T18:09:15.907Z level=INFO run=e8a45593 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-25T18:09:15.907Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-25T18:09:15.907Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-25T18:09:15.914Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/CLAUDE.md type=file role=server
-timestamp=2026-12-25T18:09:15.914Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/AGENTS.md type=file role=server
-timestamp=2026-12-25T18:09:15.917Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-25T18:09:15.949Z level=INFO run=e8a45593 message="watcher stopped" path=/etc type=entries http.span=1854 role=server
-timestamp=2026-12-25T18:09:15.949Z level=INFO run=e8a45593 message="watcher stopped" path=/ type=entries http.span=1854 role=server
-timestamp=2026-12-25T18:09:15.949Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp type=entries http.span=1854 role=server
-timestamp=2026-12-25T18:09:15.951Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82 type=entries http.span=1856 role=server
-timestamp=2026-12-25T18:09:15.951Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u type=entries http.span=1856 role=server
-timestamp=2026-12-25T18:09:15.953Z level=INFO run=e8a45593 message="watcher stopped" path=/tmp/verify-JZhf82/u/.config/opencode type=directory http.span=1858 role=server
+timestamp=2026-12-25T18:12:32.208Z level=INFO run=c0a81755 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@harmonyos-arkts/opencode-plugin@0.0.10\"]" role=cli
+timestamp=2026-12-25T18:12:33.321Z level=INFO run=d8fa80b0 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36341\"]" role=cli
+timestamp=2026-12-25T18:12:33.720Z level=INFO run=d8fa80b0 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-25T18:12:33.854Z level=INFO run=d8fa80b0 message="database schema bootstrap completed" migrations=80 durationMs=134 role=server
+timestamp=2026-12-25T18:12:33.960Z level=INFO run=d8fa80b0 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-25T18:12:33.961Z level=INFO run=d8fa80b0 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-25T18:12:33.962Z level=INFO run=d8fa80b0 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-25T18:12:33.962Z level=INFO run=d8fa80b0 message="watcher started" path=/tmp/verify-4os97O type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-25T18:12:33.963Z level=INFO run=d8fa80b0 message="watcher started" path=/tmp/verify-4os97O/u type=entries backend=node ignores=0 http.span=60 role=server
+timestamp=2026-12-25T18:12:33.985Z level=INFO run=d8fa80b0 message="watcher started" path=/tmp/verify-4os97O/u/.config/opencode type=directory backend=inotify ignores=6 http.span=82 role=server
+timestamp=2026-12-25T18:12:33.990Z level=INFO run=d8fa80b0 message="location services booted" directory=/tmp/verify-4os97O/u workspaceID=undefined durationMs=55 http.span=87 role=server
+timestamp=2026-12-25T18:12:34.001Z level=INFO run=d8fa80b0 msg="loading plugin" id=@harmonyos-arkts/opencode-plugin@0.0.10 entrypoint=file:///tmp/verify-4os97O/u/cache/opencode/npm/@harmonyos-arkts/opencode-plugin@0.0.10/1798222353149/node_modules/@harmonyos-arkts/opencode-plugin/dist/index.js http.span=98 role=server
+timestamp=2026-12-25T18:12:34.110Z level=WARN run=d8fa80b0 message="failed to load plugin" target=@harmonyos-arkts/opencode-plugin@0.0.10 ref=err_cf10a98f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=207 role=server
