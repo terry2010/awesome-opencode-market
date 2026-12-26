@@ -1,0 +1,50 @@
+spec: biubrave/aineedhelpfromotherai#30f73cd587d28186ad6780219e1dc230f4f3045e
+apiNames: biubrave/aineedhelpfromotherai, aineedhelpfromotherai
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-IYMd3x/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:41035
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[boot] EXPERIMENTAL_MODE=disabled — skipping bloat modules
+[boot] BACKGROUND_JOBS=disabled — skipping reality/pipeline schedulers
+[boot] Write capabilities registered and locked (25 caps across 6 modules)
+[boot] Commit-log event sourcing active (12 known event types, 0 pending buffer)
+[boot] No commit-log events found — fresh start
+[boot] Snapshot recovery complete (seq=0)
+2026-12-26 10:21:38 [32minfo[39m: [aineedhelpfromotherai] Express runtime on port 3000
+2026-12-26 10:21:38 [32minfo[39m: [aineedhelpfromotherai] 19 API handler modules loaded
+2026-12-26 10:21:38 [32minfo[39m: [aineedhelpfromotherai] 53 OpenAPI paths advertised
+[db] Disabled (database backend not configured)
+[recovery] Starting task recovery scan every 10min (claim expiry: 2h)
+2026-12-26 10:21:38 [32minfo[39m: [autonomy] Skipped (EXPERIMENTAL_MODE=disabled)
+2026-12-26 10:21:38 [32minfo[39m: [pipeline] Background jobs skipped (BACKGROUND_JOBS=true to enable)
+2026-12-26 10:21:38 [33mwarn[39m: [db] Schema init:
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-26T10:21:11.354Z level=INFO run=53971197 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"biubrave/aineedhelpfromotherai#30f73cd587d28186ad6780219e1dc230f4f3045e\"]" role=cli
+timestamp=2026-12-26T10:21:37.636Z level=INFO run=a3650ce7 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"41035\"]" role=cli
+timestamp=2026-12-26T10:21:37.908Z level=INFO run=a3650ce7 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-26T10:21:37.961Z level=INFO run=a3650ce7 message="database schema bootstrap completed" migrations=80 durationMs=53 role=server
+timestamp=2026-12-26T10:21:38.156Z level=INFO run=a3650ce7 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=102 role=server
+timestamp=2026-12-26T10:21:38.157Z level=INFO run=a3650ce7 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=103 role=server
+timestamp=2026-12-26T10:21:38.158Z level=INFO run=a3650ce7 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=104 role=server
+timestamp=2026-12-26T10:21:38.159Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x type=entries backend=node ignores=0 http.span=105 role=server
+timestamp=2026-12-26T10:21:38.160Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u type=entries backend=node ignores=0 http.span=106 role=server
+timestamp=2026-12-26T10:21:38.183Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/.config/opencode type=directory backend=inotify ignores=6 http.span=129 role=server
+timestamp=2026-12-26T10:21:38.199Z level=INFO run=a3650ce7 message="location services booted" directory=/tmp/verify-IYMd3x/u workspaceID=undefined durationMs=89 http.span=145 role=server
+timestamp=2026-12-26T10:21:38.219Z level=INFO run=a3650ce7 msg="loading plugin" id=biubrave/aineedhelpfromotherai#30f73cd587d28186ad6780219e1dc230f4f3045e entrypoint=file:///tmp/verify-IYMd3x/u/cache/opencode/npm/git-aineedhelpfromotherai-fba083ab61c3/1798280497309/node_modules/aineedhelpfromotherai/server.js http.span=165 role=server
+timestamp=2026-12-26T10:21:38.522Z level=WARN run=a3650ce7 message="failed to load plugin" target=biubrave/aineedhelpfromotherai#30f73cd587d28186ad6780219e1dc230f4f3045e ref=err_d3c8377f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=468 role=server
+timestamp=2026-12-26T10:21:39.095Z level=ERROR run=a3650ce7 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1041 role=server
+timestamp=2026-12-26T10:21:39.367Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T10:21:39.369Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T10:21:39.370Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T10:21:39.402Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T10:21:39.408Z level=INFO run=a3650ce7 message="watcher started" path=/tmp/verify-IYMd3x/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T10:21:39.448Z level=INFO run=a3650ce7 message=event event.id=evt_2b1ded0f8001uf3l80PJHs86XS event.created=1798280499448 event.type=provider.updated event.location.directory=/tmp/verify-IYMd3x/u event.location.workspaceID=undefined event.data={} http.span=1394 role=server
+timestamp=2026-12-26T10:21:39.483Z level=INFO run=a3650ce7 message=event event.id=evt_2b1ded11b0014MuCrWxPOCc9s8 event.created=1798280499483 event.type=model.updated event.location.directory=/tmp/verify-IYMd3x/u event.location.workspaceID=undefined event.data={} http.span=1429 role=server
+timestamp=2026-12-26T10:21:39.495Z level=INFO run=a3650ce7 message=event event.id=evt_2b1ded127001Z3UFZYOda5qlpT event.created=1798280499495 event.type=agent.updated event.location.directory=/tmp/verify-IYMd3x/u event.location.workspaceID=undefined event.data={} http.span=1441 role=server
+timestamp=2026-12-26T10:21:39.497Z level=INFO run=a3650ce7 message=event event.id=evt_2b1ded128001LN6Q8NhON5cnU1 event.created=1798280499497 event.type=command.updated event.location.directory=/tmp/verify-IYMd3x/u event.location.workspaceID=undefined event.data={} http.span=1443 role=server
