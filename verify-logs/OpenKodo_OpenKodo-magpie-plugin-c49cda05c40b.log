@@ -1,0 +1,47 @@
+spec: OpenKodo/OpenKodo-magpie-plugin#c49cda05c40b56982ac2fe079ab916d61d366909
+apiNames: OpenKodo/OpenKodo-magpie-plugin, OpenKodo-magpie-plugin, openkodo/openkodo-magpie-plugin, openkodo-magpie-plugin
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-o1BhYc/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43371
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-26T21:00:24.117Z level=INFO run=eb898457 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"OpenKodo/OpenKodo-magpie-plugin#c49cda05c40b56982ac2fe079ab916d61d366909\"]" role=cli
+timestamp=2026-12-26T21:00:24.941Z level=INFO run=31c54fc0 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"43371\"]" role=cli
+timestamp=2026-12-26T21:00:25.256Z level=INFO run=31c54fc0 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-26T21:00:25.385Z level=INFO run=31c54fc0 message="database schema bootstrap completed" migrations=80 durationMs=129 role=server
+timestamp=2026-12-26T21:00:25.558Z level=INFO run=31c54fc0 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=92 role=server
+timestamp=2026-12-26T21:00:25.559Z level=INFO run=31c54fc0 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-26T21:00:25.559Z level=INFO run=31c54fc0 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-26T21:00:25.560Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-26T21:00:25.560Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-26T21:00:25.580Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/.config/opencode type=directory backend=inotify ignores=6 http.span=114 role=server
+timestamp=2026-12-26T21:00:25.587Z level=INFO run=31c54fc0 message="location services booted" directory=/tmp/verify-o1BhYc/u workspaceID=undefined durationMs=58 http.span=121 role=server
+timestamp=2026-12-26T21:00:25.595Z level=INFO run=31c54fc0 msg="loading plugin" id=OpenKodo/OpenKodo-magpie-plugin#c49cda05c40b56982ac2fe079ab916d61d366909 entrypoint=file:///tmp/verify-o1BhYc/u/cache/opencode/npm/git-OpenKodo-magpie-plugin-d5e6377a215a/1798318824653/node_modules/openkodo/v1.mjs http.span=129 role=server
+timestamp=2026-12-26T21:00:25.598Z level=WARN run=31c54fc0 message="failed to load plugin" target=OpenKodo/OpenKodo-magpie-plugin#c49cda05c40b56982ac2fe079ab916d61d366909 ref=err_564965b2 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=132 role=server
+timestamp=2026-12-26T21:00:26.187Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T21:00:26.190Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T21:00:26.190Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T21:00:26.214Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T21:00:26.216Z level=INFO run=31c54fc0 message="watcher started" path=/tmp/verify-o1BhYc/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T21:00:26.247Z level=INFO run=31c54fc0 message=event event.id=evt_2b427a307001S91nBq1l93UzM2 event.created=1798318826247 event.type=provider.updated event.location.directory=/tmp/verify-o1BhYc/u event.location.workspaceID=undefined event.data={} http.span=781 role=server
+timestamp=2026-12-26T21:00:26.266Z level=INFO run=31c54fc0 message=event event.id=evt_2b427a31a00172UrkF7DlFLxGE event.created=1798318826266 event.type=model.updated event.location.directory=/tmp/verify-o1BhYc/u event.location.workspaceID=undefined event.data={} http.span=800 role=server
+timestamp=2026-12-26T21:00:26.271Z level=INFO run=31c54fc0 message=event event.id=evt_2b427a31f001cdc0EESWLRrKqa event.created=1798318826271 event.type=agent.updated event.location.directory=/tmp/verify-o1BhYc/u event.location.workspaceID=undefined event.data={} http.span=805 role=server
+timestamp=2026-12-26T21:00:26.272Z level=INFO run=31c54fc0 message=event event.id=evt_2b427a3200016HFGPypN6DPQCt event.created=1798318826272 event.type=command.updated event.location.directory=/tmp/verify-o1BhYc/u event.location.workspaceID=undefined event.data={} http.span=806 role=server
+timestamp=2026-12-26T21:00:26.390Z level=ERROR run=31c54fc0 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=924 role=server
+timestamp=2026-12-26T21:00:26.594Z level=INFO run=31c54fc0 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-26T21:00:26.594Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-26T21:00:26.594Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-26T21:00:26.599Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/CLAUDE.md type=file role=server
+timestamp=2026-12-26T21:00:26.599Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/AGENTS.md type=file role=server
+timestamp=2026-12-26T21:00:26.599Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/etc type=entries http.span=1161 role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/ type=entries http.span=1161 role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp type=entries http.span=1161 role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc type=entries http.span=1161 role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u type=entries http.span=1161 role=server
+timestamp=2026-12-26T21:00:26.627Z level=INFO run=31c54fc0 message="watcher stopped" path=/tmp/verify-o1BhYc/u/.config/opencode type=directory http.span=1161 role=server
