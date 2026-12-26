@@ -1,0 +1,25 @@
+spec: llm-cny@1.0.37
+apiNames: llm-cny
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-Hba5RK/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45113
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-26T16:49:52.812Z level=INFO run=aa9238ae message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"llm-cny@1.0.37\"]" role=cli
+timestamp=2026-12-26T16:49:59.465Z level=INFO run=b0843253 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45113\"]" role=cli
+timestamp=2026-12-26T16:49:59.711Z level=INFO run=b0843253 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-26T16:49:59.727Z level=INFO run=b0843253 message="database schema bootstrap completed" migrations=80 durationMs=15 role=server
+timestamp=2026-12-26T16:49:59.931Z level=INFO run=b0843253 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=83 role=server
+timestamp=2026-12-26T16:49:59.932Z level=INFO run=b0843253 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2026-12-26T16:49:59.933Z level=INFO run=b0843253 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2026-12-26T16:49:59.934Z level=INFO run=b0843253 message="watcher started" path=/tmp/verify-Hba5RK type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2026-12-26T16:49:59.934Z level=INFO run=b0843253 message="watcher started" path=/tmp/verify-Hba5RK/u type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2026-12-26T16:49:59.952Z level=INFO run=b0843253 message="watcher started" path=/tmp/verify-Hba5RK/u/.config/opencode type=directory backend=inotify ignores=6 http.span=104 role=server
+timestamp=2026-12-26T16:49:59.957Z level=INFO run=b0843253 message="location services booted" directory=/tmp/verify-Hba5RK/u workspaceID=undefined durationMs=60 http.span=109 role=server
+timestamp=2026-12-26T16:49:59.967Z level=INFO run=b0843253 msg="loading plugin" id=llm-cny@1.0.37 entrypoint=file:///tmp/verify-Hba5RK/u/cache/opencode/npm/llm-cny@1.0.37/1798303799159/node_modules/llm-cny/dist/index.js http.span=119 role=server
+timestamp=2026-12-26T16:49:59.969Z level=WARN run=b0843253 message="failed to load plugin" target=llm-cny@1.0.37 ref=err_7b5e0f90 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=121 role=server
