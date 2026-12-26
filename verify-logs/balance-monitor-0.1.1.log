@@ -1,0 +1,48 @@
+spec: balance-monitor@0.1.1
+apiNames: balance-monitor
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-TvPkpG/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45323
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-26T03:11:38.102Z level=INFO run=7e9358be message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"balance-monitor@0.1.1\"]" role=cli
+timestamp=2026-12-26T03:11:42.746Z level=INFO run=8de2a4b9 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45323\"]" role=cli
+timestamp=2026-12-26T03:11:43.145Z level=INFO run=8de2a4b9 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-26T03:11:43.203Z level=INFO run=8de2a4b9 message="database schema bootstrap completed" migrations=80 durationMs=58 role=server
+timestamp=2026-12-26T03:11:43.241Z level=INFO run=8de2a4b9 message="Sent HTTP response" http.span=7 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-26T03:11:43.729Z level=INFO run=8de2a4b9 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=151 role=server
+timestamp=2026-12-26T03:11:43.730Z level=INFO run=8de2a4b9 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=152 role=server
+timestamp=2026-12-26T03:11:43.730Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=152 role=server
+timestamp=2026-12-26T03:11:43.731Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG type=entries backend=node ignores=0 http.span=153 role=server
+timestamp=2026-12-26T03:11:43.734Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2026-12-26T03:11:43.764Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/.config/opencode type=directory backend=inotify ignores=6 http.span=186 role=server
+timestamp=2026-12-26T03:11:43.792Z level=INFO run=8de2a4b9 msg="loading plugin" id=balance-monitor@0.1.1 entrypoint=file:///tmp/verify-TvPkpG/u/cache/opencode/npm/balance-monitor@0.1.1/1798254702330/node_modules/balance-monitor/index.js http.span=214 role=server
+timestamp=2026-12-26T03:11:43.793Z level=WARN run=8de2a4b9 message="failed to load plugin" target=balance-monitor@0.1.1 ref=err_cb84757f cause="Cause([Die(ResolveMessage: Cannot find package '@opencode-ai/plugin' imported from /tmp/verify-TvPkpG/u/cache/opencode/npm/balance-monitor@0.1.1/1798254702330/node_modules/balance-monitor/index.js)])" http.span=215 role=server
+timestamp=2026-12-26T03:11:43.813Z level=INFO run=8de2a4b9 message="location services booted" directory=/tmp/verify-TvPkpG/u workspaceID=undefined durationMs=163 http.span=235 role=server
+timestamp=2026-12-26T03:11:44.807Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:44.810Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:44.812Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:44.848Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:44.849Z level=INFO run=8de2a4b9 message="watcher started" path=/tmp/verify-TvPkpG/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:44.878Z level=INFO run=8de2a4b9 message=event event.id=evt_2b05538ee0018gfuwJj4kWGK3Z event.created=1798254704878 event.type=provider.updated event.location.directory=/tmp/verify-TvPkpG/u event.location.workspaceID=undefined event.data={} http.span=1300 role=server
+timestamp=2026-12-26T03:11:44.928Z level=INFO run=8de2a4b9 message=event event.id=evt_2b0553920001napAfgNcG7DrZc event.created=1798254704928 event.type=model.updated event.location.directory=/tmp/verify-TvPkpG/u event.location.workspaceID=undefined event.data={} http.span=1350 role=server
+timestamp=2026-12-26T03:11:44.938Z level=INFO run=8de2a4b9 message=event event.id=evt_2b055392a001cFQojxQyD0y497 event.created=1798254704938 event.type=agent.updated event.location.directory=/tmp/verify-TvPkpG/u event.location.workspaceID=undefined event.data={} http.span=1360 role=server
+timestamp=2026-12-26T03:11:44.939Z level=INFO run=8de2a4b9 message=event event.id=evt_2b055392a002PXZFI4khZHKvJo event.created=1798254704939 event.type=command.updated event.location.directory=/tmp/verify-TvPkpG/u event.location.workspaceID=undefined event.data={} http.span=1361 role=server
+timestamp=2026-12-26T03:11:45.106Z level=ERROR run=8de2a4b9 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1528 role=server
+timestamp=2026-12-26T03:11:45.283Z level=INFO run=8de2a4b9 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-26T03:11:45.283Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-26T03:11:45.284Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-26T03:11:45.298Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/CLAUDE.md type=file role=server
+timestamp=2026-12-26T03:11:45.299Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/AGENTS.md type=file role=server
+timestamp=2026-12-26T03:11:45.299Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-26T03:11:45.334Z level=INFO run=8de2a4b9 message="watcher stopped" path=/etc type=entries http.span=1756 role=server
+timestamp=2026-12-26T03:11:45.334Z level=INFO run=8de2a4b9 message="watcher stopped" path=/ type=entries http.span=1756 role=server
+timestamp=2026-12-26T03:11:45.334Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp type=entries http.span=1756 role=server
+timestamp=2026-12-26T03:11:45.334Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG type=entries http.span=1756 role=server
+timestamp=2026-12-26T03:11:45.334Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u type=entries http.span=1756 role=server
+timestamp=2026-12-26T03:11:45.337Z level=INFO run=8de2a4b9 message="watcher stopped" path=/tmp/verify-TvPkpG/u/.config/opencode type=directory http.span=1759 role=server

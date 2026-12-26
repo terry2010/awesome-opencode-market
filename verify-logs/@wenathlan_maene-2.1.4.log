@@ -1,0 +1,48 @@
+spec: @wenathlan/maene@2.1.4
+apiNames: @wenathlan/maene, maene
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-wirFnH/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46011
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-26T03:11:24.431Z level=INFO run=ac09eb77 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@wenathlan/maene@2.1.4\"]" role=cli
+timestamp=2026-12-26T03:11:27.824Z level=INFO run=cdcaf617 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46011\"]" role=cli
+timestamp=2026-12-26T03:11:28.124Z level=INFO run=cdcaf617 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-26T03:11:28.146Z level=INFO run=cdcaf617 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-26T03:11:28.172Z level=INFO run=cdcaf617 message="database schema bootstrap completed" migrations=80 durationMs=48 role=server
+timestamp=2026-12-26T03:11:28.519Z level=INFO run=cdcaf617 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=92 role=server
+timestamp=2026-12-26T03:11:28.519Z level=INFO run=cdcaf617 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=92 role=server
+timestamp=2026-12-26T03:11:28.520Z level=INFO run=cdcaf617 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-26T03:11:28.520Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2026-12-26T03:11:28.521Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2026-12-26T03:11:28.549Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/.config/opencode type=directory backend=inotify ignores=6 http.span=122 role=server
+timestamp=2026-12-26T03:11:28.561Z level=INFO run=cdcaf617 message="location services booted" directory=/tmp/verify-wirFnH/u workspaceID=undefined durationMs=92 http.span=134 role=server
+timestamp=2026-12-26T03:11:28.579Z level=INFO run=cdcaf617 msg="loading plugin" id=@wenathlan/maene@2.1.4 entrypoint=file:///tmp/verify-wirFnH/u/cache/opencode/npm/@wenathlan/maene@2.1.4/1798254687407/node_modules/@wenathlan/maene/plugin.ts http.span=152 role=server
+timestamp=2026-12-26T03:11:28.641Z level=WARN run=cdcaf617 message="failed to load plugin" target=@wenathlan/maene@2.1.4 ref=err_6fd726d2 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=214 role=server
+timestamp=2026-12-26T03:11:29.438Z level=ERROR run=cdcaf617 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1011 role=server
+timestamp=2026-12-26T03:11:29.794Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:29.796Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:29.796Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:29.822Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:29.824Z level=INFO run=cdcaf617 message="watcher started" path=/tmp/verify-wirFnH/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-26T03:11:29.855Z level=INFO run=cdcaf617 message=event event.id=evt_2b054fe3e001wfFb4OOv2NadzG event.created=1798254689855 event.type=provider.updated event.location.directory=/tmp/verify-wirFnH/u event.location.workspaceID=undefined event.data={} http.span=1428 role=server
+timestamp=2026-12-26T03:11:29.883Z level=INFO run=cdcaf617 message=event event.id=evt_2b054fe5b001R1giy9s42mw1jV event.created=1798254689883 event.type=model.updated event.location.directory=/tmp/verify-wirFnH/u event.location.workspaceID=undefined event.data={} http.span=1456 role=server
+timestamp=2026-12-26T03:11:29.891Z level=INFO run=cdcaf617 message=event event.id=evt_2b054fe62001T76D1Lq9SoCeHa event.created=1798254689890 event.type=agent.updated event.location.directory=/tmp/verify-wirFnH/u event.location.workspaceID=undefined event.data={} http.span=1464 role=server
+timestamp=2026-12-26T03:11:29.891Z level=INFO run=cdcaf617 message=event event.id=evt_2b054fe63001DfwiYDxBNRN40K event.created=1798254689891 event.type=command.updated event.location.directory=/tmp/verify-wirFnH/u event.location.workspaceID=undefined event.data={} http.span=1464 role=server
+timestamp=2026-12-26T03:11:30.004Z level=INFO run=cdcaf617 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-26T03:11:30.005Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-26T03:11:30.005Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-26T03:11:30.011Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/CLAUDE.md type=file role=server
+timestamp=2026-12-26T03:11:30.012Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/AGENTS.md type=file role=server
+timestamp=2026-12-26T03:11:30.013Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-26T03:11:30.036Z level=INFO run=cdcaf617 message="watcher stopped" path=/etc type=entries http.span=1609 role=server
+timestamp=2026-12-26T03:11:30.036Z level=INFO run=cdcaf617 message="watcher stopped" path=/ type=entries http.span=1609 role=server
+timestamp=2026-12-26T03:11:30.036Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp type=entries http.span=1609 role=server
+timestamp=2026-12-26T03:11:30.037Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH type=entries http.span=1610 role=server
+timestamp=2026-12-26T03:11:30.037Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u type=entries http.span=1610 role=server
+timestamp=2026-12-26T03:11:30.039Z level=INFO run=cdcaf617 message="watcher stopped" path=/tmp/verify-wirFnH/u/.config/opencode type=directory http.span=1612 role=server
