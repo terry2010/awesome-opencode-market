@@ -1,0 +1,47 @@
+spec: devils-council-opencode@1.5.1
+apiNames: devils-council-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-SMpEOU/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:40375
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-27T18:34:51.680Z level=INFO run=975b0f23 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"devils-council-opencode@1.5.1\"]" role=cli
+timestamp=2026-12-27T18:34:56.234Z level=INFO run=6ee8552f message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"40375\"]" role=cli
+timestamp=2026-12-27T18:34:56.488Z level=INFO run=6ee8552f message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-27T18:34:56.513Z level=INFO run=6ee8552f message="database schema bootstrap completed" migrations=80 durationMs=25 role=server
+timestamp=2026-12-27T18:34:56.778Z level=INFO run=6ee8552f message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=122 role=server
+timestamp=2026-12-27T18:34:56.779Z level=INFO run=6ee8552f message="watcher started" path=/ type=entries backend=node ignores=0 http.span=123 role=server
+timestamp=2026-12-27T18:34:56.780Z level=INFO run=6ee8552f message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-27T18:34:56.780Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU type=entries backend=node ignores=0 http.span=124 role=server
+timestamp=2026-12-27T18:34:56.781Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u type=entries backend=node ignores=0 http.span=125 role=server
+timestamp=2026-12-27T18:34:56.808Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/.config/opencode type=directory backend=inotify ignores=6 http.span=152 role=server
+timestamp=2026-12-27T18:34:56.837Z level=INFO run=6ee8552f message="location services booted" directory=/tmp/verify-SMpEOU/u workspaceID=undefined durationMs=105 http.span=181 role=server
+timestamp=2026-12-27T18:34:56.842Z level=INFO run=6ee8552f msg="loading plugin" id=devils-council-opencode@1.5.1 entrypoint=file:///tmp/verify-SMpEOU/u/cache/opencode/npm/devils-council-opencode@1.5.1/1798396495939/node_modules/devils-council-opencode/plugins/devils-council.js http.span=186 role=server
+timestamp=2026-12-27T18:34:56.923Z level=WARN run=6ee8552f message="failed to load plugin" target=devils-council-opencode@1.5.1 ref=err_81a7b938 cause="Cause([Die(SyntaxError: Export named 'definePlugin' not found in module '/tmp/verify-SMpEOU/u/cache/opencode/npm/devils-council-opencode@1.5.1/1798396495939/node_modules/@opencode-ai/plugin/dist/index.js'.)])" http.span=267 role=server
+timestamp=2026-12-27T18:34:57.607Z level=ERROR run=6ee8552f message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=951 role=server
+timestamp=2026-12-27T18:34:57.938Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T18:34:57.945Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T18:34:57.946Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T18:34:57.991Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T18:34:57.992Z level=INFO run=6ee8552f message="watcher started" path=/tmp/verify-SMpEOU/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T18:34:58.055Z level=INFO run=6ee8552f message=event event.id=evt_2b8c8d087001dxYaO6LfuNhcNl event.created=1798396498055 event.type=provider.updated event.location.directory=/tmp/verify-SMpEOU/u event.location.workspaceID=undefined event.data={} http.span=1399 role=server
+timestamp=2026-12-27T18:34:58.108Z level=INFO run=6ee8552f message=event event.id=evt_2b8c8d0bc001AXK66qGgn7hlOo event.created=1798396498108 event.type=model.updated event.location.directory=/tmp/verify-SMpEOU/u event.location.workspaceID=undefined event.data={} http.span=1452 role=server
+timestamp=2026-12-27T18:34:58.127Z level=INFO run=6ee8552f message=event event.id=evt_2b8c8d0cf001fhywrbkV9q2Ufv event.created=1798396498127 event.type=agent.updated event.location.directory=/tmp/verify-SMpEOU/u event.location.workspaceID=undefined event.data={} http.span=1471 role=server
+timestamp=2026-12-27T18:34:58.133Z level=INFO run=6ee8552f message=event event.id=evt_2b8c8d0d4001PswUSo0fGq7N4D event.created=1798396498133 event.type=command.updated event.location.directory=/tmp/verify-SMpEOU/u event.location.workspaceID=undefined event.data={} http.span=1477 role=server
+timestamp=2026-12-27T18:34:58.435Z level=INFO run=6ee8552f message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-27T18:34:58.435Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-27T18:34:58.435Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-27T18:34:58.451Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/CLAUDE.md type=file role=server
+timestamp=2026-12-27T18:34:58.451Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/AGENTS.md type=file role=server
+timestamp=2026-12-27T18:34:58.456Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-27T18:34:58.522Z level=INFO run=6ee8552f message="watcher stopped" path=/etc type=entries http.span=1866 role=server
+timestamp=2026-12-27T18:34:58.523Z level=INFO run=6ee8552f message="watcher stopped" path=/ type=entries http.span=1867 role=server
+timestamp=2026-12-27T18:34:58.523Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp type=entries http.span=1867 role=server
+timestamp=2026-12-27T18:34:58.523Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU type=entries http.span=1867 role=server
+timestamp=2026-12-27T18:34:58.523Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u type=entries http.span=1867 role=server
+timestamp=2026-12-27T18:34:58.530Z level=INFO run=6ee8552f message="watcher stopped" path=/tmp/verify-SMpEOU/u/.config/opencode type=directory http.span=1874 role=server
