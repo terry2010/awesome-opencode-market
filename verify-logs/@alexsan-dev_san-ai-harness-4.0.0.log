@@ -3,15 +3,15 @@ apiNames: @alexsan-dev/san-ai-harness, san-ai-harness
 verdict: plugin load terminates the opencode host process (exit code 1) — a control serve without the plugin stayed healthy in the same environment: the kill is the package's doing, not the verification environment's
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:34255
+server listening on http://127.0.0.1:33851
 [31m[ERR_UNKNOWN_COMMAND] Unknown command: serve[0m
   -> Fix: run "san-harness --help" to list available commands.
   -> Docs: https://github.com/alexsan-dev/san_ai_harness/blob/main/docs/TROUBLESHOOTING.md#err-unknown-command
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-27T06:12:03.587Z level=INFO run=6997760b message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@alexsan-dev/san-ai-harness@4.0.0\"]" role=cli
-timestamp=2026-12-27T06:12:04.389Z level=INFO run=a6ad8093 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"34255\"]" role=cli
-timestamp=2026-12-27T06:12:05.187Z level=INFO run=a6ad8093 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-27T06:12:05.207Z level=INFO run=a6ad8093 message="database schema bootstrap completed" migrations=80 durationMs=20 role=server
-timestamp=2026-12-27T06:12:05.216Z level=INFO run=a6ad8093 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-27T06:15:26.371Z level=INFO run=aeb4f5d4 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@alexsan-dev/san-ai-harness@4.0.0\"]" role=cli
+timestamp=2026-12-27T06:15:27.010Z level=INFO run=90080a4a message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"33851\"]" role=cli
+timestamp=2026-12-27T06:15:28.163Z level=INFO run=90080a4a message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-27T06:15:28.253Z level=INFO run=90080a4a message="database schema bootstrap completed" migrations=80 durationMs=90 role=server
+timestamp=2026-12-27T06:15:28.271Z level=INFO run=90080a4a message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
