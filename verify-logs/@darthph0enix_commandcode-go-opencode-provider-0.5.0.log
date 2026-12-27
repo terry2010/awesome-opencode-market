@@ -1,0 +1,29 @@
+spec: @darthph0enix/commandcode-go-opencode-provider@0.5.0
+apiNames: @darthph0enix/commandcode-go-opencode-provider, commandcode-go-opencode-provider
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-806hP7/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34387
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-27T06:08:40.007Z level=INFO run=df0c49cf message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@darthph0enix/commandcode-go-opencode-provider@0.5.0\"]" role=cli
+timestamp=2026-12-27T06:08:41.471Z level=INFO run=3b6731eb message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"34387\"]" role=cli
+timestamp=2026-12-27T06:08:42.469Z level=INFO run=3b6731eb message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-27T06:08:42.796Z level=INFO run=3b6731eb message="database schema bootstrap completed" migrations=80 durationMs=327 role=server
+timestamp=2026-12-27T06:08:43.060Z level=INFO run=3b6731eb message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-27T06:08:43.060Z level=INFO run=3b6731eb message="watcher started" path=/ type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2026-12-27T06:08:43.061Z level=INFO run=3b6731eb message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-27T06:08:43.061Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7 type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-27T06:08:43.061Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7/u type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2026-12-27T06:08:43.249Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7/u/.config/opencode type=directory backend=inotify ignores=6 http.span=365 role=server
+timestamp=2026-12-27T06:08:43.277Z level=INFO run=3b6731eb message="location services booted" directory=/tmp/verify-806hP7/u workspaceID=undefined durationMs=348 http.span=393 role=server
+timestamp=2026-12-27T06:08:43.302Z level=INFO run=3b6731eb msg="loading plugin" id=@darthph0enix/commandcode-go-opencode-provider@0.5.0 entrypoint=file:///tmp/verify-806hP7/u/cache/opencode/npm/@darthph0enix/commandcode-go-opencode-provider@0.5.0/1798351721294/node_modules/@darthph0enix/commandcode-go-opencode-provider/plugin.ts http.span=418 role=server
+timestamp=2026-12-27T06:08:43.306Z level=WARN run=3b6731eb message="failed to load plugin" target=@darthph0enix/commandcode-go-opencode-provider@0.5.0 ref=err_f55831ff cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=422 role=server
+timestamp=2026-12-27T06:08:43.815Z level=ERROR run=3b6731eb message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=931 role=server
+timestamp=2026-12-27T06:08:43.902Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T06:08:43.905Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-27T06:08:43.905Z level=INFO run=3b6731eb message="watcher started" path=/tmp/verify-806hP7/u/CLAUDE.md type=file backend=node ignores=0 role=server
