@@ -1,0 +1,25 @@
+spec: ai-office-host-opencode@5.3.0
+apiNames: ai-office-host-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-p9QsVs/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42511
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-28T21:42:44.849Z level=INFO run=49d152cc message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"ai-office-host-opencode@5.3.0\"]" role=cli
+timestamp=2026-12-28T21:42:46.424Z level=INFO run=9d7b6ac3 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"42511\"]" role=cli
+timestamp=2026-12-28T21:42:46.637Z level=INFO run=9d7b6ac3 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-28T21:42:46.656Z level=INFO run=9d7b6ac3 message="database schema bootstrap completed" migrations=80 durationMs=19 role=server
+timestamp=2026-12-28T21:42:46.895Z level=INFO run=9d7b6ac3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-28T21:42:46.895Z level=INFO run=9d7b6ac3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=48 role=server
+timestamp=2026-12-28T21:42:46.896Z level=INFO run=9d7b6ac3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=49 role=server
+timestamp=2026-12-28T21:42:46.896Z level=INFO run=9d7b6ac3 message="watcher started" path=/tmp/verify-p9QsVs type=entries backend=node ignores=0 http.span=49 role=server
+timestamp=2026-12-28T21:42:46.896Z level=INFO run=9d7b6ac3 message="watcher started" path=/tmp/verify-p9QsVs/u type=entries backend=node ignores=0 http.span=49 role=server
+timestamp=2026-12-28T21:42:46.912Z level=INFO run=9d7b6ac3 message="watcher started" path=/tmp/verify-p9QsVs/u/.config/opencode type=directory backend=inotify ignores=6 http.span=65 role=server
+timestamp=2026-12-28T21:42:46.918Z level=INFO run=9d7b6ac3 message="location services booted" directory=/tmp/verify-p9QsVs/u workspaceID=undefined durationMs=41 http.span=71 role=server
+timestamp=2026-12-28T21:42:47.007Z level=INFO run=9d7b6ac3 msg="loading plugin" id=ai-office-host-opencode@5.3.0 entrypoint=file:///tmp/verify-p9QsVs/u/cache/opencode/npm/ai-office-host-opencode@5.3.0/1798494166229/node_modules/ai-office-host-opencode/dist/OpenCodeAdapter.js http.span=160 role=server
+timestamp=2026-12-28T21:42:47.116Z level=WARN run=9d7b6ac3 message="failed to load plugin" target=ai-office-host-opencode@5.3.0 ref=err_6dca8496 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=269 role=server

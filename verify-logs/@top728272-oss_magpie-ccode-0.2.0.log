@@ -1,0 +1,46 @@
+spec: @top728272-oss/magpie-ccode@0.2.0
+apiNames: @top728272-oss/magpie-ccode, magpie-ccode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-vedfnG/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43015
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-28T21:43:09.833Z level=INFO run=9e032776 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@top728272-oss/magpie-ccode@0.2.0\"]" role=cli
+timestamp=2026-12-28T21:43:10.540Z level=INFO run=71cb6436 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"43015\"]" role=cli
+timestamp=2026-12-28T21:43:10.782Z level=INFO run=71cb6436 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-28T21:43:10.827Z level=INFO run=71cb6436 message="database schema bootstrap completed" migrations=80 durationMs=45 role=server
+timestamp=2026-12-28T21:43:11.071Z level=INFO run=71cb6436 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=119 role=server
+timestamp=2026-12-28T21:43:11.072Z level=INFO run=71cb6436 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-28T21:43:11.072Z level=INFO run=71cb6436 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=120 role=server
+timestamp=2026-12-28T21:43:11.073Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-28T21:43:11.073Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u type=entries backend=node ignores=0 http.span=121 role=server
+timestamp=2026-12-28T21:43:11.098Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/.config/opencode type=directory backend=inotify ignores=6 http.span=146 role=server
+timestamp=2026-12-28T21:43:11.106Z level=INFO run=71cb6436 message="location services booted" directory=/tmp/verify-vedfnG/u workspaceID=undefined durationMs=72 http.span=154 role=server
+timestamp=2026-12-28T21:43:11.117Z level=INFO run=71cb6436 msg="loading plugin" id=@top728272-oss/magpie-ccode@0.2.0 entrypoint=file:///tmp/verify-vedfnG/u/cache/opencode/npm/@top728272-oss/magpie-ccode@0.2.0/1798494190133/node_modules/@top728272-oss/magpie-ccode/index.mjs http.span=165 role=server
+timestamp=2026-12-28T21:43:11.125Z level=WARN run=71cb6436 message="failed to load plugin" target=@top728272-oss/magpie-ccode@0.2.0 ref=err_1c14e055 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=173 role=server
+timestamp=2026-12-28T21:43:11.512Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:11.513Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:11.513Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:11.526Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:11.527Z level=INFO run=71cb6436 message="watcher started" path=/tmp/verify-vedfnG/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:11.540Z level=INFO run=71cb6436 message=event event.id=evt_2be9b7fb4001BAxfqI4xY8Gxih event.created=1798494191540 event.type=provider.updated event.location.directory=/tmp/verify-vedfnG/u event.location.workspaceID=undefined event.data={} http.span=588 role=server
+timestamp=2026-12-28T21:43:11.554Z level=INFO run=71cb6436 message=event event.id=evt_2be9b7fc2001cKjjipTakenPrW event.created=1798494191554 event.type=model.updated event.location.directory=/tmp/verify-vedfnG/u event.location.workspaceID=undefined event.data={} http.span=602 role=server
+timestamp=2026-12-28T21:43:11.559Z level=INFO run=71cb6436 message=event event.id=evt_2be9b7fc7001DySQP5PFjGK8V7 event.created=1798494191559 event.type=agent.updated event.location.directory=/tmp/verify-vedfnG/u event.location.workspaceID=undefined event.data={} http.span=607 role=server
+timestamp=2026-12-28T21:43:11.559Z level=INFO run=71cb6436 message=event event.id=evt_2be9b7fc700211Gc7WXAKA2l3d event.created=1798494191559 event.type=command.updated event.location.directory=/tmp/verify-vedfnG/u event.location.workspaceID=undefined event.data={} http.span=607 role=server
+timestamp=2026-12-28T21:43:11.748Z level=INFO run=71cb6436 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-28T21:43:11.748Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-28T21:43:11.748Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-28T21:43:11.751Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/CLAUDE.md type=file role=server
+timestamp=2026-12-28T21:43:11.751Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/AGENTS.md type=file role=server
+timestamp=2026-12-28T21:43:11.751Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/etc type=entries http.span=815 role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/ type=entries http.span=815 role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp type=entries http.span=815 role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG type=entries http.span=815 role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u type=entries http.span=815 role=server
+timestamp=2026-12-28T21:43:11.767Z level=INFO run=71cb6436 message="watcher stopped" path=/tmp/verify-vedfnG/u/.config/opencode type=directory http.span=815 role=server

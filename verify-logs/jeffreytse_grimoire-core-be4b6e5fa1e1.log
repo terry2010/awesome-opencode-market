@@ -1,0 +1,47 @@
+spec: jeffreytse/grimoire-core#be4b6e5fa1e10bed4f8b2e2fcbe7ebd33eda95b4
+apiNames: jeffreytse/grimoire-core, grimoire-core
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-PVN1OQ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42337
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-28T21:43:02.814Z level=INFO run=8d9ab2aa message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"jeffreytse/grimoire-core#be4b6e5fa1e10bed4f8b2e2fcbe7ebd33eda95b4\"]" role=cli
+timestamp=2026-12-28T21:43:33.501Z level=INFO run=b5278c0e message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"42337\"]" role=cli
+timestamp=2026-12-28T21:43:33.712Z level=INFO run=b5278c0e message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-28T21:43:33.731Z level=INFO run=b5278c0e message="database schema bootstrap completed" migrations=80 durationMs=19 role=server
+timestamp=2026-12-28T21:43:33.740Z level=INFO run=b5278c0e message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-28T21:43:34.057Z level=INFO run=b5278c0e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=57 role=server
+timestamp=2026-12-28T21:43:34.058Z level=INFO run=b5278c0e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=58 role=server
+timestamp=2026-12-28T21:43:34.059Z level=INFO run=b5278c0e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-28T21:43:34.059Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-28T21:43:34.059Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u type=entries backend=node ignores=0 http.span=59 role=server
+timestamp=2026-12-28T21:43:34.078Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=78 role=server
+timestamp=2026-12-28T21:43:34.084Z level=INFO run=b5278c0e message="location services booted" directory=/tmp/verify-PVN1OQ/u workspaceID=undefined durationMs=52 http.span=84 role=server
+timestamp=2026-12-28T21:43:34.093Z level=INFO run=b5278c0e msg="loading plugin" id=jeffreytse/grimoire-core#be4b6e5fa1e10bed4f8b2e2fcbe7ebd33eda95b4 entrypoint=file:///tmp/verify-PVN1OQ/u/cache/opencode/npm/git-grimoire-core-678de136c62e/1798494213334/node_modules/grimoire-core/.opencode/plugins/grimoire.js http.span=93 role=server
+timestamp=2026-12-28T21:43:34.095Z level=WARN run=b5278c0e message="failed to load plugin" target=jeffreytse/grimoire-core#be4b6e5fa1e10bed4f8b2e2fcbe7ebd33eda95b4 ref=err_0c1d7ca6 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=95 role=server
+timestamp=2026-12-28T21:43:34.574Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:34.575Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:34.575Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:34.591Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:34.593Z level=INFO run=b5278c0e message="watcher started" path=/tmp/verify-PVN1OQ/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-28T21:43:34.611Z level=INFO run=b5278c0e message=event event.id=evt_2be9bd9d3001LDeSmjxHIfEu16 event.created=1798494214611 event.type=provider.updated event.location.directory=/tmp/verify-PVN1OQ/u event.location.workspaceID=undefined event.data={} http.span=611 role=server
+timestamp=2026-12-28T21:43:34.628Z level=INFO run=b5278c0e message=event event.id=evt_2be9bd9e40012OgsKzAulWsKWJ event.created=1798494214628 event.type=model.updated event.location.directory=/tmp/verify-PVN1OQ/u event.location.workspaceID=undefined event.data={} http.span=628 role=server
+timestamp=2026-12-28T21:43:34.634Z level=INFO run=b5278c0e message=event event.id=evt_2be9bd9ea001PjiiljyH558Pq3 event.created=1798494214634 event.type=agent.updated event.location.directory=/tmp/verify-PVN1OQ/u event.location.workspaceID=undefined event.data={} http.span=634 role=server
+timestamp=2026-12-28T21:43:34.634Z level=INFO run=b5278c0e message=event event.id=evt_2be9bd9ea002A6QVjUlPySUcwj event.created=1798494214634 event.type=command.updated event.location.directory=/tmp/verify-PVN1OQ/u event.location.workspaceID=undefined event.data={} http.span=634 role=server
+timestamp=2026-12-28T21:43:34.744Z level=INFO run=b5278c0e message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-28T21:43:34.744Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-28T21:43:34.744Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-28T21:43:34.748Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/CLAUDE.md type=file role=server
+timestamp=2026-12-28T21:43:34.748Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/AGENTS.md type=file role=server
+timestamp=2026-12-28T21:43:34.749Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-28T21:43:34.765Z level=INFO run=b5278c0e message="watcher stopped" path=/etc type=entries http.span=765 role=server
+timestamp=2026-12-28T21:43:34.765Z level=INFO run=b5278c0e message="watcher stopped" path=/ type=entries http.span=765 role=server
+timestamp=2026-12-28T21:43:34.765Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp type=entries http.span=765 role=server
+timestamp=2026-12-28T21:43:34.765Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ type=entries http.span=765 role=server
+timestamp=2026-12-28T21:43:34.765Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u type=entries http.span=765 role=server
+timestamp=2026-12-28T21:43:34.767Z level=INFO run=b5278c0e message="watcher stopped" path=/tmp/verify-PVN1OQ/u/.config/opencode type=directory http.span=767 role=server
