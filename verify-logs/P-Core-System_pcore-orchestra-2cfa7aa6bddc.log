@@ -1,0 +1,47 @@
+spec: P-Core-System/pcore-orchestra#2cfa7aa6bddc4b44ee9e828245434cb7b5ff6457
+apiNames: P-Core-System/pcore-orchestra, pcore-orchestra, p-core-system/pcore-orchestra
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-RXwUPX/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:43455
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-29T21:06:14.322Z level=INFO run=92c0a58e message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"P-Core-System/pcore-orchestra#2cfa7aa6bddc4b44ee9e828245434cb7b5ff6457\"]" role=cli
+timestamp=2026-12-29T21:06:49.014Z level=INFO run=154b5471 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"43455\"]" role=cli
+timestamp=2026-12-29T21:06:49.180Z level=INFO run=154b5471 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-29T21:06:49.201Z level=INFO run=154b5471 message="database schema bootstrap completed" migrations=80 durationMs=21 role=server
+timestamp=2026-12-29T21:06:49.453Z level=INFO run=154b5471 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-29T21:06:49.454Z level=INFO run=154b5471 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-29T21:06:49.454Z level=INFO run=154b5471 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-29T21:06:49.455Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-29T21:06:49.455Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-29T21:06:49.479Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/.config/opencode type=directory backend=inotify ignores=6 http.span=94 role=server
+timestamp=2026-12-29T21:06:49.486Z level=INFO run=154b5471 message="location services booted" directory=/tmp/verify-RXwUPX/u workspaceID=undefined durationMs=62 http.span=101 role=server
+timestamp=2026-12-29T21:06:49.501Z level=INFO run=154b5471 msg="loading plugin" id=P-Core-System/pcore-orchestra#2cfa7aa6bddc4b44ee9e828245434cb7b5ff6457 entrypoint=file:///tmp/verify-RXwUPX/u/cache/opencode/npm/git-pcore-orchestra-bbd4ed6bc84d/1798578408767/node_modules/pcore-orchestra/server/studio-api.js http.span=116 role=server
+timestamp=2026-12-29T21:06:49.571Z level=WARN run=154b5471 message="failed to load plugin" target=P-Core-System/pcore-orchestra#2cfa7aa6bddc4b44ee9e828245434cb7b5ff6457 ref=err_01ce6a60 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"id\"]\nMissing key\n  at [\"default\"][\"id\"])))])" http.span=186 role=server
+timestamp=2026-12-29T21:06:50.030Z level=ERROR run=154b5471 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=645 role=server
+timestamp=2026-12-29T21:06:50.072Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:50.074Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:50.074Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:50.093Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:50.095Z level=INFO run=154b5471 message="watcher started" path=/tmp/verify-RXwUPX/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:50.119Z level=INFO run=154b5471 message=event event.id=evt_2c3a09287001uHyw1U5cj6zlxC event.created=1798578410119 event.type=provider.updated event.location.directory=/tmp/verify-RXwUPX/u event.location.workspaceID=undefined event.data={} http.span=734 role=server
+timestamp=2026-12-29T21:06:50.142Z level=INFO run=154b5471 message=event event.id=evt_2c3a0929e001NJgqJCJ6c6Dv9t event.created=1798578410142 event.type=model.updated event.location.directory=/tmp/verify-RXwUPX/u event.location.workspaceID=undefined event.data={} http.span=757 role=server
+timestamp=2026-12-29T21:06:50.148Z level=INFO run=154b5471 message=event event.id=evt_2c3a092a40014Xy8jto1cHx7O3 event.created=1798578410148 event.type=agent.updated event.location.directory=/tmp/verify-RXwUPX/u event.location.workspaceID=undefined event.data={} http.span=763 role=server
+timestamp=2026-12-29T21:06:50.149Z level=INFO run=154b5471 message=event event.id=evt_2c3a092a5001Vl92GVD13Vdg5m event.created=1798578410149 event.type=command.updated event.location.directory=/tmp/verify-RXwUPX/u event.location.workspaceID=undefined event.data={} http.span=764 role=server
+timestamp=2026-12-29T21:06:50.254Z level=INFO run=154b5471 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-29T21:06:50.254Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-29T21:06:50.254Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-29T21:06:50.259Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/CLAUDE.md type=file role=server
+timestamp=2026-12-29T21:06:50.260Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/AGENTS.md type=file role=server
+timestamp=2026-12-29T21:06:50.260Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-29T21:06:50.303Z level=INFO run=154b5471 message="watcher stopped" path=/etc type=entries http.span=918 role=server
+timestamp=2026-12-29T21:06:50.303Z level=INFO run=154b5471 message="watcher stopped" path=/ type=entries http.span=918 role=server
+timestamp=2026-12-29T21:06:50.303Z level=INFO run=154b5471 message="watcher stopped" path=/tmp type=entries http.span=918 role=server
+timestamp=2026-12-29T21:06:50.303Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX type=entries http.span=918 role=server
+timestamp=2026-12-29T21:06:50.303Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u type=entries http.span=918 role=server
+timestamp=2026-12-29T21:06:50.304Z level=INFO run=154b5471 message="watcher stopped" path=/tmp/verify-RXwUPX/u/.config/opencode type=directory http.span=919 role=server

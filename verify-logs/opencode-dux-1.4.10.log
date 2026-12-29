@@ -1,0 +1,47 @@
+spec: opencode-dux@1.4.10
+apiNames: opencode-dux
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-DRqmpp/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45619
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-29T21:06:07.117Z level=INFO run=117014cf message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-dux@1.4.10\"]" role=cli
+timestamp=2026-12-29T21:06:23.343Z level=INFO run=21b952a1 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45619\"]" role=cli
+timestamp=2026-12-29T21:06:23.824Z level=INFO run=21b952a1 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-29T21:06:24.012Z level=INFO run=21b952a1 message="database schema bootstrap completed" migrations=80 durationMs=188 role=server
+timestamp=2026-12-29T21:06:24.666Z level=INFO run=21b952a1 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=360 role=server
+timestamp=2026-12-29T21:06:24.667Z level=INFO run=21b952a1 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=361 role=server
+timestamp=2026-12-29T21:06:24.671Z level=INFO run=21b952a1 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=365 role=server
+timestamp=2026-12-29T21:06:24.671Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp type=entries backend=node ignores=0 http.span=365 role=server
+timestamp=2026-12-29T21:06:24.672Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u type=entries backend=node ignores=0 http.span=366 role=server
+timestamp=2026-12-29T21:06:24.723Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/.config/opencode type=directory backend=inotify ignores=6 http.span=417 role=server
+timestamp=2026-12-29T21:06:24.737Z level=INFO run=21b952a1 message="location services booted" directory=/tmp/verify-DRqmpp/u workspaceID=undefined durationMs=191 http.span=431 role=server
+timestamp=2026-12-29T21:06:24.770Z level=INFO run=21b952a1 msg="loading plugin" id=opencode-dux@1.4.10 entrypoint=file:///tmp/verify-DRqmpp/u/cache/opencode/npm/opencode-dux@1.4.10/1798578382796/node_modules/opencode-dux/dist/index.js http.span=464 role=server
+timestamp=2026-12-29T21:06:25.352Z level=WARN run=21b952a1 message="failed to load plugin" target=opencode-dux@1.4.10 ref=err_4d443be4 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=1046 role=server
+timestamp=2026-12-29T21:06:26.123Z level=ERROR run=21b952a1 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1817 role=server
+timestamp=2026-12-29T21:06:26.433Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:26.435Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:26.435Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:26.514Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:26.531Z level=INFO run=21b952a1 message="watcher started" path=/tmp/verify-DRqmpp/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T21:06:26.643Z level=INFO run=21b952a1 message=event event.id=evt_2c3a036d3001aLOeICUupMMPjT event.created=1798578386643 event.type=provider.updated event.location.directory=/tmp/verify-DRqmpp/u event.location.workspaceID=undefined event.data={} http.span=2337 role=server
+timestamp=2026-12-29T21:06:26.681Z level=INFO run=21b952a1 message=event event.id=evt_2c3a036f9001Z863RnwAqvEhU4 event.created=1798578386681 event.type=model.updated event.location.directory=/tmp/verify-DRqmpp/u event.location.workspaceID=undefined event.data={} http.span=2375 role=server
+timestamp=2026-12-29T21:06:26.688Z level=INFO run=21b952a1 message=event event.id=evt_2c3a03700001rSWu4bo5eyJtOq event.created=1798578386688 event.type=agent.updated event.location.directory=/tmp/verify-DRqmpp/u event.location.workspaceID=undefined event.data={} http.span=2382 role=server
+timestamp=2026-12-29T21:06:26.689Z level=INFO run=21b952a1 message=event event.id=evt_2c3a037010016US2dEEJXbN5Cv event.created=1798578386689 event.type=command.updated event.location.directory=/tmp/verify-DRqmpp/u event.location.workspaceID=undefined event.data={} http.span=2383 role=server
+timestamp=2026-12-29T21:06:26.808Z level=INFO run=21b952a1 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-29T21:06:26.808Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-29T21:06:26.809Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-29T21:06:26.816Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/CLAUDE.md type=file role=server
+timestamp=2026-12-29T21:06:26.816Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/AGENTS.md type=file role=server
+timestamp=2026-12-29T21:06:26.816Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-29T21:06:26.840Z level=INFO run=21b952a1 message="watcher stopped" path=/etc type=entries http.span=2534 role=server
+timestamp=2026-12-29T21:06:26.840Z level=INFO run=21b952a1 message="watcher stopped" path=/ type=entries http.span=2534 role=server
+timestamp=2026-12-29T21:06:26.840Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp type=entries http.span=2534 role=server
+timestamp=2026-12-29T21:06:26.842Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp type=entries http.span=2536 role=server
+timestamp=2026-12-29T21:06:26.842Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u type=entries http.span=2536 role=server
+timestamp=2026-12-29T21:06:26.843Z level=INFO run=21b952a1 message="watcher stopped" path=/tmp/verify-DRqmpp/u/.config/opencode type=directory http.span=2537 role=server
