@@ -1,0 +1,48 @@
+spec: devils-council-opencode@1.2.2
+apiNames: devils-council-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-uYhctd/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34195
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-29T04:21:53.211Z level=INFO run=b2a31844 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"devils-council-opencode@1.2.2\"]" role=cli
+timestamp=2026-12-29T04:21:57.603Z level=INFO run=05e1bbed message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"34195\"]" role=cli
+timestamp=2026-12-29T04:21:57.754Z level=INFO run=05e1bbed message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-29T04:21:57.768Z level=INFO run=05e1bbed message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-29T04:21:57.798Z level=INFO run=05e1bbed message="database schema bootstrap completed" migrations=80 durationMs=30 role=server
+timestamp=2026-12-29T04:21:58.087Z level=INFO run=05e1bbed message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=68 role=server
+timestamp=2026-12-29T04:21:58.088Z level=INFO run=05e1bbed message="watcher started" path=/ type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-29T04:21:58.088Z level=INFO run=05e1bbed message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-29T04:21:58.088Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd type=entries backend=node ignores=0 http.span=69 role=server
+timestamp=2026-12-29T04:21:58.089Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u type=entries backend=node ignores=0 http.span=70 role=server
+timestamp=2026-12-29T04:21:58.110Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/.config/opencode type=directory backend=inotify ignores=6 http.span=91 role=server
+timestamp=2026-12-29T04:21:58.117Z level=INFO run=05e1bbed message="location services booted" directory=/tmp/verify-uYhctd/u workspaceID=undefined durationMs=60 http.span=98 role=server
+timestamp=2026-12-29T04:21:58.130Z level=INFO run=05e1bbed msg="loading plugin" id=devils-council-opencode@1.2.2 entrypoint=file:///tmp/verify-uYhctd/u/cache/opencode/npm/devils-council-opencode@1.2.2/1798518117383/node_modules/devils-council-opencode/plugins/devils-council.js http.span=111 role=server
+timestamp=2026-12-29T04:21:58.166Z level=WARN run=05e1bbed message="failed to load plugin" target=devils-council-opencode@1.2.2 ref=err_bb44302f cause="Cause([Die(SyntaxError: Export named 'definePlugin' not found in module '/tmp/verify-uYhctd/u/cache/opencode/npm/devils-council-opencode@1.2.2/1798518117383/node_modules/@opencode-ai/plugin/dist/index.js'.)])" http.span=147 role=server
+timestamp=2026-12-29T04:21:58.683Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T04:21:58.684Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T04:21:58.685Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T04:21:58.704Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T04:21:58.705Z level=INFO run=05e1bbed message="watcher started" path=/tmp/verify-uYhctd/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-29T04:21:58.726Z level=INFO run=05e1bbed message=event event.id=evt_2c0089946001auKGFFdnKArM0M event.created=1798518118726 event.type=provider.updated event.location.directory=/tmp/verify-uYhctd/u event.location.workspaceID=undefined event.data={} http.span=707 role=server
+timestamp=2026-12-29T04:21:58.746Z level=INFO run=05e1bbed message=event event.id=evt_2c008995a001UvuKDov24xhkWa event.created=1798518118746 event.type=model.updated event.location.directory=/tmp/verify-uYhctd/u event.location.workspaceID=undefined event.data={} http.span=727 role=server
+timestamp=2026-12-29T04:21:58.752Z level=INFO run=05e1bbed message=event event.id=evt_2c0089960001W4UwUkBMiW0xTu event.created=1798518118752 event.type=agent.updated event.location.directory=/tmp/verify-uYhctd/u event.location.workspaceID=undefined event.data={} http.span=733 role=server
+timestamp=2026-12-29T04:21:58.753Z level=INFO run=05e1bbed message=event event.id=evt_2c0089961001Wi5sQyXoJohEvF event.created=1798518118753 event.type=command.updated event.location.directory=/tmp/verify-uYhctd/u event.location.workspaceID=undefined event.data={} http.span=734 role=server
+timestamp=2026-12-29T04:21:58.828Z level=ERROR run=05e1bbed message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=809 role=server
+timestamp=2026-12-29T04:21:58.845Z level=INFO run=05e1bbed message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-29T04:21:58.845Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-29T04:21:58.846Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-29T04:21:58.850Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/CLAUDE.md type=file role=server
+timestamp=2026-12-29T04:21:58.850Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/AGENTS.md type=file role=server
+timestamp=2026-12-29T04:21:58.850Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-29T04:21:58.870Z level=INFO run=05e1bbed message="watcher stopped" path=/etc type=entries http.span=851 role=server
+timestamp=2026-12-29T04:21:58.870Z level=INFO run=05e1bbed message="watcher stopped" path=/ type=entries http.span=851 role=server
+timestamp=2026-12-29T04:21:58.870Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp type=entries http.span=851 role=server
+timestamp=2026-12-29T04:21:58.870Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd type=entries http.span=851 role=server
+timestamp=2026-12-29T04:21:58.870Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u type=entries http.span=851 role=server
+timestamp=2026-12-29T04:21:58.871Z level=INFO run=05e1bbed message="watcher stopped" path=/tmp/verify-uYhctd/u/.config/opencode type=directory http.span=852 role=server
