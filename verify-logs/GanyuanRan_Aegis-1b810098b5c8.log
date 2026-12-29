@@ -3,46 +3,26 @@ apiNames: GanyuanRan/Aegis, Aegis, ganyuanran/aegis, aegis
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-jDzRpo/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-ZQVVQc/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:45039
+server listening on http://127.0.0.1:46771
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-29T21:09:58.392Z level=INFO run=17aee19e message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90\"]" role=cli
-timestamp=2026-12-29T21:10:06.908Z level=INFO run=894c3865 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45039\"]" role=cli
-timestamp=2026-12-29T21:10:07.081Z level=INFO run=894c3865 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-29T21:10:07.095Z level=INFO run=894c3865 message="database schema bootstrap completed" migrations=80 durationMs=14 role=server
-timestamp=2026-12-29T21:10:07.103Z level=INFO run=894c3865 message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-29T21:10:07.439Z level=INFO run=894c3865 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=65 role=server
-timestamp=2026-12-29T21:10:07.440Z level=INFO run=894c3865 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=66 role=server
-timestamp=2026-12-29T21:10:07.441Z level=INFO run=894c3865 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=67 role=server
-timestamp=2026-12-29T21:10:07.441Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo type=entries backend=node ignores=0 http.span=67 role=server
-timestamp=2026-12-29T21:10:07.441Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u type=entries backend=node ignores=0 http.span=67 role=server
-timestamp=2026-12-29T21:10:07.459Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/.config/opencode type=directory backend=inotify ignores=6 http.span=85 role=server
-timestamp=2026-12-29T21:10:07.470Z level=INFO run=894c3865 message="location services booted" directory=/tmp/verify-jDzRpo/u workspaceID=undefined durationMs=59 http.span=96 role=server
-timestamp=2026-12-29T21:10:07.473Z level=INFO run=894c3865 msg="loading plugin" id=GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90 entrypoint=file:///tmp/verify-jDzRpo/u/cache/opencode/npm/git-Aegis-af5a4178e2c5/1798578606595/node_modules/aegis/.opencode/plugins/aegis.js http.span=99 role=server
-timestamp=2026-12-29T21:10:07.476Z level=WARN run=894c3865 message="failed to load plugin" target=GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90 ref=err_fff1a279 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=102 role=server
-timestamp=2026-12-29T21:10:07.914Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-29T21:10:07.916Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-29T21:10:07.916Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-29T21:10:07.929Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-29T21:10:07.930Z level=INFO run=894c3865 message="watcher started" path=/tmp/verify-jDzRpo/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-29T21:10:07.947Z level=INFO run=894c3865 message=event event.id=evt_2c3a3974b001qg5Xgnsf26TsIy event.created=1798578607947 event.type=provider.updated event.location.directory=/tmp/verify-jDzRpo/u event.location.workspaceID=undefined event.data={} http.span=573 role=server
-timestamp=2026-12-29T21:10:07.965Z level=INFO run=894c3865 message=event event.id=evt_2c3a3975c001uJtr3BRwYm0Y2d event.created=1798578607965 event.type=model.updated event.location.directory=/tmp/verify-jDzRpo/u event.location.workspaceID=undefined event.data={} http.span=591 role=server
-timestamp=2026-12-29T21:10:07.969Z level=INFO run=894c3865 message=event event.id=evt_2c3a39761001bWM2LP4UK6Fe60 event.created=1798578607969 event.type=agent.updated event.location.directory=/tmp/verify-jDzRpo/u event.location.workspaceID=undefined event.data={} http.span=595 role=server
-timestamp=2026-12-29T21:10:07.969Z level=INFO run=894c3865 message=event event.id=evt_2c3a39761002EphEvionmg2N4o event.created=1798578607969 event.type=command.updated event.location.directory=/tmp/verify-jDzRpo/u event.location.workspaceID=undefined event.data={} http.span=595 role=server
-timestamp=2026-12-29T21:10:08.236Z level=ERROR run=894c3865 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=862 role=server
-timestamp=2026-12-29T21:10:08.312Z level=INFO run=894c3865 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-29T21:10:08.312Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-29T21:10:08.312Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-29T21:10:08.315Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/CLAUDE.md type=file role=server
-timestamp=2026-12-29T21:10:08.316Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/AGENTS.md type=file role=server
-timestamp=2026-12-29T21:10:08.316Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-29T21:10:08.365Z level=INFO run=894c3865 message="watcher stopped" path=/etc type=entries http.span=991 role=server
-timestamp=2026-12-29T21:10:08.365Z level=INFO run=894c3865 message="watcher stopped" path=/ type=entries http.span=991 role=server
-timestamp=2026-12-29T21:10:08.365Z level=INFO run=894c3865 message="watcher stopped" path=/tmp type=entries http.span=991 role=server
-timestamp=2026-12-29T21:10:08.365Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo type=entries http.span=991 role=server
-timestamp=2026-12-29T21:10:08.365Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u type=entries http.span=991 role=server
-timestamp=2026-12-29T21:10:08.372Z level=INFO run=894c3865 message="watcher stopped" path=/tmp/verify-jDzRpo/u/.config/opencode type=directory http.span=998 role=server
+timestamp=2026-12-29T21:13:30.306Z level=INFO run=17910978 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90\"]" role=cli
+timestamp=2026-12-29T21:13:38.043Z level=INFO run=71fdce2e message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46771\"]" role=cli
+timestamp=2026-12-29T21:13:38.242Z level=INFO run=71fdce2e message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-29T21:13:38.263Z level=INFO run=71fdce2e message="database schema bootstrap completed" migrations=80 durationMs=21 role=server
+timestamp=2026-12-29T21:13:38.272Z level=INFO run=71fdce2e message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-29T21:13:38.590Z level=INFO run=71fdce2e message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=54 role=server
+timestamp=2026-12-29T21:13:38.591Z level=INFO run=71fdce2e message="watcher started" path=/ type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-29T21:13:38.591Z level=INFO run=71fdce2e message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-29T21:13:38.591Z level=INFO run=71fdce2e message="watcher started" path=/tmp/verify-ZQVVQc type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-29T21:13:38.591Z level=INFO run=71fdce2e message="watcher started" path=/tmp/verify-ZQVVQc/u type=entries backend=node ignores=0 http.span=55 role=server
+timestamp=2026-12-29T21:13:38.607Z level=INFO run=71fdce2e message="watcher started" path=/tmp/verify-ZQVVQc/u/.config/opencode type=directory backend=inotify ignores=6 http.span=71 role=server
+timestamp=2026-12-29T21:13:38.613Z level=INFO run=71fdce2e message="location services booted" directory=/tmp/verify-ZQVVQc/u workspaceID=undefined durationMs=45 http.span=77 role=server
+timestamp=2026-12-29T21:13:38.630Z level=INFO run=71fdce2e msg="loading plugin" id=GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90 entrypoint=file:///tmp/verify-ZQVVQc/u/cache/opencode/npm/git-Aegis-af5a4178e2c5/1798578817868/node_modules/aegis/.opencode/plugins/aegis.js http.span=94 role=server
+timestamp=2026-12-29T21:13:38.635Z level=WARN run=71fdce2e message="failed to load plugin" target=GanyuanRan/Aegis#1b810098b5c8b18b40a8f3cecbff9fa392078d90 ref=err_e9636674 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=99 role=server
