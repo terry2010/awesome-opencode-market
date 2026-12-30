@@ -1,0 +1,27 @@
+spec: @doeixd/opencode-ralph-rlm@0.2.0
+apiNames: @doeixd/opencode-ralph-rlm, opencode-ralph-rlm
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-ngwaE6/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:37819
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-30T23:20:12.707Z level=INFO run=ecf36bd4 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@doeixd/opencode-ralph-rlm@0.2.0\"]" role=cli
+timestamp=2026-12-30T23:20:17.185Z level=INFO run=44a2a225 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"37819\"]" role=cli
+timestamp=2026-12-30T23:20:17.430Z level=INFO run=44a2a225 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T23:20:17.628Z level=INFO run=44a2a225 message="database schema bootstrap completed" migrations=80 durationMs=198 role=server
+timestamp=2026-12-30T23:20:17.857Z level=INFO run=44a2a225 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=154 role=server
+timestamp=2026-12-30T23:20:17.858Z level=INFO run=44a2a225 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=155 role=server
+timestamp=2026-12-30T23:20:17.859Z level=INFO run=44a2a225 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2026-12-30T23:20:17.860Z level=INFO run=44a2a225 message="watcher started" path=/tmp/verify-ngwaE6 type=entries backend=node ignores=0 http.span=157 role=server
+timestamp=2026-12-30T23:20:17.863Z level=INFO run=44a2a225 message="watcher started" path=/tmp/verify-ngwaE6/u type=entries backend=node ignores=0 http.span=160 role=server
+timestamp=2026-12-30T23:20:17.900Z level=INFO run=44a2a225 message="watcher started" path=/tmp/verify-ngwaE6/u/.config/opencode type=directory backend=inotify ignores=6 http.span=197 role=server
+timestamp=2026-12-30T23:20:17.913Z level=INFO run=44a2a225 message="location services booted" directory=/tmp/verify-ngwaE6/u workspaceID=undefined durationMs=109 http.span=210 role=server
+timestamp=2026-12-30T23:20:17.933Z level=INFO run=44a2a225 msg="loading plugin" id=@doeixd/opencode-ralph-rlm@0.2.0 entrypoint=file:///tmp/verify-ngwaE6/u/cache/opencode/npm/@doeixd/opencode-ralph-rlm@0.2.0/1798672816828/node_modules/@doeixd/opencode-ralph-rlm/dist/ralph-rlm.js http.span=230 role=server
+timestamp=2026-12-30T23:20:18.051Z level=WARN run=44a2a225 message="failed to load plugin" target=@doeixd/opencode-ralph-rlm@0.2.0 ref=err_26adc44d cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=348 role=server

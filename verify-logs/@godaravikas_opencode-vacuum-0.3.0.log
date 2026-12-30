@@ -1,0 +1,25 @@
+spec: @godaravikas/opencode-vacuum@0.3.0
+apiNames: @godaravikas/opencode-vacuum, opencode-vacuum
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-OER7k8/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:38977
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-30T23:20:32.794Z level=INFO run=970c2c10 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@godaravikas/opencode-vacuum@0.3.0\"]" role=cli
+timestamp=2026-12-30T23:20:38.692Z level=INFO run=42f50078 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"38977\"]" role=cli
+timestamp=2026-12-30T23:20:39.212Z level=INFO run=42f50078 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T23:20:39.470Z level=INFO run=42f50078 message="database schema bootstrap completed" migrations=80 durationMs=258 role=server
+timestamp=2026-12-30T23:20:39.841Z level=INFO run=42f50078 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-30T23:20:39.841Z level=INFO run=42f50078 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=89 role=server
+timestamp=2026-12-30T23:20:39.842Z level=INFO run=42f50078 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=90 role=server
+timestamp=2026-12-30T23:20:39.842Z level=INFO run=42f50078 message="watcher started" path=/tmp/verify-OER7k8 type=entries backend=node ignores=0 http.span=90 role=server
+timestamp=2026-12-30T23:20:39.842Z level=INFO run=42f50078 message="watcher started" path=/tmp/verify-OER7k8/u type=entries backend=node ignores=0 http.span=90 role=server
+timestamp=2026-12-30T23:20:39.869Z level=INFO run=42f50078 message="watcher started" path=/tmp/verify-OER7k8/u/.config/opencode type=directory backend=inotify ignores=6 http.span=117 role=server
+timestamp=2026-12-30T23:20:39.880Z level=INFO run=42f50078 message="location services booted" directory=/tmp/verify-OER7k8/u workspaceID=undefined durationMs=78 http.span=128 role=server
+timestamp=2026-12-30T23:20:39.904Z level=INFO run=42f50078 msg="loading plugin" id=@godaravikas/opencode-vacuum@0.3.0 entrypoint=file:///tmp/verify-OER7k8/u/cache/opencode/npm/@godaravikas/opencode-vacuum@0.3.0/1798672838098/node_modules/@godaravikas/opencode-vacuum/dist/vacuum.js http.span=152 role=server
+timestamp=2026-12-30T23:20:39.906Z level=WARN run=42f50078 message="failed to load plugin" target=@godaravikas/opencode-vacuum@0.3.0 ref=err_fa25b4d8 cause="Cause([Die(ResolveMessage: Cannot find package '@opentui/solid' imported from /tmp/verify-OER7k8/u/cache/opencode/npm/@godaravikas/opencode-vacuum@0.3.0/1798672838098/node_modules/@godaravikas/opencode-vacuum/dist/vacuum.js)])" http.span=154 role=server
