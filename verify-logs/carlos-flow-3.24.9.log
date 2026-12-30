@@ -1,0 +1,25 @@
+spec: carlos-flow@3.24.9
+apiNames: carlos-flow
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-69LiGP/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:33023
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-30T09:13:28.019Z level=INFO run=0c31327e message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"carlos-flow@3.24.9\"]" role=cli
+timestamp=2026-12-30T09:13:28.668Z level=INFO run=d4cc5be5 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"33023\"]" role=cli
+timestamp=2026-12-30T09:13:28.876Z level=INFO run=d4cc5be5 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T09:13:28.895Z level=INFO run=d4cc5be5 message="database schema bootstrap completed" migrations=80 durationMs=19 role=server
+timestamp=2026-12-30T09:13:29.063Z level=INFO run=d4cc5be5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=65 role=server
+timestamp=2026-12-30T09:13:29.064Z level=INFO run=d4cc5be5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-30T09:13:29.064Z level=INFO run=d4cc5be5 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=66 role=server
+timestamp=2026-12-30T09:13:29.065Z level=INFO run=d4cc5be5 message="watcher started" path=/tmp/verify-69LiGP type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-30T09:13:29.065Z level=INFO run=d4cc5be5 message="watcher started" path=/tmp/verify-69LiGP/u type=entries backend=node ignores=0 http.span=67 role=server
+timestamp=2026-12-30T09:13:29.083Z level=INFO run=d4cc5be5 message="watcher started" path=/tmp/verify-69LiGP/u/.config/opencode type=directory backend=inotify ignores=6 http.span=85 role=server
+timestamp=2026-12-30T09:13:29.092Z level=INFO run=d4cc5be5 message="location services booted" directory=/tmp/verify-69LiGP/u workspaceID=undefined durationMs=59 http.span=94 role=server
+timestamp=2026-12-30T09:13:29.106Z level=INFO run=d4cc5be5 msg="loading plugin" id=carlos-flow@3.24.9 entrypoint=file:///tmp/verify-69LiGP/u/cache/opencode/npm/carlos-flow@3.24.9/1798622008295/node_modules/carlos-flow/src/index.js http.span=108 role=server
+timestamp=2026-12-30T09:13:29.220Z level=WARN run=d4cc5be5 message="failed to load plugin" target=carlos-flow@3.24.9 ref=err_989cc811 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=222 role=server
