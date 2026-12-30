@@ -1,0 +1,26 @@
+spec: haijiaoye/magpie-accio-auth#6ac8749cbaa10a9ba8fa5cae106398d289059f2e
+apiNames: haijiaoye/magpie-accio-auth, magpie-accio-auth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-pJETrY/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:36041
+
+
+--- opencode log (tail 256k) ---
+timestamp=2026-12-30T17:32:03.357Z level=INFO run=c9ee371f message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"haijiaoye/magpie-accio-auth#6ac8749cbaa10a9ba8fa5cae106398d289059f2e\"]" role=cli
+timestamp=2026-12-30T17:32:04.120Z level=INFO run=92941638 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36041\"]" role=cli
+timestamp=2026-12-30T17:32:04.306Z level=INFO run=92941638 message="Sent HTTP response" http.span=18 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-30T17:32:04.433Z level=INFO run=92941638 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T17:32:04.450Z level=INFO run=92941638 message="database schema bootstrap completed" migrations=80 durationMs=17 role=server
+timestamp=2026-12-30T17:32:04.638Z level=INFO run=92941638 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=74 role=server
+timestamp=2026-12-30T17:32:04.639Z level=INFO run=92941638 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-30T17:32:04.639Z level=INFO run=92941638 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-30T17:32:04.639Z level=INFO run=92941638 message="watcher started" path=/tmp/verify-pJETrY type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-30T17:32:04.639Z level=INFO run=92941638 message="watcher started" path=/tmp/verify-pJETrY/u type=entries backend=node ignores=0 http.span=75 role=server
+timestamp=2026-12-30T17:32:04.672Z level=INFO run=92941638 message="watcher started" path=/tmp/verify-pJETrY/u/.config/opencode type=directory backend=inotify ignores=6 http.span=108 role=server
+timestamp=2026-12-30T17:32:04.713Z level=INFO run=92941638 message="location services booted" directory=/tmp/verify-pJETrY/u workspaceID=undefined durationMs=107 http.span=149 role=server
+timestamp=2026-12-30T17:32:04.721Z level=INFO run=92941638 msg="loading plugin" id=haijiaoye/magpie-accio-auth#6ac8749cbaa10a9ba8fa5cae106398d289059f2e entrypoint=file:///tmp/verify-pJETrY/u/cache/opencode/npm/git-magpie-accio-auth-e32880fe9232/1798651923888/node_modules/magpie-accio-auth/index.mjs http.span=157 role=server
+timestamp=2026-12-30T17:32:04.750Z level=WARN run=92941638 message="failed to load plugin" target=haijiaoye/magpie-accio-auth#6ac8749cbaa10a9ba8fa5cae106398d289059f2e ref=err_a38777d9 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=186 role=server
