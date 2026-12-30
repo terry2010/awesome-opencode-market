@@ -3,33 +3,16 @@ apiNames: awsl404/magpie-api-checkin, magpie-api-checkin
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-5s8ISr/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-Bg7m2C/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:43375
+server listening on http://127.0.0.1:33953
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-30T17:35:21.246Z level=INFO run=9c69c8d7 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"awsl404/magpie-api-checkin#931025f40fc58ec0d49e19f62ff6a7abeb0b0d45\"]" role=cli
-timestamp=2026-12-30T17:35:22.443Z level=INFO run=5d894ac5 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"43375\"]" role=cli
-timestamp=2026-12-30T17:35:23.174Z level=INFO run=5d894ac5 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-30T17:35:23.501Z level=INFO run=5d894ac5 message="database schema bootstrap completed" migrations=80 durationMs=327 role=server
-timestamp=2026-12-30T17:35:23.669Z level=INFO run=5d894ac5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=98 role=server
-timestamp=2026-12-30T17:35:23.669Z level=INFO run=5d894ac5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=98 role=server
-timestamp=2026-12-30T17:35:23.670Z level=INFO run=5d894ac5 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=99 role=server
-timestamp=2026-12-30T17:35:23.670Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr type=entries backend=node ignores=0 http.span=99 role=server
-timestamp=2026-12-30T17:35:23.671Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u type=entries backend=node ignores=0 http.span=100 role=server
-timestamp=2026-12-30T17:35:23.698Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/.config/opencode type=directory backend=inotify ignores=6 http.span=127 role=server
-timestamp=2026-12-30T17:35:23.710Z level=INFO run=5d894ac5 message="location services booted" directory=/tmp/verify-5s8ISr/u workspaceID=undefined durationMs=73 http.span=139 role=server
-timestamp=2026-12-30T17:35:23.715Z level=INFO run=5d894ac5 msg="loading plugin" id=awsl404/magpie-api-checkin#931025f40fc58ec0d49e19f62ff6a7abeb0b0d45 entrypoint=file:///tmp/verify-5s8ISr/u/cache/opencode/npm/git-magpie-api-checkin-a6302b381031/1798652122004/node_modules/magpie-api-checkin/index.mjs http.span=144 role=server
-timestamp=2026-12-30T17:35:23.728Z level=WARN run=5d894ac5 message="failed to load plugin" target=awsl404/magpie-api-checkin#931025f40fc58ec0d49e19f62ff6a7abeb0b0d45 ref=err_38eb2e55 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=157 role=server
-timestamp=2026-12-30T17:35:24.327Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T17:35:24.329Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T17:35:24.329Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T17:35:24.347Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T17:35:24.348Z level=INFO run=5d894ac5 message="watcher started" path=/tmp/verify-5s8ISr/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T17:35:24.373Z level=INFO run=5d894ac5 message=event event.id=evt_2c8055cd5001NUEV6UCFQC8Yh1 event.created=1798652124373 event.type=provider.updated event.location.directory=/tmp/verify-5s8ISr/u event.location.workspaceID=undefined event.data={} http.span=802 role=server
-timestamp=2026-12-30T17:35:24.394Z level=INFO run=5d894ac5 message=event event.id=evt_2c8055cea001ZHowe076Nx8FQ4 event.created=1798652124394 event.type=model.updated event.location.directory=/tmp/verify-5s8ISr/u event.location.workspaceID=undefined event.data={} http.span=823 role=server
-timestamp=2026-12-30T17:35:24.400Z level=INFO run=5d894ac5 message=event event.id=evt_2c8055cf0001waDUDboJy0faum event.created=1798652124400 event.type=agent.updated event.location.directory=/tmp/verify-5s8ISr/u event.location.workspaceID=undefined event.data={} http.span=829 role=server
-timestamp=2026-12-30T17:35:24.400Z level=INFO run=5d894ac5 message=event event.id=evt_2c8055cf0002Rl22gK1VbrzTxa event.created=1798652124400 event.type=command.updated event.location.directory=/tmp/verify-5s8ISr/u event.location.workspaceID=undefined event.data={} http.span=829 role=server
-timestamp=2026-12-30T17:35:24.470Z level=ERROR run=5d894ac5 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=899 role=server
+timestamp=2026-12-30T17:38:43.700Z level=INFO run=7301204d message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"awsl404/magpie-api-checkin#931025f40fc58ec0d49e19f62ff6a7abeb0b0d45\"]" role=cli
+timestamp=2026-12-30T17:38:45.003Z level=INFO run=1b0a6b3f message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"33953\"]" role=cli
+timestamp=2026-12-30T17:38:45.672Z level=INFO run=1b0a6b3f message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T17:38:45.884Z level=INFO run=1b0a6b3f message="database schema bootstrap completed" migrations=80 durationMs=212 role=server
