@@ -3,45 +3,24 @@ apiNames: magpie-gemini-web
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-Jm4Hvu/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-59bIim/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:36401
+server listening on http://127.0.0.1:44739
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-30T09:16:31.931Z level=INFO run=1c69a0c1 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"magpie-gemini-web@0.21.11\"]" role=cli
-timestamp=2026-12-30T09:16:32.442Z level=INFO run=66bac3f0 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36401\"]" role=cli
-timestamp=2026-12-30T09:16:32.728Z level=INFO run=66bac3f0 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-30T09:16:32.761Z level=INFO run=66bac3f0 message="database schema bootstrap completed" migrations=80 durationMs=33 role=server
-timestamp=2026-12-30T09:16:33.059Z level=INFO run=66bac3f0 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=190 role=server
-timestamp=2026-12-30T09:16:33.064Z level=INFO run=66bac3f0 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=195 role=server
-timestamp=2026-12-30T09:16:33.065Z level=INFO run=66bac3f0 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=196 role=server
-timestamp=2026-12-30T09:16:33.066Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu type=entries backend=node ignores=0 http.span=197 role=server
-timestamp=2026-12-30T09:16:33.066Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u type=entries backend=node ignores=0 http.span=197 role=server
-timestamp=2026-12-30T09:16:33.135Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/.config/opencode type=directory backend=inotify ignores=6 http.span=266 role=server
-timestamp=2026-12-30T09:16:33.166Z level=INFO run=66bac3f0 message="location services booted" directory=/tmp/verify-Jm4Hvu/u workspaceID=undefined durationMs=235 http.span=297 role=server
-timestamp=2026-12-30T09:16:33.204Z level=INFO run=66bac3f0 msg="loading plugin" id=magpie-gemini-web@0.21.11 entrypoint=file:///tmp/verify-Jm4Hvu/u/cache/opencode/npm/magpie-gemini-web@0.21.11/1798622192163/node_modules/magpie-gemini-web/index.mjs http.span=335 role=server
-timestamp=2026-12-30T09:16:33.356Z level=WARN run=66bac3f0 message="failed to load plugin" target=magpie-gemini-web@0.21.11 ref=err_b9f964f4 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=487 role=server
-timestamp=2026-12-30T09:16:33.856Z level=ERROR run=66bac3f0 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=987 role=server
-timestamp=2026-12-30T09:16:34.295Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T09:16:34.298Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T09:16:34.298Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T09:16:34.329Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T09:16:34.330Z level=INFO run=66bac3f0 message="watcher started" path=/tmp/verify-Jm4Hvu/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-30T09:16:34.351Z level=INFO run=66bac3f0 message=event event.id=evt_2c63caaaf001siKya468wJdJ1m event.created=1798622194351 event.type=provider.updated event.location.directory=/tmp/verify-Jm4Hvu/u event.location.workspaceID=undefined event.data={} http.span=1482 role=server
-timestamp=2026-12-30T09:16:34.371Z level=INFO run=66bac3f0 message=event event.id=evt_2c63caac3001sqnMrV74xyU8ZN event.created=1798622194371 event.type=model.updated event.location.directory=/tmp/verify-Jm4Hvu/u event.location.workspaceID=undefined event.data={} http.span=1502 role=server
-timestamp=2026-12-30T09:16:34.376Z level=INFO run=66bac3f0 message=event event.id=evt_2c63caac8001UJTx8YD6RwkPHe event.created=1798622194376 event.type=agent.updated event.location.directory=/tmp/verify-Jm4Hvu/u event.location.workspaceID=undefined event.data={} http.span=1507 role=server
-timestamp=2026-12-30T09:16:34.377Z level=INFO run=66bac3f0 message=event event.id=evt_2c63caac90019evAaPGbIz7hVA event.created=1798622194377 event.type=command.updated event.location.directory=/tmp/verify-Jm4Hvu/u event.location.workspaceID=undefined event.data={} http.span=1508 role=server
-timestamp=2026-12-30T09:16:34.520Z level=INFO run=66bac3f0 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-30T09:16:34.520Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-30T09:16:34.520Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-30T09:16:34.526Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/CLAUDE.md type=file role=server
-timestamp=2026-12-30T09:16:34.526Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/AGENTS.md type=file role=server
-timestamp=2026-12-30T09:16:34.528Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-30T09:16:34.545Z level=INFO run=66bac3f0 message="watcher stopped" path=/etc type=entries http.span=1676 role=server
-timestamp=2026-12-30T09:16:34.545Z level=INFO run=66bac3f0 message="watcher stopped" path=/ type=entries http.span=1676 role=server
-timestamp=2026-12-30T09:16:34.546Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp type=entries http.span=1677 role=server
-timestamp=2026-12-30T09:16:34.546Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu type=entries http.span=1677 role=server
-timestamp=2026-12-30T09:16:34.546Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u type=entries http.span=1677 role=server
-timestamp=2026-12-30T09:16:34.558Z level=INFO run=66bac3f0 message="watcher stopped" path=/tmp/verify-Jm4Hvu/u/.config/opencode type=directory http.span=1689 role=server
+timestamp=2026-12-30T09:20:16.799Z level=INFO run=2cea539e message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"magpie-gemini-web@0.21.11\"]" role=cli
+timestamp=2026-12-30T09:20:17.623Z level=INFO run=a1d53c48 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"44739\"]" role=cli
+timestamp=2026-12-30T09:20:18.006Z level=INFO run=a1d53c48 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-30T09:20:18.095Z level=INFO run=a1d53c48 message="database schema bootstrap completed" migrations=80 durationMs=89 role=server
+timestamp=2026-12-30T09:20:18.572Z level=INFO run=a1d53c48 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=249 role=server
+timestamp=2026-12-30T09:20:18.573Z level=INFO run=a1d53c48 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=250 role=server
+timestamp=2026-12-30T09:20:18.574Z level=INFO run=a1d53c48 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=251 role=server
+timestamp=2026-12-30T09:20:18.575Z level=INFO run=a1d53c48 message="watcher started" path=/tmp/verify-59bIim type=entries backend=node ignores=0 http.span=252 role=server
+timestamp=2026-12-30T09:20:18.576Z level=INFO run=a1d53c48 message="watcher started" path=/tmp/verify-59bIim/u type=entries backend=node ignores=0 http.span=253 role=server
+timestamp=2026-12-30T09:20:18.638Z level=INFO run=a1d53c48 message="watcher started" path=/tmp/verify-59bIim/u/.config/opencode type=directory backend=inotify ignores=6 http.span=315 role=server
+timestamp=2026-12-30T09:20:18.647Z level=INFO run=a1d53c48 message="location services booted" directory=/tmp/verify-59bIim/u workspaceID=undefined durationMs=130 http.span=324 role=server
+timestamp=2026-12-30T09:20:18.667Z level=INFO run=a1d53c48 msg="loading plugin" id=magpie-gemini-web@0.21.11 entrypoint=file:///tmp/verify-59bIim/u/cache/opencode/npm/magpie-gemini-web@0.21.11/1798622417110/node_modules/magpie-gemini-web/index.mjs http.span=344 role=server
+timestamp=2026-12-30T09:20:18.745Z level=WARN run=a1d53c48 message="failed to load plugin" target=magpie-gemini-web@0.21.11 ref=err_5de568be cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=422 role=server
+timestamp=2026-12-30T09:20:19.526Z level=ERROR run=a1d53c48 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1203 role=server
