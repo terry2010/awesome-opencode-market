@@ -3,45 +3,48 @@ apiNames: @zilliz/memsearch-opencode, memsearch-opencode
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-0shqto/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-vSrw1w/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:33363
+server listening on http://127.0.0.1:36313
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
 
 
 --- opencode log (tail 256k) ---
-timestamp=2026-12-31T12:52:57.584Z level=INFO run=c6ce4dd8 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@zilliz/memsearch-opencode@0.4.10\"]" role=cli
-timestamp=2026-12-31T12:53:06.050Z level=INFO run=90f3e695 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"33363\"]" role=cli
-timestamp=2026-12-31T12:53:06.221Z level=INFO run=90f3e695 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2026-12-31T12:53:06.232Z level=INFO run=90f3e695 message="Sent HTTP response" http.span=1 role=server http.method=GET http.url=/api/plugin http.status=503
-timestamp=2026-12-31T12:53:06.250Z level=INFO run=90f3e695 message="database schema bootstrap completed" migrations=80 durationMs=29 role=server
-timestamp=2026-12-31T12:53:06.554Z level=INFO run=90f3e695 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=59 role=server
-timestamp=2026-12-31T12:53:06.555Z level=INFO run=90f3e695 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=60 role=server
-timestamp=2026-12-31T12:53:06.555Z level=INFO run=90f3e695 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=60 role=server
-timestamp=2026-12-31T12:53:06.556Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto type=entries backend=node ignores=0 http.span=61 role=server
-timestamp=2026-12-31T12:53:06.556Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u type=entries backend=node ignores=0 http.span=61 role=server
-timestamp=2026-12-31T12:53:06.572Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/.config/opencode type=directory backend=inotify ignores=6 http.span=77 role=server
-timestamp=2026-12-31T12:53:06.578Z level=INFO run=90f3e695 message="location services booted" directory=/tmp/verify-0shqto/u workspaceID=undefined durationMs=50 http.span=83 role=server
-timestamp=2026-12-31T12:53:06.588Z level=INFO run=90f3e695 msg="loading plugin" id=@zilliz/memsearch-opencode@0.4.10 entrypoint=file:///tmp/verify-0shqto/u/cache/opencode/npm/@zilliz/memsearch-opencode@0.4.10/1798721585845/node_modules/@zilliz/memsearch-opencode/index.ts http.span=93 role=server
-timestamp=2026-12-31T12:53:07.052Z level=WARN run=90f3e695 message="failed to load plugin" plugin.id=memsearch cause="Cause([Die(Error: MemSearch CLI unavailable. Install with uv tool install 'memsearch[onnx]'.)])" http.span=557 role=server
-timestamp=2026-12-31T12:53:07.053Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-31T12:53:07.054Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-31T12:53:07.054Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2026-12-31T12:53:07.068Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2026-12-31T12:53:07.068Z level=INFO run=90f3e695 message="watcher started" path=/tmp/verify-0shqto/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2026-12-31T12:53:07.088Z level=INFO run=90f3e695 message=event event.id=evt_2cc2947900017WUI7ssWGHs933 event.created=1798721587088 event.type=provider.updated event.location.directory=/tmp/verify-0shqto/u event.location.workspaceID=undefined event.data={} http.span=593 role=server
-timestamp=2026-12-31T12:53:07.106Z level=INFO run=90f3e695 message=event event.id=evt_2cc2947a2001GLAzzuYIDD2QwG event.created=1798721587106 event.type=model.updated event.location.directory=/tmp/verify-0shqto/u event.location.workspaceID=undefined event.data={} http.span=611 role=server
-timestamp=2026-12-31T12:53:07.111Z level=INFO run=90f3e695 message=event event.id=evt_2cc2947a7001Ly2r4xgNYCl8r7 event.created=1798721587111 event.type=agent.updated event.location.directory=/tmp/verify-0shqto/u event.location.workspaceID=undefined event.data={} http.span=616 role=server
-timestamp=2026-12-31T12:53:07.111Z level=INFO run=90f3e695 message=event event.id=evt_2cc2947a7002MWQt7QhdIj57Xv event.created=1798721587111 event.type=command.updated event.location.directory=/tmp/verify-0shqto/u event.location.workspaceID=undefined event.data={} http.span=616 role=server
-timestamp=2026-12-31T12:53:07.248Z level=INFO run=90f3e695 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2026-12-31T12:53:07.248Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/.config/opencode/skill type=file role=server
-timestamp=2026-12-31T12:53:07.248Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/.config/opencode/skills type=file role=server
-timestamp=2026-12-31T12:53:07.252Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/CLAUDE.md type=file role=server
-timestamp=2026-12-31T12:53:07.252Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/AGENTS.md type=file role=server
-timestamp=2026-12-31T12:53:07.253Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2026-12-31T12:53:07.271Z level=INFO run=90f3e695 message="watcher stopped" path=/etc type=entries http.span=776 role=server
-timestamp=2026-12-31T12:53:07.271Z level=INFO run=90f3e695 message="watcher stopped" path=/ type=entries http.span=776 role=server
-timestamp=2026-12-31T12:53:07.271Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp type=entries http.span=776 role=server
-timestamp=2026-12-31T12:53:07.271Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto type=entries http.span=776 role=server
-timestamp=2026-12-31T12:53:07.271Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u type=entries http.span=776 role=server
-timestamp=2026-12-31T12:53:07.273Z level=INFO run=90f3e695 message="watcher stopped" path=/tmp/verify-0shqto/u/.config/opencode type=directory http.span=778 role=server
+timestamp=2026-12-31T12:56:08.957Z level=INFO run=ce56e800 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@zilliz/memsearch-opencode@0.4.10\"]" role=cli
+timestamp=2026-12-31T12:56:16.563Z level=INFO run=ada525ec message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36313\"]" role=cli
+timestamp=2026-12-31T12:56:16.800Z level=INFO run=ada525ec message="database schema bootstrap started" migrations=80 role=server
+timestamp=2026-12-31T12:56:16.848Z level=INFO run=ada525ec message="database schema bootstrap completed" migrations=80 durationMs=48 role=server
+timestamp=2026-12-31T12:56:16.856Z level=INFO run=ada525ec message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2026-12-31T12:56:17.169Z level=INFO run=ada525ec message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=52 role=server
+timestamp=2026-12-31T12:56:17.170Z level=INFO run=ada525ec message="watcher started" path=/ type=entries backend=node ignores=0 http.span=53 role=server
+timestamp=2026-12-31T12:56:17.170Z level=INFO run=ada525ec message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=53 role=server
+timestamp=2026-12-31T12:56:17.170Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w type=entries backend=node ignores=0 http.span=53 role=server
+timestamp=2026-12-31T12:56:17.170Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u type=entries backend=node ignores=0 http.span=53 role=server
+timestamp=2026-12-31T12:56:17.183Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/.config/opencode type=directory backend=inotify ignores=6 http.span=66 role=server
+timestamp=2026-12-31T12:56:17.188Z level=INFO run=ada525ec message="location services booted" directory=/tmp/verify-vSrw1w/u workspaceID=undefined durationMs=40 http.span=71 role=server
+timestamp=2026-12-31T12:56:17.196Z level=INFO run=ada525ec msg="loading plugin" id=@zilliz/memsearch-opencode@0.4.10 entrypoint=file:///tmp/verify-vSrw1w/u/cache/opencode/npm/@zilliz/memsearch-opencode@0.4.10/1798721776287/node_modules/@zilliz/memsearch-opencode/index.ts http.span=79 role=server
+timestamp=2026-12-31T12:56:17.596Z level=WARN run=ada525ec message="failed to load plugin" plugin.id=memsearch cause="Cause([Die(Error: MemSearch CLI unavailable. Install with uv tool install 'memsearch[onnx]'.)])" http.span=479 role=server
+timestamp=2026-12-31T12:56:17.597Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T12:56:17.598Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T12:56:17.598Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T12:56:17.610Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T12:56:17.610Z level=INFO run=ada525ec message="watcher started" path=/tmp/verify-vSrw1w/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-31T12:56:17.628Z level=INFO run=ada525ec message=event event.id=evt_2cc2c2fdc001V3QVrHJGuzjBWg event.created=1798721777628 event.type=provider.updated event.location.directory=/tmp/verify-vSrw1w/u event.location.workspaceID=undefined event.data={} http.span=511 role=server
+timestamp=2026-12-31T12:56:17.641Z level=INFO run=ada525ec message=event event.id=evt_2cc2c2fe9001ytqdk5Op5h9BZ7 event.created=1798721777641 event.type=model.updated event.location.directory=/tmp/verify-vSrw1w/u event.location.workspaceID=undefined event.data={} http.span=524 role=server
+timestamp=2026-12-31T12:56:17.645Z level=INFO run=ada525ec message=event event.id=evt_2cc2c2fed001Yz4STwa0quYfgD event.created=1798721777645 event.type=agent.updated event.location.directory=/tmp/verify-vSrw1w/u event.location.workspaceID=undefined event.data={} http.span=528 role=server
+timestamp=2026-12-31T12:56:17.645Z level=INFO run=ada525ec message=event event.id=evt_2cc2c2fed0026LG55qZ7e7O104 event.created=1798721777645 event.type=command.updated event.location.directory=/tmp/verify-vSrw1w/u event.location.workspaceID=undefined event.data={} http.span=528 role=server
+timestamp=2026-12-31T12:56:17.951Z level=ERROR run=ada525ec message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=834 role=server
+timestamp=2026-12-31T12:56:17.974Z level=INFO run=ada525ec message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-31T12:56:17.974Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/.config/opencode/skill type=file role=server
+timestamp=2026-12-31T12:56:17.975Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/.config/opencode/skills type=file role=server
+timestamp=2026-12-31T12:56:17.977Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/CLAUDE.md type=file role=server
+timestamp=2026-12-31T12:56:17.978Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/AGENTS.md type=file role=server
+timestamp=2026-12-31T12:56:17.978Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-31T12:56:17.991Z level=INFO run=ada525ec message="watcher stopped" path=/etc type=entries http.span=874 role=server
+timestamp=2026-12-31T12:56:17.991Z level=INFO run=ada525ec message="watcher stopped" path=/ type=entries http.span=874 role=server
+timestamp=2026-12-31T12:56:17.991Z level=INFO run=ada525ec message="watcher stopped" path=/tmp type=entries http.span=874 role=server
+timestamp=2026-12-31T12:56:17.991Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w type=entries http.span=874 role=server
+timestamp=2026-12-31T12:56:17.991Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u type=entries http.span=874 role=server
+timestamp=2026-12-31T12:56:17.992Z level=INFO run=ada525ec message="watcher stopped" path=/tmp/verify-vSrw1w/u/.config/opencode type=directory http.span=875 role=server
