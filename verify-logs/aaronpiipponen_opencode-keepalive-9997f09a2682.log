@@ -1,0 +1,34 @@
+spec: aaronpiipponen/opencode-keepalive#9997f09a2682736be2436dd80857d8a46c58839b
+apiNames: aaronpiipponen/opencode-keepalive, opencode-keepalive
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-wierOn/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:35595
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-01T02:12:39.408Z level=INFO run=3cfccc61 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"aaronpiipponen/opencode-keepalive#9997f09a2682736be2436dd80857d8a46c58839b\"]" role=cli
+timestamp=2027-01-01T02:12:40.316Z level=INFO run=addf51f3 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"35595\"]" role=cli
+timestamp=2027-01-01T02:12:40.635Z level=INFO run=addf51f3 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T02:12:40.704Z level=INFO run=addf51f3 message="database schema bootstrap completed" migrations=80 durationMs=69 role=server
+timestamp=2027-01-01T02:12:41.242Z level=INFO run=addf51f3 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=155 role=server
+timestamp=2027-01-01T02:12:41.243Z level=INFO run=addf51f3 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2027-01-01T02:12:41.243Z level=INFO run=addf51f3 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=156 role=server
+timestamp=2027-01-01T02:12:41.244Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn type=entries backend=node ignores=0 http.span=157 role=server
+timestamp=2027-01-01T02:12:41.245Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u type=entries backend=node ignores=0 http.span=158 role=server
+timestamp=2027-01-01T02:12:41.295Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/.config/opencode type=directory backend=inotify ignores=6 http.span=208 role=server
+timestamp=2027-01-01T02:12:41.303Z level=INFO run=addf51f3 message="location services booted" directory=/tmp/verify-wierOn/u workspaceID=undefined durationMs=124 http.span=216 role=server
+timestamp=2027-01-01T02:12:41.315Z level=INFO run=addf51f3 msg="loading plugin" id=aaronpiipponen/opencode-keepalive#9997f09a2682736be2436dd80857d8a46c58839b entrypoint=file:///tmp/verify-wierOn/u/cache/opencode/npm/git-opencode-keepalive-a76472c4b2ab/1798769559894/node_modules/opencode-keepalive/index.js http.span=228 role=server
+timestamp=2027-01-01T02:12:42.231Z level=WARN run=addf51f3 message="failed to load plugin" plugin.id=keepalive cause="Cause([Die(Error: ENOENT: no such file or directory, open '/tmp/verify-wierOn/u/cache/opencode/npm/git-opencode-keepalive-a76472c4b2ab/1798769559894/node_modules/opencode-keepalive/config.json')])" http.span=1144 role=server
+timestamp=2027-01-01T02:12:42.234Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:42.236Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:42.236Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:42.258Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:42.259Z level=INFO run=addf51f3 message="watcher started" path=/tmp/verify-wierOn/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:42.312Z level=INFO run=addf51f3 message=event event.id=evt_2cf0552c80013xQ73oeVTKEJNu event.created=1798769562312 event.type=provider.updated event.location.directory=/tmp/verify-wierOn/u event.location.workspaceID=undefined event.data={} http.span=1225 role=server
+timestamp=2027-01-01T02:12:42.367Z level=INFO run=addf51f3 message=event event.id=evt_2cf0552ff0014HFnFPe6zSLoCL event.created=1798769562367 event.type=model.updated event.location.directory=/tmp/verify-wierOn/u event.location.workspaceID=undefined event.data={} http.span=1280 role=server
+timestamp=2027-01-01T02:12:42.385Z level=INFO run=addf51f3 message=event event.id=evt_2cf055311001l4TLJdAJfJC1rm event.created=1798769562385 event.type=agent.updated event.location.directory=/tmp/verify-wierOn/u event.location.workspaceID=undefined event.data={} http.span=1298 role=server
+timestamp=2027-01-01T02:12:42.385Z level=INFO run=addf51f3 message=event event.id=evt_2cf055311002pFdHMI8LervpHS event.created=1798769562385 event.type=command.updated event.location.directory=/tmp/verify-wierOn/u event.location.workspaceID=undefined event.data={} http.span=1298 role=server

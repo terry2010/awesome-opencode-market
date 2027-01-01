@@ -1,0 +1,47 @@
+spec: @evomap/evolver-opencode@1.0.29
+apiNames: @evomap/evolver-opencode, evolver-opencode
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-NiqUWA/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:34797
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-01T02:12:48.254Z level=INFO run=e3a87b53 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@evomap/evolver-opencode@1.0.29\"]" role=cli
+timestamp=2027-01-01T02:12:49.461Z level=INFO run=56145373 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"34797\"]" role=cli
+timestamp=2027-01-01T02:12:49.824Z level=INFO run=56145373 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T02:12:49.905Z level=INFO run=56145373 message="database schema bootstrap completed" migrations=80 durationMs=81 role=server
+timestamp=2027-01-01T02:12:50.230Z level=INFO run=56145373 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=173 role=server
+timestamp=2027-01-01T02:12:50.231Z level=INFO run=56145373 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=174 role=server
+timestamp=2027-01-01T02:12:50.233Z level=INFO run=56145373 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=176 role=server
+timestamp=2027-01-01T02:12:50.234Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2027-01-01T02:12:50.234Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u type=entries backend=node ignores=0 http.span=177 role=server
+timestamp=2027-01-01T02:12:50.269Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/.config/opencode type=directory backend=inotify ignores=6 http.span=212 role=server
+timestamp=2027-01-01T02:12:50.279Z level=INFO run=56145373 message="location services booted" directory=/tmp/verify-NiqUWA/u workspaceID=undefined durationMs=134 http.span=222 role=server
+timestamp=2027-01-01T02:12:50.300Z level=INFO run=56145373 msg="loading plugin" id=@evomap/evolver-opencode@1.0.29 entrypoint=file:///tmp/verify-NiqUWA/u/cache/opencode/npm/@evomap/evolver-opencode@1.0.29/1798769568898/node_modules/@evomap/evolver-opencode/server.mjs http.span=243 role=server
+timestamp=2027-01-01T02:12:50.497Z level=WARN run=56145373 message="failed to load plugin" target=@evomap/evolver-opencode@1.0.29 ref=err_99efff3d cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=440 role=server
+timestamp=2027-01-01T02:12:51.267Z level=ERROR run=56145373 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1210 role=server
+timestamp=2027-01-01T02:12:51.637Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:51.639Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:51.639Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:51.737Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:51.744Z level=INFO run=56145373 message="watcher started" path=/tmp/verify-NiqUWA/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T02:12:51.781Z level=INFO run=56145373 message=event event.id=evt_2cf0577c5001kxplpShNjOXaQ8 event.created=1798769571781 event.type=provider.updated event.location.directory=/tmp/verify-NiqUWA/u event.location.workspaceID=undefined event.data={} http.span=1724 role=server
+timestamp=2027-01-01T02:12:51.815Z level=INFO run=56145373 message=event event.id=evt_2cf0577e6001cbisrN4vlwdhbx event.created=1798769571814 event.type=model.updated event.location.directory=/tmp/verify-NiqUWA/u event.location.workspaceID=undefined event.data={} http.span=1758 role=server
+timestamp=2027-01-01T02:12:51.824Z level=INFO run=56145373 message=event event.id=evt_2cf0577f0001DosMFigI7JS9C8 event.created=1798769571824 event.type=agent.updated event.location.directory=/tmp/verify-NiqUWA/u event.location.workspaceID=undefined event.data={} http.span=1767 role=server
+timestamp=2027-01-01T02:12:51.824Z level=INFO run=56145373 message=event event.id=evt_2cf0577f0002fmp2TuHCovkKPr event.created=1798769571824 event.type=command.updated event.location.directory=/tmp/verify-NiqUWA/u event.location.workspaceID=undefined event.data={} http.span=1767 role=server
+timestamp=2027-01-01T02:12:52.269Z level=INFO run=56145373 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T02:12:52.269Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T02:12:52.269Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T02:12:52.284Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/CLAUDE.md type=file role=server
+timestamp=2027-01-01T02:12:52.294Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/AGENTS.md type=file role=server
+timestamp=2027-01-01T02:12:52.295Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T02:12:52.391Z level=INFO run=56145373 message="watcher stopped" path=/etc type=entries http.span=2334 role=server
+timestamp=2027-01-01T02:12:52.391Z level=INFO run=56145373 message="watcher stopped" path=/ type=entries http.span=2334 role=server
+timestamp=2027-01-01T02:12:52.391Z level=INFO run=56145373 message="watcher stopped" path=/tmp type=entries http.span=2334 role=server
+timestamp=2027-01-01T02:12:52.391Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA type=entries http.span=2334 role=server
+timestamp=2027-01-01T02:12:52.391Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u type=entries http.span=2334 role=server
+timestamp=2027-01-01T02:12:52.393Z level=INFO run=56145373 message="watcher stopped" path=/tmp/verify-NiqUWA/u/.config/opencode type=directory http.span=2336 role=server
