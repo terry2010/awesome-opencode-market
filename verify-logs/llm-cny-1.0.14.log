@@ -3,45 +3,24 @@ apiNames: llm-cny
 verdict: serve reports the plugin failed to load
 
 --- /api/plugin (head) ---
-{"location":{"directory":"/tmp/verify-Orf382/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+{"location":{"directory":"/tmp/verify-07hJVc/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
 
 --- serve output (tail 64k, password redacted) ---
-server listening on http://127.0.0.1:44145
+server listening on http://127.0.0.1:36117
 
 
 --- opencode log (tail 256k) ---
-timestamp=2027-01-01T18:48:22.112Z level=INFO run=b178be4a message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"llm-cny@1.0.14\"]" role=cli
-timestamp=2027-01-01T18:48:27.874Z level=INFO run=acd630c6 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"44145\"]" role=cli
-timestamp=2027-01-01T18:48:28.152Z level=INFO run=acd630c6 message="database schema bootstrap started" migrations=80 role=server
-timestamp=2027-01-01T18:48:28.226Z level=INFO run=acd630c6 message="database schema bootstrap completed" migrations=80 durationMs=74 role=server
-timestamp=2027-01-01T18:48:28.527Z level=INFO run=acd630c6 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=185 role=server
-timestamp=2027-01-01T18:48:28.528Z level=INFO run=acd630c6 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=186 role=server
-timestamp=2027-01-01T18:48:28.529Z level=INFO run=acd630c6 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=187 role=server
-timestamp=2027-01-01T18:48:28.530Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382 type=entries backend=node ignores=0 http.span=188 role=server
-timestamp=2027-01-01T18:48:28.530Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u type=entries backend=node ignores=0 http.span=188 role=server
-timestamp=2027-01-01T18:48:28.575Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/.config/opencode type=directory backend=inotify ignores=6 http.span=233 role=server
-timestamp=2027-01-01T18:48:28.582Z level=INFO run=acd630c6 message="location services booted" directory=/tmp/verify-Orf382/u workspaceID=undefined durationMs=108 http.span=240 role=server
-timestamp=2027-01-01T18:48:28.600Z level=INFO run=acd630c6 msg="loading plugin" id=llm-cny@1.0.14 entrypoint=file:///tmp/verify-Orf382/u/cache/opencode/npm/llm-cny@1.0.14/1798829307526/node_modules/llm-cny/dist/index.js http.span=258 role=server
-timestamp=2027-01-01T18:48:28.602Z level=WARN run=acd630c6 message="failed to load plugin" target=llm-cny@1.0.14 ref=err_893b3c0c cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=260 role=server
-timestamp=2027-01-01T18:48:29.596Z level=ERROR run=acd630c6 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1254 role=server
-timestamp=2027-01-01T18:48:29.602Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2027-01-01T18:48:29.604Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/AGENTS.md type=file backend=node ignores=0 role=server
-timestamp=2027-01-01T18:48:29.605Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/CLAUDE.md type=file backend=node ignores=0 role=server
-timestamp=2027-01-01T18:48:29.627Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/.config/opencode/skill type=file backend=node ignores=0 role=server
-timestamp=2027-01-01T18:48:29.629Z level=INFO run=acd630c6 message="watcher started" path=/tmp/verify-Orf382/u/.config/opencode/skills type=file backend=node ignores=0 role=server
-timestamp=2027-01-01T18:48:29.660Z level=INFO run=acd630c6 message=event event.id=evt_2d294fedc001PGds1Q1Indn3rf event.created=1798829309660 event.type=provider.updated event.location.directory=/tmp/verify-Orf382/u event.location.workspaceID=undefined event.data={} http.span=1318 role=server
-timestamp=2027-01-01T18:48:29.690Z level=INFO run=acd630c6 message=event event.id=evt_2d294fef9001g217QLAJx7q4J8 event.created=1798829309690 event.type=model.updated event.location.directory=/tmp/verify-Orf382/u event.location.workspaceID=undefined event.data={} http.span=1348 role=server
-timestamp=2027-01-01T18:48:29.699Z level=INFO run=acd630c6 message=event event.id=evt_2d294ff030013NbzYt2lqyd5Ju event.created=1798829309699 event.type=agent.updated event.location.directory=/tmp/verify-Orf382/u event.location.workspaceID=undefined event.data={} http.span=1357 role=server
-timestamp=2027-01-01T18:48:29.701Z level=INFO run=acd630c6 message=event event.id=evt_2d294ff04001vNlXu7TrCEPC7L event.created=1798829309701 event.type=command.updated event.location.directory=/tmp/verify-Orf382/u event.location.workspaceID=undefined event.data={} http.span=1359 role=server
-timestamp=2027-01-01T18:48:30.068Z level=INFO run=acd630c6 message="shutdown started" signal=SIGTERM role=cli
-timestamp=2027-01-01T18:48:30.068Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/.config/opencode/skill type=file role=server
-timestamp=2027-01-01T18:48:30.068Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/.config/opencode/skills type=file role=server
-timestamp=2027-01-01T18:48:30.078Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/CLAUDE.md type=file role=server
-timestamp=2027-01-01T18:48:30.079Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/AGENTS.md type=file role=server
-timestamp=2027-01-01T18:48:30.080Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/.config/opencode/AGENTS.md type=file role=server
-timestamp=2027-01-01T18:48:30.136Z level=INFO run=acd630c6 message="watcher stopped" path=/etc type=entries http.span=1794 role=server
-timestamp=2027-01-01T18:48:30.136Z level=INFO run=acd630c6 message="watcher stopped" path=/ type=entries http.span=1794 role=server
-timestamp=2027-01-01T18:48:30.136Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp type=entries http.span=1794 role=server
-timestamp=2027-01-01T18:48:30.137Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382 type=entries http.span=1795 role=server
-timestamp=2027-01-01T18:48:30.137Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u type=entries http.span=1795 role=server
-timestamp=2027-01-01T18:48:30.144Z level=INFO run=acd630c6 message="watcher stopped" path=/tmp/verify-Orf382/u/.config/opencode type=directory http.span=1802 role=server
+timestamp=2027-01-01T18:51:39.395Z level=INFO run=88b556b6 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"llm-cny@1.0.14\"]" role=cli
+timestamp=2027-01-01T18:51:45.840Z level=INFO run=e955217c message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"36117\"]" role=cli
+timestamp=2027-01-01T18:51:46.009Z level=INFO run=e955217c message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T18:51:46.184Z level=INFO run=e955217c message="database schema bootstrap completed" migrations=80 durationMs=175 role=server
+timestamp=2027-01-01T18:51:46.205Z level=INFO run=e955217c message="Sent HTTP response" http.span=2 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2027-01-01T18:51:46.561Z level=INFO run=e955217c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=91 role=server
+timestamp=2027-01-01T18:51:46.562Z level=INFO run=e955217c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=92 role=server
+timestamp=2027-01-01T18:51:46.562Z level=INFO run=e955217c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=92 role=server
+timestamp=2027-01-01T18:51:46.563Z level=INFO run=e955217c message="watcher started" path=/tmp/verify-07hJVc type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2027-01-01T18:51:46.563Z level=INFO run=e955217c message="watcher started" path=/tmp/verify-07hJVc/u type=entries backend=node ignores=0 http.span=93 role=server
+timestamp=2027-01-01T18:51:46.595Z level=INFO run=e955217c message="watcher started" path=/tmp/verify-07hJVc/u/.config/opencode type=directory backend=inotify ignores=6 http.span=125 role=server
+timestamp=2027-01-01T18:51:46.613Z level=INFO run=e955217c message="location services booted" directory=/tmp/verify-07hJVc/u workspaceID=undefined durationMs=99 http.span=143 role=server
+timestamp=2027-01-01T18:51:46.635Z level=INFO run=e955217c msg="loading plugin" id=llm-cny@1.0.14 entrypoint=file:///tmp/verify-07hJVc/u/cache/opencode/npm/llm-cny@1.0.14/1798829505383/node_modules/llm-cny/dist/index.js http.span=165 role=server
+timestamp=2027-01-01T18:51:46.639Z level=WARN run=e955217c message="failed to load plugin" target=llm-cny@1.0.14 ref=err_5e868c14 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=169 role=server
