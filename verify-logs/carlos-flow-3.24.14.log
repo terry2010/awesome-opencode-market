@@ -1,0 +1,25 @@
+spec: carlos-flow@3.24.14
+apiNames: carlos-flow
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-rkEmpJ/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46207
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-01T18:45:44.673Z level=INFO run=5fd67933 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"carlos-flow@3.24.14\"]" role=cli
+timestamp=2027-01-01T18:45:45.518Z level=INFO run=27e3bb65 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46207\"]" role=cli
+timestamp=2027-01-01T18:45:45.853Z level=INFO run=27e3bb65 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T18:45:45.919Z level=INFO run=27e3bb65 message="database schema bootstrap completed" migrations=80 durationMs=66 role=server
+timestamp=2027-01-01T18:45:46.045Z level=INFO run=27e3bb65 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=63 role=server
+timestamp=2027-01-01T18:45:46.046Z level=INFO run=27e3bb65 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2027-01-01T18:45:46.046Z level=INFO run=27e3bb65 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2027-01-01T18:45:46.046Z level=INFO run=27e3bb65 message="watcher started" path=/tmp/verify-rkEmpJ type=entries backend=node ignores=0 http.span=64 role=server
+timestamp=2027-01-01T18:45:46.047Z level=INFO run=27e3bb65 message="watcher started" path=/tmp/verify-rkEmpJ/u type=entries backend=node ignores=0 http.span=65 role=server
+timestamp=2027-01-01T18:45:46.064Z level=INFO run=27e3bb65 message="watcher started" path=/tmp/verify-rkEmpJ/u/.config/opencode type=directory backend=inotify ignores=6 http.span=82 role=server
+timestamp=2027-01-01T18:45:46.070Z level=INFO run=27e3bb65 message="location services booted" directory=/tmp/verify-rkEmpJ/u workspaceID=undefined durationMs=53 http.span=88 role=server
+timestamp=2027-01-01T18:45:46.092Z level=INFO run=27e3bb65 msg="loading plugin" id=carlos-flow@3.24.14 entrypoint=file:///tmp/verify-rkEmpJ/u/cache/opencode/npm/carlos-flow@3.24.14/1798829145280/node_modules/carlos-flow/src/index.js http.span=110 role=server
+timestamp=2027-01-01T18:45:46.223Z level=WARN run=27e3bb65 message="failed to load plugin" target=carlos-flow@3.24.14 ref=err_88c66c5f cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=241 role=server

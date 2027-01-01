@@ -1,0 +1,47 @@
+spec: opencode-gigachat@0.1.0
+apiNames: opencode-gigachat
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-WtNKen/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:45469
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-01T18:45:43.469Z level=INFO run=b679028b message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-gigachat@0.1.0\"]" role=cli
+timestamp=2027-01-01T18:45:44.407Z level=INFO run=f20b00b4 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"45469\"]" role=cli
+timestamp=2027-01-01T18:45:44.780Z level=INFO run=f20b00b4 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T18:45:44.843Z level=INFO run=f20b00b4 message="database schema bootstrap completed" migrations=80 durationMs=63 role=server
+timestamp=2027-01-01T18:45:45.047Z level=INFO run=f20b00b4 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=126 role=server
+timestamp=2027-01-01T18:45:45.048Z level=INFO run=f20b00b4 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=127 role=server
+timestamp=2027-01-01T18:45:45.048Z level=INFO run=f20b00b4 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=127 role=server
+timestamp=2027-01-01T18:45:45.049Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2027-01-01T18:45:45.049Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u type=entries backend=node ignores=0 http.span=128 role=server
+timestamp=2027-01-01T18:45:45.077Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/.config/opencode type=directory backend=inotify ignores=6 http.span=156 role=server
+timestamp=2027-01-01T18:45:45.093Z level=INFO run=f20b00b4 msg="loading plugin" id=opencode-gigachat@0.1.0 entrypoint=file:///tmp/verify-WtNKen/u/cache/opencode/npm/opencode-gigachat@0.1.0/1798829144060/node_modules/opencode-gigachat/dist/gigachat-plugin.js http.span=172 role=server
+timestamp=2027-01-01T18:45:45.098Z level=WARN run=f20b00b4 message="failed to load plugin" target=opencode-gigachat@0.1.0 ref=err_d9ca0754 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"][\"effect\"]\nMissing key\n  at [\"default\"][\"setup\"])))])" http.span=177 role=server
+timestamp=2027-01-01T18:45:45.117Z level=INFO run=f20b00b4 message="location services booted" directory=/tmp/verify-WtNKen/u workspaceID=undefined durationMs=109 http.span=196 role=server
+timestamp=2027-01-01T18:45:46.458Z level=ERROR run=f20b00b4 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=1537 role=server
+timestamp=2027-01-01T18:45:46.580Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:45:46.583Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:45:46.584Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:45:46.614Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:45:46.615Z level=INFO run=f20b00b4 message="watcher started" path=/tmp/verify-WtNKen/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-01T18:45:46.658Z level=INFO run=f20b00b4 message=event event.id=evt_2d2928222001buN3MyGoyiAN5x event.created=1798829146658 event.type=provider.updated event.location.directory=/tmp/verify-WtNKen/u event.location.workspaceID=undefined event.data={} http.span=1737 role=server
+timestamp=2027-01-01T18:45:46.710Z level=INFO run=f20b00b4 message=event event.id=evt_2d2928256001h3PKTmRkOtKjjE event.created=1798829146710 event.type=model.updated event.location.directory=/tmp/verify-WtNKen/u event.location.workspaceID=undefined event.data={} http.span=1789 role=server
+timestamp=2027-01-01T18:45:46.732Z level=INFO run=f20b00b4 message=event event.id=evt_2d292826c001QzK4U0O54RCFDa event.created=1798829146732 event.type=agent.updated event.location.directory=/tmp/verify-WtNKen/u event.location.workspaceID=undefined event.data={} http.span=1811 role=server
+timestamp=2027-01-01T18:45:46.735Z level=INFO run=f20b00b4 message=event event.id=evt_2d292826f001vpDjj6l87Ek5Cv event.created=1798829146735 event.type=command.updated event.location.directory=/tmp/verify-WtNKen/u event.location.workspaceID=undefined event.data={} http.span=1814 role=server
+timestamp=2027-01-01T18:45:46.964Z level=INFO run=f20b00b4 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T18:45:46.964Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T18:45:46.965Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T18:45:46.976Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/CLAUDE.md type=file role=server
+timestamp=2027-01-01T18:45:46.976Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:45:46.978Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T18:45:47.010Z level=INFO run=f20b00b4 message="watcher stopped" path=/etc type=entries http.span=2089 role=server
+timestamp=2027-01-01T18:45:47.010Z level=INFO run=f20b00b4 message="watcher stopped" path=/ type=entries http.span=2089 role=server
+timestamp=2027-01-01T18:45:47.011Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp type=entries http.span=2090 role=server
+timestamp=2027-01-01T18:45:47.011Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen type=entries http.span=2090 role=server
+timestamp=2027-01-01T18:45:47.011Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u type=entries http.span=2090 role=server
+timestamp=2027-01-01T18:45:47.012Z level=INFO run=f20b00b4 message="watcher stopped" path=/tmp/verify-WtNKen/u/.config/opencode type=directory http.span=2091 role=server
