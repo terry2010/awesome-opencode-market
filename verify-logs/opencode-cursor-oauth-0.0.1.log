@@ -1,0 +1,29 @@
+spec: opencode-cursor-oauth@0.0.1
+apiNames: opencode-cursor-oauth
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-LsbiAB/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44859
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-01T10:14:39.231Z level=INFO run=6e385219 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-cursor-oauth@0.0.1\"]" role=cli
+timestamp=2027-01-01T10:14:44.419Z level=INFO run=1992e713 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"44859\"]" role=cli
+timestamp=2027-01-01T10:14:44.847Z level=INFO run=1992e713 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-01T10:14:45.066Z level=INFO run=1992e713 message="database schema bootstrap completed" migrations=80 durationMs=219 role=server
+timestamp=2027-01-01T10:14:45.096Z level=INFO run=1992e713 message="Sent HTTP response" http.span=5 role=server http.method=GET http.url=/api/plugin http.status=503
+timestamp=2027-01-01T10:14:45.473Z level=INFO run=1992e713 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=94 role=server
+timestamp=2027-01-01T10:14:45.474Z level=INFO run=1992e713 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2027-01-01T10:14:45.476Z level=INFO run=1992e713 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=97 role=server
+timestamp=2027-01-01T10:14:45.477Z level=INFO run=1992e713 message="watcher started" path=/tmp/verify-LsbiAB type=entries backend=node ignores=0 http.span=98 role=server
+timestamp=2027-01-01T10:14:45.478Z level=INFO run=1992e713 message="watcher started" path=/tmp/verify-LsbiAB/u type=entries backend=node ignores=0 http.span=99 role=server
+timestamp=2027-01-01T10:14:45.520Z level=INFO run=1992e713 message="watcher started" path=/tmp/verify-LsbiAB/u/.config/opencode type=directory backend=inotify ignores=6 http.span=141 role=server
+timestamp=2027-01-01T10:14:45.551Z level=INFO run=1992e713 message="location services booted" directory=/tmp/verify-LsbiAB/u workspaceID=undefined durationMs=129 http.span=172 role=server
+timestamp=2027-01-01T10:14:45.563Z level=INFO run=1992e713 msg="loading plugin" id=opencode-cursor-oauth@0.0.1 entrypoint=file:///tmp/verify-LsbiAB/u/cache/opencode/npm/opencode-cursor-oauth@0.0.1/1798798484094/node_modules/opencode-cursor-oauth/dist/index.js http.span=184 role=server
+timestamp=2027-01-01T10:14:45.666Z level=WARN run=1992e713 message="failed to load plugin" target=opencode-cursor-oauth@0.0.1 ref=err_b487c21e cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=287 role=server
+timestamp=2027-01-01T10:14:46.360Z level=ERROR run=1992e713 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=981 role=server
