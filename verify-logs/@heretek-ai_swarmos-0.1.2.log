@@ -1,0 +1,49 @@
+spec: @heretek-ai/swarmos@0.1.2
+apiNames: @heretek-ai/swarmos, swarmos
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-U348qy/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42635
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-02T00:43:26.371Z level=INFO run=01a7e9ad message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"@heretek-ai/swarmos@0.1.2\"]" role=cli
+timestamp=2027-01-02T00:43:28.039Z level=INFO run=563ebf49 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"42635\"]" role=cli
+timestamp=2027-01-02T00:43:28.197Z level=INFO run=563ebf49 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-02T00:43:28.211Z level=INFO run=563ebf49 message="database schema bootstrap completed" migrations=80 durationMs=14 role=server
+timestamp=2027-01-02T00:43:28.431Z level=INFO run=563ebf49 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=50 role=server
+timestamp=2027-01-02T00:43:28.432Z level=INFO run=563ebf49 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2027-01-02T00:43:28.432Z level=INFO run=563ebf49 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2027-01-02T00:43:28.432Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2027-01-02T00:43:28.432Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u type=entries backend=node ignores=0 http.span=51 role=server
+timestamp=2027-01-02T00:43:28.460Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/.config/opencode type=directory backend=inotify ignores=6 http.span=79 role=server
+timestamp=2027-01-02T00:43:28.470Z level=INFO run=563ebf49 message="location services booted" directory=/tmp/verify-U348qy/u workspaceID=undefined durationMs=61 http.span=89 role=server
+timestamp=2027-01-02T00:43:28.481Z level=INFO run=563ebf49 msg="loading plugin" id=@heretek-ai/swarmos@0.1.2 entrypoint=file:///tmp/verify-U348qy/u/cache/opencode/npm/@heretek-ai/swarmos@0.1.2/1798850607658/node_modules/@heretek-ai/swarmos/dist/index.js http.span=100 role=server
+timestamp=2027-01-02T00:43:28.484Z level=WARN run=563ebf49 message="failed to load plugin" target=@heretek-ai/swarmos@0.1.2 ref=err_e3f8f0ad cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=103 role=server
+timestamp=2027-01-02T00:43:29.028Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T00:43:29.029Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T00:43:29.029Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T00:43:29.045Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T00:43:29.047Z level=INFO run=563ebf49 message="watcher started" path=/tmp/verify-U348qy/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T00:43:29.067Z level=INFO run=563ebf49 message=event event.id=evt_2d3d9ffab001NU0vOY1mEeMKLF event.created=1798850609067 event.type=provider.updated event.location.directory=/tmp/verify-U348qy/u event.location.workspaceID=undefined event.data={} http.span=686 role=server
+timestamp=2027-01-02T00:43:29.084Z level=INFO run=563ebf49 message=event event.id=evt_2d3d9ffbc001agjHSmUhLQZztS event.created=1798850609084 event.type=model.updated event.location.directory=/tmp/verify-U348qy/u event.location.workspaceID=undefined event.data={} http.span=703 role=server
+timestamp=2027-01-02T00:43:29.088Z level=INFO run=563ebf49 message=event event.id=evt_2d3d9ffc0001MWPTyvVugrcaOR event.created=1798850609088 event.type=agent.updated event.location.directory=/tmp/verify-U348qy/u event.location.workspaceID=undefined event.data={} http.span=707 role=server
+timestamp=2027-01-02T00:43:29.091Z level=INFO run=563ebf49 message=event event.id=evt_2d3d9ffc30019AhNzvRn7NaaI6 event.created=1798850609091 event.type=command.updated event.location.directory=/tmp/verify-U348qy/u event.location.workspaceID=undefined event.data={} http.span=710 role=server
+timestamp=2027-01-02T00:43:29.209Z level=ERROR run=563ebf49 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=828 role=server
+timestamp=2027-01-02T00:43:29.447Z level=INFO run=563ebf49 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T00:43:29.447Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T00:43:29.447Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T00:43:29.469Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:43:29.469Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:43:29.469Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:43:29.493Z level=INFO run=563ebf49 message="watcher stopped" path=/etc type=entries http.span=1112 role=server
+timestamp=2027-01-02T00:43:29.493Z level=INFO run=563ebf49 message="watcher stopped" path=/ type=entries http.span=1112 role=server
+timestamp=2027-01-02T00:43:29.493Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp type=entries http.span=1112 role=server
+timestamp=2027-01-02T00:43:29.493Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy type=entries http.span=1112 role=server
+timestamp=2027-01-02T00:43:29.493Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u type=entries http.span=1112 role=server
+timestamp=2027-01-02T00:43:29.494Z level=INFO run=563ebf49 message="watcher stopped" path=/tmp/verify-U348qy/u/.config/opencode type=directory http.span=1113 role=server
