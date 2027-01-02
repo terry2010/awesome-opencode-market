@@ -1,0 +1,47 @@
+spec: DollarDill/beads-superpowers#a95a647ea717622bc1f063c29b1ecb52c57f6db8
+apiNames: DollarDill/beads-superpowers, beads-superpowers, dollardill/beads-superpowers
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-gTk65c/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:44083
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-02T06:40:25.830Z level=INFO run=28c7fa8f message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"DollarDill/beads-superpowers#a95a647ea717622bc1f063c29b1ecb52c57f6db8\"]" role=cli
+timestamp=2027-01-02T06:40:31.104Z level=INFO run=375a2746 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"44083\"]" role=cli
+timestamp=2027-01-02T06:40:31.216Z level=INFO run=375a2746 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-02T06:40:31.226Z level=INFO run=375a2746 message="database schema bootstrap completed" migrations=80 durationMs=10 role=server
+timestamp=2027-01-02T06:40:31.341Z level=INFO run=375a2746 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=60 role=server
+timestamp=2027-01-02T06:40:31.342Z level=INFO run=375a2746 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2027-01-02T06:40:31.342Z level=INFO run=375a2746 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2027-01-02T06:40:31.342Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c type=entries backend=node ignores=0 http.span=61 role=server
+timestamp=2027-01-02T06:40:31.343Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u type=entries backend=node ignores=0 http.span=62 role=server
+timestamp=2027-01-02T06:40:31.361Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/.config/opencode type=directory backend=inotify ignores=6 http.span=80 role=server
+timestamp=2027-01-02T06:40:31.369Z level=INFO run=375a2746 message="location services booted" directory=/tmp/verify-gTk65c/u workspaceID=undefined durationMs=48 http.span=88 role=server
+timestamp=2027-01-02T06:40:31.373Z level=INFO run=375a2746 msg="loading plugin" id=DollarDill/beads-superpowers#a95a647ea717622bc1f063c29b1ecb52c57f6db8 entrypoint=file:///tmp/verify-gTk65c/u/cache/opencode/npm/git-beads-superpowers-f0277d05570e/1798872030969/node_modules/beads-superpowers/.opencode/plugins/beads-superpowers.js http.span=92 role=server
+timestamp=2027-01-02T06:40:31.374Z level=WARN run=375a2746 message="failed to load plugin" target=DollarDill/beads-superpowers#a95a647ea717622bc1f063c29b1ecb52c57f6db8 ref=err_d1f96675 cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=93 role=server
+timestamp=2027-01-02T06:40:31.764Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:31.765Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:31.765Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:31.775Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:31.776Z level=INFO run=375a2746 message="watcher started" path=/tmp/verify-gTk65c/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:31.790Z level=INFO run=375a2746 message=event event.id=evt_2d520e22d001BG38vbUkOdGX2X event.created=1798872031789 event.type=provider.updated event.location.directory=/tmp/verify-gTk65c/u event.location.workspaceID=undefined event.data={} http.span=509 role=server
+timestamp=2027-01-02T06:40:31.800Z level=INFO run=375a2746 message=event event.id=evt_2d520e238001LCr75azQ0O13mI event.created=1798872031800 event.type=model.updated event.location.directory=/tmp/verify-gTk65c/u event.location.workspaceID=undefined event.data={} http.span=519 role=server
+timestamp=2027-01-02T06:40:31.805Z level=INFO run=375a2746 message=event event.id=evt_2d520e23d001isCuB3zjGqkM9e event.created=1798872031805 event.type=agent.updated event.location.directory=/tmp/verify-gTk65c/u event.location.workspaceID=undefined event.data={} http.span=524 role=server
+timestamp=2027-01-02T06:40:31.805Z level=INFO run=375a2746 message=event event.id=evt_2d520e23d002Rw3KN2UYoptTFv event.created=1798872031805 event.type=command.updated event.location.directory=/tmp/verify-gTk65c/u event.location.workspaceID=undefined event.data={} http.span=524 role=server
+timestamp=2027-01-02T06:40:31.992Z level=ERROR run=375a2746 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=711 role=server
+timestamp=2027-01-02T06:40:32.207Z level=INFO run=375a2746 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T06:40:32.207Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T06:40:32.207Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T06:40:32.211Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/CLAUDE.md type=file role=server
+timestamp=2027-01-02T06:40:32.211Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/AGENTS.md type=file role=server
+timestamp=2027-01-02T06:40:32.211Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T06:40:32.225Z level=INFO run=375a2746 message="watcher stopped" path=/etc type=entries http.span=944 role=server
+timestamp=2027-01-02T06:40:32.225Z level=INFO run=375a2746 message="watcher stopped" path=/ type=entries http.span=944 role=server
+timestamp=2027-01-02T06:40:32.225Z level=INFO run=375a2746 message="watcher stopped" path=/tmp type=entries http.span=944 role=server
+timestamp=2027-01-02T06:40:32.225Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c type=entries http.span=944 role=server
+timestamp=2027-01-02T06:40:32.225Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u type=entries http.span=944 role=server
+timestamp=2027-01-02T06:40:32.226Z level=INFO run=375a2746 message="watcher stopped" path=/tmp/verify-gTk65c/u/.config/opencode type=directory http.span=945 role=server

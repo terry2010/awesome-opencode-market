@@ -1,0 +1,49 @@
+spec: opencode-codex-usage@2.2.0
+apiNames: opencode-codex-usage
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-HBPssr/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:42575
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-02T06:40:15.700Z level=INFO run=b3d1c247 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"opencode-codex-usage@2.2.0\"]" role=cli
+timestamp=2027-01-02T06:40:30.616Z level=INFO run=75850b2c message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"42575\"]" role=cli
+timestamp=2027-01-02T06:40:31.237Z level=INFO run=75850b2c message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-02T06:40:31.566Z level=INFO run=75850b2c message="database schema bootstrap completed" migrations=80 durationMs=329 role=server
+timestamp=2027-01-02T06:40:31.756Z level=INFO run=75850b2c message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2027-01-02T06:40:31.756Z level=INFO run=75850b2c message="watcher started" path=/ type=entries backend=node ignores=0 http.span=84 role=server
+timestamp=2027-01-02T06:40:31.757Z level=INFO run=75850b2c message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2027-01-02T06:40:31.757Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr type=entries backend=node ignores=0 http.span=85 role=server
+timestamp=2027-01-02T06:40:31.758Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u type=entries backend=node ignores=0 http.span=86 role=server
+timestamp=2027-01-02T06:40:31.777Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/.config/opencode type=directory backend=inotify ignores=6 http.span=105 role=server
+timestamp=2027-01-02T06:40:31.783Z level=INFO run=75850b2c message="location services booted" directory=/tmp/verify-HBPssr/u workspaceID=undefined durationMs=58 http.span=111 role=server
+timestamp=2027-01-02T06:40:31.801Z level=INFO run=75850b2c msg="loading plugin" id=opencode-codex-usage@2.2.0 entrypoint=file:///tmp/verify-HBPssr/u/cache/opencode/npm/opencode-codex-usage@2.2.0/1798872030357/node_modules/opencode-codex-usage/dist/index.js http.span=129 role=server
+timestamp=2027-01-02T06:40:32.028Z level=WARN run=75850b2c message="failed to load plugin" target=opencode-codex-usage@2.2.0 ref=err_ef35dfcc cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Expected object\n  at [\"default\"])))])" http.span=356 role=server
+timestamp=2027-01-02T06:40:32.543Z level=ERROR run=75850b2c message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?))])" http.span=871 role=server
+timestamp=2027-01-02T06:40:32.586Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:32.586Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:32.587Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:32.598Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:32.599Z level=INFO run=75850b2c message="watcher started" path=/tmp/verify-HBPssr/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:32.612Z level=INFO run=75850b2c message=event event.id=evt_2d520e564001vgN2roMSYpCL3Y event.created=1798872032612 event.type=provider.updated event.location.directory=/tmp/verify-HBPssr/u event.location.workspaceID=undefined event.data={} http.span=940 role=server
+timestamp=2027-01-02T06:40:32.624Z level=INFO run=75850b2c message=event event.id=evt_2d520e570001ksCNSDN6qjBrxl event.created=1798872032624 event.type=model.updated event.location.directory=/tmp/verify-HBPssr/u event.location.workspaceID=undefined event.data={} http.span=952 role=server
+timestamp=2027-01-02T06:40:32.627Z level=INFO run=75850b2c message=event event.id=evt_2d520e57300105UMPx32jGyxv9 event.created=1798872032627 event.type=agent.updated event.location.directory=/tmp/verify-HBPssr/u event.location.workspaceID=undefined event.data={} http.span=955 role=server
+timestamp=2027-01-02T06:40:32.628Z level=INFO run=75850b2c message=event event.id=evt_2d520e574001Vy30BGi0ZnE6r5 event.created=1798872032628 event.type=command.updated event.location.directory=/tmp/verify-HBPssr/u event.location.workspaceID=undefined event.data={} http.span=956 role=server
+timestamp=2027-01-02T06:40:32.744Z level=INFO run=75850b2c message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T06:40:32.745Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T06:40:32.745Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T06:40:32.754Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/CLAUDE.md type=file role=server
+timestamp=2027-01-02T06:40:32.754Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/AGENTS.md type=file role=server
+timestamp=2027-01-02T06:40:32.754Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T06:40:32.795Z level=INFO run=75850b2c message="watcher stopped" path=/etc type=entries http.span=1123 role=server
+timestamp=2027-01-02T06:40:32.795Z level=INFO run=75850b2c message="watcher stopped" path=/ type=entries http.span=1123 role=server
+timestamp=2027-01-02T06:40:32.795Z level=INFO run=75850b2c message="watcher stopped" path=/tmp type=entries http.span=1123 role=server
+timestamp=2027-01-02T06:40:32.795Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr type=entries http.span=1123 role=server
+timestamp=2027-01-02T06:40:32.795Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u type=entries http.span=1123 role=server
+timestamp=2027-01-02T06:40:32.796Z level=INFO run=75850b2c message="watcher stopped" path=/tmp/verify-HBPssr/u/.config/opencode type=directory http.span=1124 role=server

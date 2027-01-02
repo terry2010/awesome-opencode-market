@@ -1,0 +1,34 @@
+spec: GanyuanRan/Aegis#a52cbcda623a951fdc8a9a1a78103cdcd4653945
+apiNames: GanyuanRan/Aegis, Aegis, ganyuanran/aegis, aegis
+verdict: serve reports the plugin failed to load
+
+--- /api/plugin (head) ---
+{"location":{"directory":"/tmp/verify-nRhME2/u"},"data":[{"id":"opencode.tool.input.repair","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.worktree","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.config.mcp","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.mcp.codemode.defaults","source":{"type":"builtin"},"features":{"server":true},"state":{"status":"active"}},{"id":"opencode.wellknown","source":{"type":"builtin"},"features":{"serv…
+
+--- serve output (tail 64k, password redacted) ---
+server listening on http://127.0.0.1:46687
+
+
+--- opencode log (tail 256k) ---
+timestamp=2027-01-02T06:40:10.704Z level=INFO run=4aa1f4c3 message="cli starting" version=2.6.7 channel=latest local=false args="[\"plugin\",\"add\",\"GanyuanRan/Aegis#a52cbcda623a951fdc8a9a1a78103cdcd4653945\"]" role=cli
+timestamp=2027-01-02T06:40:18.183Z level=INFO run=bd407d62 message="cli starting" version=2.6.7 channel=latest local=false args="[\"serve\",\"--port\",\"46687\"]" role=cli
+timestamp=2027-01-02T06:40:19.182Z level=INFO run=bd407d62 message="database schema bootstrap started" migrations=80 role=server
+timestamp=2027-01-02T06:40:19.440Z level=INFO run=bd407d62 message="database schema bootstrap completed" migrations=80 durationMs=258 role=server
+timestamp=2027-01-02T06:40:19.613Z level=INFO run=bd407d62 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2027-01-02T06:40:19.613Z level=INFO run=bd407d62 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=116 role=server
+timestamp=2027-01-02T06:40:19.614Z level=INFO run=bd407d62 message="watcher started" path=/tmp type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2027-01-02T06:40:19.614Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2 type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2027-01-02T06:40:19.614Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u type=entries backend=node ignores=0 http.span=117 role=server
+timestamp=2027-01-02T06:40:19.645Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/.config/opencode type=directory backend=inotify ignores=6 http.span=148 role=server
+timestamp=2027-01-02T06:40:19.654Z level=INFO run=bd407d62 message="location services booted" directory=/tmp/verify-nRhME2/u workspaceID=undefined durationMs=104 http.span=157 role=server
+timestamp=2027-01-02T06:40:19.670Z level=INFO run=bd407d62 msg="loading plugin" id=GanyuanRan/Aegis#a52cbcda623a951fdc8a9a1a78103cdcd4653945 entrypoint=file:///tmp/verify-nRhME2/u/cache/opencode/npm/git-Aegis-8ff411b8f3a7/1798872017746/node_modules/aegis/.opencode/plugins/aegis.js http.span=173 role=server
+timestamp=2027-01-02T06:40:19.674Z level=WARN run=bd407d62 message="failed to load plugin" target=GanyuanRan/Aegis#a52cbcda623a951fdc8a9a1a78103cdcd4653945 ref=err_e86a980c cause="Cause([Fail(PluginModule.LoadError: Plugin must export a default definition with an id and an effect or setup function. (cause: SchemaError(Missing key\n  at [\"default\"])))])" http.span=177 role=server
+timestamp=2027-01-02T06:40:20.428Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/.config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:20.430Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:20.433Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:20.481Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/.config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:20.482Z level=INFO run=bd407d62 message="watcher started" path=/tmp/verify-nRhME2/u/.config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2027-01-02T06:40:20.508Z level=INFO run=bd407d62 message=event event.id=evt_2d520b61c0016mMSrEgW30thpP event.created=1798872020508 event.type=provider.updated event.location.directory=/tmp/verify-nRhME2/u event.location.workspaceID=undefined event.data={} http.span=1011 role=server
+timestamp=2027-01-02T06:40:20.529Z level=INFO run=bd407d62 message=event event.id=evt_2d520b631001AsLHRWoBVUillN event.created=1798872020529 event.type=model.updated event.location.directory=/tmp/verify-nRhME2/u event.location.workspaceID=undefined event.data={} http.span=1032 role=server
+timestamp=2027-01-02T06:40:20.535Z level=INFO run=bd407d62 message=event event.id=evt_2d520b6370012f9UweRmAjKjLT event.created=1798872020535 event.type=agent.updated event.location.directory=/tmp/verify-nRhME2/u event.location.workspaceID=undefined event.data={} http.span=1038 role=server
+timestamp=2027-01-02T06:40:20.535Z level=INFO run=bd407d62 message=event event.id=evt_2d520b6370022E98MCcQF4ZlJU event.created=1798872020535 event.type=command.updated event.location.directory=/tmp/verify-nRhME2/u event.location.workspaceID=undefined event.data={} http.span=1038 role=server
